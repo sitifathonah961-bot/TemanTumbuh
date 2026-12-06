@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8f78c5">
+<title>Panduan TemanTumbuh</title>
+<style>
+:root{--ink:#38334b;--muted:#777287;--purple:#806ab2;--purple-soft:#f1ecfa;--blue:#286397;--blue-soft:#eaf3fb;--green:#39734b;--green-soft:#edf7ef;--line:#ece7f3;--surface:#fff;--bg:#f8f6fc}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f4effb,#f8fbff 52%,#f2f8f3);font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.55}
+a{color:inherit}.shell{max-width:1080px;margin:0 auto;padding:28px 18px 50px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;color:#625181}.brand-icon{width:43px;height:43px;border-radius:15px;background:#fff;display:grid;place-items:center;font-size:25px;box-shadow:0 5px 18px #54407016}
+.top-actions{display:flex;gap:9px;flex-wrap:wrap}.link-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;background:#fff;border:1px solid var(--line);color:#675888}.link-btn.primary{background:#806ab2;border-color:#806ab2;color:#fff}
+.hero{padding:30px;border-radius:27px;background:linear-gradient(120deg,#8772bd,#b394d2 55%,#edb8d0);color:white;box-shadow:0 12px 30px #806ab226;position:relative;overflow:hidden}
+.hero:after{content:"🌱";position:absolute;right:30px;bottom:-28px;font-size:125px;opacity:.18}
+.kicker{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:800;opacity:.85}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:8px 0 10px;max-width:700px}
+.hero p{max-width:720px;margin:0;font-size:15px;opacity:.95}
+.hint{display:flex;gap:10px;align-items:flex-start;margin:20px 0 18px;padding:13px 15px;border-radius:15px;background:#fff;border:1px solid var(--line);color:#6a637b;font-size:13px}
+.hint strong{color:#504765}
+.role-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:26px 0 12px}.role-heading h2{font-size:19px;margin:0;color:#53476e}.role-heading p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px;text-align:left;cursor:pointer;color:#625a73;transition:.18s}
+.tab strong{display:block;font-size:14px}.tab small{display:block;font-size:11px;margin-top:3px;color:#8c8699}.tab .emoji{font-size:21px;display:block;margin-bottom:5px}
+.tab[aria-selected="true"]{border-color:#9d87ca;background:var(--purple-soft);box-shadow:0 5px 16px #6d57951a;color:#5d4986}
+.tab[data-role="guru"][aria-selected="true"]{border-color:#8eb7d9;background:var(--blue-soft);color:#245b8d}
+.tab[data-role="siswa"][aria-selected="true"]{border-color:#a8d0b1;background:var(--green-soft);color:#356a45}
+.role-panel{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:23px;padding:24px;box-shadow:0 8px 22px #42335b0a}
+.role-panel[hidden]{display:none}
+.panel-head{display:flex;align-items:flex-start;gap:15px;padding-bottom:17px;border-bottom:1px solid var(--line)}
+.panel-icon{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;font-size:27px;background:var(--purple-soft);flex:0 0 auto}
+.role-panel[data-role="guru"] .panel-icon{background:var(--blue-soft)}.role-panel[data-role="siswa"] .panel-icon{background:var(--green-soft)}
+.panel-head h2{font-size:22px;margin:0 0 3px}.panel-head p{font-size:13px;color:var(--muted);margin:0}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:17px}
+.step{border:1px solid var(--line);border-radius:17px;padding:16px;background:#fff;min-width:0}
+.step-top{display:flex;align-items:center;gap:9px;margin-bottom:8px}.number{width:27px;height:27px;display:grid;place-items:center;border-radius:9px;background:var(--purple-soft);color:#66518d;font-weight:800;font-size:12px}
+.role-panel[data-role="guru"] .number{background:var(--blue-soft);color:#245b8d}.role-panel[data-role="siswa"] .number{background:var(--green-soft);color:#356a45}
+.step h3{font-size:14px;margin:0}.step p{font-size:12px;color:#6f6a7b;margin:0;line-height:1.6}.step ul{padding-left:17px;margin:8px 0 0;color:#6f6a7b;font-size:12px}
+.step li{margin:4px 0}.tag{display:inline-block;padding:4px 8px;border-radius:99px;background:#f5f2fa;color:#70608e;font-size:10px;font-weight:700;margin-top:10px}
+.note{margin-top:15px;border-radius:14px;padding:13px 15px;background:#f8f6fc;border:1px solid #eee8f6;color:#686176;font-size:12px}
+.role-panel[data-role="guru"] .note{background:#f3f8fc;border-color:#e0ecf6}.role-panel[data-role="siswa"] .note{background:#f2f8f3;border-color:#e1eee3}
+.note strong{color:#4d465b}
+.quick-flow{margin-top:18px;padding:18px;border-radius:18px;background:#faf9fc;border:1px solid #eee9f4}
+.quick-flow h3{font-size:14px;margin:0 0 12px}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.flow-item{background:#fff;border:1px solid var(--line);padding:11px;border-radius:12px;text-align:center;font-size:11px;color:#625b70}
+.flow-item b{display:block;font-size:17px;margin-bottom:3px}
+.footer{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:18px;color:#898397;font-size:11px}
+@media(max-width:700px){.shell{padding:16px 12px 34px}.topbar{align-items:flex-start}.hero{padding:24px 20px}.hero:after{right:10px;font-size:90px}.tabs{grid-template-columns:1fr;gap:8px}.tab{display:flex;align-items:center;gap:12px;padding:10px 13px}.tab .emoji{margin:0}.tab small{margin-top:1px}.role-panel{padding:17px}.steps{grid-template-columns:1fr}.role-heading{align-items:flex-start;flex-direction:column}.flow{grid-template-columns:repeat(2,1fr)}.footer{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+ <header class="topbar">
+  <div class="brand"><span class="brand-icon">🌱</span><span>TemanTumbuh<br><small style="font-weight:400;color:#8c849c">Panduan penggunaan</small></span></div>
+  <div class="top-actions"><a class="link-btn" href="./">← Kembali</a><a class="link-btn primary" href="./">Buka aplikasi</a></div>
+ </header>
+ <section class="hero">
+  <div class="kicker">Pusat bantuan TemanTumbuh</div>
+  <h1>Mulai gunakan TemanTumbuh dengan langkah sederhana.</h1>
+  <p>Pilih peranmu untuk melihat panduan. Setiap bagian menjelaskan urutan penggunaan fitur sesuai tampilan aplikasi.</p>
+ </section>
+ <div class="hint"><span>💡</span><div><strong>Cara menggunakan panduan:</strong> pilih kartu Admin, Guru BK, atau Siswa. Ikuti langkah sesuai urutan. Panduan ini dapat dibaca sebelum masuk ke aplikasi.</div></div>
+ <div class="role-heading"><div><h2>Panduan berdasarkan peran</h2><p>Pilih peran yang sesuai dengan akun TemanTumbuh.</p></div></div>
+ <div class="tabs" role="tablist" aria-label="Pilih peran">
+  <button class="tab" id="tab-admin" role="tab" aria-controls="panel-admin" aria-selected="true" data-role="admin"><span class="emoji">🛡️</span><span><strong>Admin</strong><small>Kelola akses dan akun</small></span></button>
+  <button class="tab" id="tab-guru" role="tab" aria-controls="panel-guru" aria-selected="false" data-role="guru"><span class="emoji">🧑‍🏫</span><span><strong>Guru BK</strong><small>Dampingi dan pantau siswa</small></span></button>
+  <button class="tab" id="tab-siswa" role="tab" aria-controls="panel-siswa" aria-selected="false" data-role="siswa"><span class="emoji">🎒</span><span><strong>Siswa</strong><small>Atur belajar dan refleksi</small></span></button>
+ </div>
+ <section class="role-panel" id="panel-admin" role="tabpanel" aria-labelledby="tab-admin" data-role="admin">
+  <div class="panel-head"><div class="panel-icon">🛡️</div><div><h2>Panduan Admin</h2><p>Admin bertugas memeriksa pendaftaran Guru BK, memantau akun, dan mengatur status akses.</p></div></div>
+  <div class="steps">
+   <article class="step"><div class="step-top"><span class="number">1</span><h3>Masuk sebagai Admin</h3></div><p>Buka TemanTumbuh lalu masuk menggunakan akun Admin yang disediakan oleh pengelola. Pendaftaran mandiri di halaman awal tersedia untuk Siswa dan Guru BK, bukan untuk membuat akun Admin.</p><span class="tag">Akses Admin</span></article>
+   <article class="step"><div class="step-top"><span class="number">2</span><h3>Periksa pendaftaran Guru BK</h3></div><p>Buka bagian <b>Persetujuan Guru BK</b>. Periksa nama dan email pendaftar, lalu pilih <b>Setujui</b> atau <b>Tolak</b> sesuai hasil pemeriksaan.</p><span class="tag">Persetujuan akun</span></article>
+   <article class="step"><div class="step-top"><span class="number">3</span><h3>Pantau ringkasan akun</h3></div><p>Gunakan bagian <b>Ringkasan akun</b> untuk melihat jumlah akun Guru BK, siswa, pendaftar yang menunggu persetujuan, serta Guru BK nonaktif.</p><span class="tag">Pemantauan</span></article>
+   <article class="step"><div class="step-top"><span class="number">4</span><h3>Kelola Guru BK aktif/nonaktif</h3></div><p>Daftar <b>Guru BK Aktif</b> dan <b>Guru BK Nonaktif</b> menyediakan tindakan untuk menonaktifkan atau mengaktifkan kembali akun yang sudah disetujui.</p><span class="tag">Status akses</span></article>
+   <article class="step"><div class="step-top"><span class="number">5</span><h3>Periksa daftar siswa</h3></div><p>Gunakan bagian <b>Seluruh Siswa</b> untuk melihat siswa beserta Guru BK yang terhubung dan kode undangan pendampingnya.</p><span class="tag">Relasi siswa–Guru BK</span></article>
+  </div>
+  <div class="note"><strong>Catatan penting:</strong> menonaktifkan Guru BK bukan menghapus akun. Data siswa, relasi, progres, evaluasi, dan riwayat chat tetap disimpan. Guru BK nonaktif tidak dapat mengakses data siswa yang terhubung selama statusnya nonaktif.</div>
+  <div class="quick-flow"><h3>Alur kerja Admin</h3><div class="flow"><div class="flow-item"><b>1</b>Periksa pendaftar</div><div class="flow-item"><b>2</b>Setujui/tolak</div><div class="flow-item"><b>3</b>Pantau akun</div><div class="flow-item"><b>4</b>Kelola status</div></div></div>
+ </section>
+ <section class="role-panel" id="panel-guru" role="tabpanel" aria-labelledby="tab-guru" data-role="guru" hidden>
+  <div class="panel-head"><div class="panel-icon">🧑‍🏫</div><div><h2>Panduan Guru BK</h2><p>Guru BK menggunakan dashboard untuk menghubungkan siswa, memantau perkembangan, membaca evaluasi, dan berkomunikasi.</p></div></div>
+  <div class="steps">
+   <article class="step"><div class="step-top"><span class="number">1</span><h3>Buat akun Guru BK</h3></div><p>Pada halaman awal, pilih <b>Daftar</b>, isi nama, email, dan password, lalu pilih peran <b>Guru BK</b>. Setelah mendaftar, lakukan konfirmasi email bila diminta.</p><span class="tag">Pendaftaran</span></article>
+   <article class="step"><div class="step-top"><span class="number">2</span><h3>Tunggu persetujuan Admin</h3></div><p>Akun Guru BK baru perlu disetujui Admin. Setelah status disetujui, masuk kembali menggunakan email dan password yang didaftarkan.</p><span class="tag">Aktivasi akun</span></article>
+   <article class="step"><div class="step-top"><span class="number">3</span><h3>Bagikan kode undangan</h3></div><p>Di bagian atas dashboard terdapat <b>Kode undangan siswa</b>. Bagikan kode tersebut kepada siswa yang akan dihubungkan dengan akunmu.</p><span class="tag">Hubungkan siswa</span></article>
+   <article class="step"><div class="step-top"><span class="number">4</span><h3>Pantau siswa dan progres</h3></div><p>Gunakan tab <b>Ringkasan</b>, <b>Siswa</b>, dan <b>Progres</b>. Pilih siswa dari daftar untuk membuka detail perkembangan yang tersimpan.</p><span class="tag">Dashboard Guru BK</span></article>
+   <article class="step"><div class="step-top"><span class="number">5</span><h3>Baca evaluasi dan refleksi</h3></div><p>Buka tab <b>Evaluasi</b> untuk melihat jawaban evaluasi siswa. Pada detail siswa, informasi refleksi dan data perkembangan juga ditampilkan sesuai data yang tersedia.</p><span class="tag">Evaluasi siswa</span></article>
+   <article class="step"><div class="step-top"><span class="number">6</span><h3>Kirim pesan atau masukan</h3></div><p>Buka detail siswa, lalu pilih tombol <b>Kirim pesan / masukan kepada siswa</b>. Gunakan chat untuk komunikasi yang berkaitan dengan pendampingan.</p><span class="tag">Chat pribadi</span></article>
+  </div>
+  <div class="note"><strong>Catatan:</strong> siswa perlu mendaftar menggunakan kode undanganmu agar terhubung. Jaga kerahasiaan data dan gunakan informasi perkembangan siswa hanya untuk keperluan pendampingan.</div>
+  <div class="quick-flow"><h3>Alur kerja Guru BK</h3><div class="flow"><div class="flow-item"><b>1</b>Daftar & disetujui</div><div class="flow-item"><b>2</b>Bagikan kode</div><div class="flow-item"><b>3</b>Pantau siswa</div><div class="flow-item"><b>4</b>Berikan masukan</div></div></div>
+ </section>
+ <section class="role-panel" id="panel-siswa" role="tabpanel" aria-labelledby="tab-siswa" data-role="siswa" hidden>
+  <div class="panel-head"><div class="panel-icon">🎒</div><div><h2>Panduan Siswa</h2><p>TemanTumbuh membantumu menyusun tugas, merencanakan belajar, melihat progres, dan mengenali kebiasaan belajar.</p></div></div>
+  <div class="steps">
+   <article class="step"><div class="step-top"><span class="number">1</span><h3>Daftar sebagai Siswa</h3></div><p>Pilih <b>Daftar</b>, isi nama, email, dan password, lalu pilih peran <b>Siswa</b>. Masukkan kode undangan dari Guru BK agar akunmu terhubung dengan pendamping.</p><span class="tag">Pendaftaran siswa</span></article>
+   <article class="step"><div class="step-top"><span class="number">2</span><h3>Konfirmasi email dan masuk</h3></div><p>Buka email untuk konfirmasi akun bila diminta. Setelah itu, masuk ke TemanTumbuh dengan email dan password yang sama.</p><span class="tag">Masuk aplikasi</span></article>
+   <article class="step"><div class="step-top"><span class="number">3</span><h3>Susun rencana belajar</h3></div><p>Buka menu <b>Rencana</b>. Tulis kegiatan atau tugas, tentukan tanggal target, dan pilih durasi agar kegiatan belajarmu lebih terarah.</p><span class="tag">Rencana</span></article>
+   <article class="step"><div class="step-top"><span class="number">4</span><h3>Catat dan pecah tugas</h3></div><p>Pada menu <b>Tugas</b>, tambahkan pekerjaan yang perlu diselesaikan. Gunakan <b>Break It Down</b> untuk memecah tugas besar menjadi langkah-langkah kecil, lalu atur prioritas dan target.</p><span class="tag">Tugas</span></article>
+   <article class="step"><div class="step-top"><span class="number">5</span><h3>Belajar dan lihat progres</h3></div><p>Gunakan menu <b>Belajar</b> untuk membaca materi dan menu <b>Progres</b> untuk mencatat target harian serta melihat perkembangan penyelesaian tugas.</p><span class="tag">Belajar & progres</span></article>
+   <article class="step"><div class="step-top"><span class="number">6</span><h3>Isi refleksi dan evaluasi</h3></div><p>Gunakan menu <b>Refleksi</b> untuk menuliskan kebiasaan dan hambatan yang ingin diperbaiki. Isi menu <b>Evaluasi</b> untuk menceritakan pengalaman menggunakan TemanTumbuh.</p><span class="tag">Refleksi & evaluasi</span></article>
+   <article class="step"><div class="step-top"><span class="number">7</span><h3>Hubungi Guru BK</h3></div><p>Informasi Guru BK pendamping ada di bagian atas Beranda. Tekan <b>Hubungi Guru BK</b> untuk membuka percakapan pribadi dengan Guru BK yang terhubung.</p><span class="tag">Chat</span></article>
+  </div>
+  <div class="note"><strong>Tips:</strong> perubahan data siswa disinkronkan ke cloud. Perhatikan pesan status sinkronisasi pada Beranda. Saat koneksi bermasalah, data lokal tetap dipertahankan; sambungkan kembali internet dan pastikan status penyimpanan berhasil.</div>
+  <div class="quick-flow"><h3>Rutinitas sederhana Siswa</h3><div class="flow"><div class="flow-item"><b>1</b>Rencanakan</div><div class="flow-item"><b>2</b>Kerjakan</div><div class="flow-item"><b>3</b>Lihat progres</div><div class="flow-item"><b>4</b>Refleksikan</div></div></div>
+ </section>
+ <footer class="footer"><span>TemanTumbuh · Tumbuh Teratur, Belajar Lebih Baik.</span><span>Panduan ringkas sesuai fitur aplikasi saat ini.</span></footer>
+</div>
+<script>
+(function(){
+ const tabs=Array.from(document.querySelectorAll('[role="tab"]'));
+ const panels=Array.from(document.querySelectorAll('[role="tabpanel"]'));
+ function activate(role,focus){
+  tabs.forEach(tab=>{const active=tab.dataset.role===role;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;if(active&&focus)tab.focus();});
+  panels.forEach(panel=>panel.hidden=panel.dataset.role!==role);
+ }
+ tabs.forEach((tab,index)=>{
+  tab.addEventListener('click',()=>activate(tab.dataset.role,false));
+  tab.addEventListener('keydown',event=>{
+   if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;
+   event.preventDefault();
+   let next=index;
+   if(event.key==='ArrowRight')next=(index+1)%tabs.length;
+   if(event.key==='ArrowLeft')next=(index-1+tabs.length)%tabs.length;
+   if(event.key==='Home')next=0;
+   if(event.key==='End')next=tabs.length-1;
+   activate(tabs[next].dataset.role,true);
+  });
+ });
+ activate('admin',false);
+})();
+</script>
+</body>
+</html>
