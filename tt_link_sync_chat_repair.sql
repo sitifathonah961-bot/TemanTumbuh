@@ -22,6 +22,53 @@ $$;
 revoke all on function public.tt_is_active_approved_teacher(uuid) from public;
 grant execute on function public.tt_is_active_approved_teacher(uuid) to authenticated;
 
+-- Give every Guru BK a unique invite code, including all teachers registered in the future.
+create or replace function public.tt_assign_teacher_invite_code()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+ v_candidate text;
+begin
+ if new.role='guru' then
+  if coalesce(btrim(new.invite_code),'')='' or exists(
+   select 1 from public.profiles p
+   where p.role='guru'
+     and p.id is distinct from new.id
+     and upper(btrim(coalesce(p.invite_code,'')))=upper(btrim(coalesce(new.invite_code,'')))
+  ) then
+   loop
+    v_candidate:=upper(substr(replace(gen_random_uuid()::text,'-',''),1,8));
+    exit when not exists(
+     select 1 from public.profiles p
+     where p.role='guru'
+       and upper(btrim(coalesce(p.invite_code,'')))=v_candidate
+       and p.id is distinct from new.id
+    );
+   end loop;
+   new.invite_code:=v_candidate;
+  end if;
+ end if;
+ return new;
+end;
+$$;
+
+drop trigger if exists tt_assign_teacher_invite_code on public.profiles;
+create trigger tt_assign_teacher_invite_code
+before insert or update of role, invite_code on public.profiles
+for each row execute function public.tt_assign_teacher_invite_code();
+
+-- Backfill missing or duplicate invite codes on existing Guru BK accounts.
+update public.profiles
+set invite_code=invite_code
+where role='guru';
+
+create unique index if not exists profiles_unique_teacher_invite_code_idx
+on public.profiles(upper(btrim(invite_code)))
+where role='guru' and invite_code is not null and btrim(invite_code)<>'';
+
 -- Keep profiles readable by their owner and by the active counselor linked to a student.
 drop policy if exists "Users and their counselors can view profiles" on public.profiles;
 drop policy if exists "Users and their active counselors can view profiles" on public.profiles;
