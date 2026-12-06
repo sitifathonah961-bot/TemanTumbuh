@@ -19,7 +19,7 @@ grant execute on function public.tt_is_active_approved_teacher(uuid) to authenti
 -- Pending Guru BK list used by the admin approval screen.
 create or replace function public.admin_list_pending_teachers()
 returns table(id uuid,full_name text,email text,created_at timestamptz)
-language plpgsql security definer set search_path=public,auth as $
+language plpgsql security definer set search_path=public,auth as $$
 begin
  if not exists(select 1 from public.profiles p where p.id=auth.uid() and p.role='admin') then
   raise exception 'Akses ditolak: hanya admin.' using errcode='42501';
