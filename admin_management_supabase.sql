@@ -36,7 +36,7 @@ grant execute on function public.admin_list_pending_teachers() to authenticated;
 
 -- Admin approval action used by the pending-teacher screen.
 create or replace function public.admin_set_teacher_approval(p_teacher_id uuid,p_decision text)
-returns void language plpgsql security definer set search_path=public,auth as $
+returns void language plpgsql security definer set search_path=public,auth as $$
 begin
  if not exists(select 1 from public.profiles p where p.id=auth.uid() and p.role='admin') then
   raise exception 'Akses ditolak: hanya admin.' using errcode='42501';
@@ -48,7 +48,7 @@ begin
  set approval_status=p_decision
  where id=p_teacher_id and role='guru' and coalesce(approval_status,'pending')='pending';
  if not found then raise exception 'Pendaftaran Guru BK tidak ditemukan atau sudah diproses.'; end if;
-end; $;
+end; $$;
 revoke all on function public.admin_set_teacher_approval(uuid,text) from public;
 grant execute on function public.admin_set_teacher_approval(uuid,text) to authenticated;
 
