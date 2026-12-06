@@ -2,6 +2,38 @@
 -- Safe to run more than once. Does not delete profiles, student data, or chat messages.
 begin;
 
+-- Ensure helper state is available even when only this repair migration is applied.
+alter table public.profiles add column if not exists account_status text not null default 'active';
+create or replace function public.tt_is_active_approved_teacher(p_teacher_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public, auth, pg_temp
+as $
+ select exists(
+  select 1 from public.profiles p
+  where p.id=p_teacher_id
+    and p.role='guru'
+    and p.approval_status='approved'
+    and coalesce(p.account_status,'active')='active'
+ );
+$;
+revoke all on function public.tt_is_active_approved_teacher(uuid) from public;
+grant execute on function public.tt_is_active_approved_teacher(uuid) to authenticated;
+
+-- Ensure the private chat table exists without replacing existing messages.
+create table if not exists public.tt_chat_messages (
+ id uuid primary key default gen_random_uuid(),
+ teacher_id uuid not null references public.profiles(id) on delete cascade,
+ student_id uuid not null references public.profiles(id) on delete cascade,
+ sender_id uuid not null references auth.users(id) on delete cascade,
+ message text not null check (char_length(trim(message)) between 1 and 3000),
+ created_at timestamptz not null default now(),
+ context_category text,
+ read_at timestamptz
+);
+
 -- Keep student-owned progress readable/writable by the student. Approved linked teachers
 -- can read the same data for mentoring, but cannot modify it.
 alter table public.student_data enable row level security;
