@@ -16,6 +16,24 @@ $$;
 revoke all on function public.tt_is_active_approved_teacher(uuid) from public;
 grant execute on function public.tt_is_active_approved_teacher(uuid) to authenticated;
 
+-- Pending Guru BK list used by the admin approval screen.
+create or replace function public.admin_list_pending_teachers()
+returns table(id uuid,full_name text,email text,created_at timestamptz)
+language plpgsql security definer set search_path=public,auth as $
+begin
+ if not exists(select 1 from public.profiles p where p.id=auth.uid() and p.role='admin') then
+  raise exception 'Akses ditolak: hanya admin.' using errcode='42501';
+ end if;
+ return query
+ select p.id,p.full_name,u.email,p.created_at
+ from public.profiles p
+ left join auth.users u on u.id=p.id
+ where p.role='guru' and coalesce(p.approval_status,'pending')='pending'
+ order by p.created_at desc;
+end; $;
+revoke all on function public.admin_list_pending_teachers() from public;
+grant execute on function public.admin_list_pending_teachers() to authenticated;
+
 create or replace function public.admin_get_management_dashboard()
 returns jsonb language plpgsql security definer set search_path=public,auth as $$
 declare result jsonb;
