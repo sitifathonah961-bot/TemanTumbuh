@@ -1,4 +1,4 @@
-const CACHE_NAME = "teman-tumbuh-v33-link-sync-stable";
+const CACHE_NAME = "teman-tumbuh-v34-recovery-chat";
 const APP_SHELL = [
   "./",
   "./index.html",
