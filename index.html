@@ -3439,6 +3439,7 @@ function ttFriendlyError(error){
   if(/Invalid login credentials/i.test(m)) return 'Email atau password belum cocok.';
   if(/User already registered/i.test(m)) return 'Email ini sudah terdaftar. Silakan masuk.';
   if(/Password should be at least/i.test(m)) return 'Password minimal 8 karakter.';
+  if(/failed to fetch|network request failed|fetch failed/i.test(m)) return 'Tidak dapat terhubung ke Supabase. Periksa internet dan pastikan project Supabase sudah aktif.';
   return m;
 }
 async function ttRegister(){
@@ -3822,11 +3823,16 @@ async function ttSendChat(event){
  event.preventDefault();
  const input=document.getElementById('ttChatInput'),message=input.value.trim();
  if(!message||!ttChatPair||!ttActiveUser)return;
- const sendButton=event.submitter;if(sendButton)sendButton.disabled=true;
- const {error}=await ttSupabase.from('tt_chat_messages').insert({teacher_id:ttChatPair.teacher_id,student_id:ttChatPair.student_id,sender_id:ttActiveUser.id,message,context_category:ttChatPair.context_category||null});
- if(sendButton)sendButton.disabled=false;
- if(error){alert('Pesan belum terkirim: '+ttFriendlyError(error));return;}
- input.value='';await ttLoadChatMessages();
+ const pairAtSend=ttChatPair,sendButton=event.submitter;
+ if(sendButton)sendButton.disabled=true;
+ try{
+  const {error}=await ttSupabase.from('tt_chat_messages').insert({teacher_id:pairAtSend.teacher_id,student_id:pairAtSend.student_id,sender_id:ttActiveUser.id,message,context_category:pairAtSend.context_category||null});
+  if(error){alert('Pesan belum terkirim: '+ttFriendlyError(error));return;}
+  input.value='';
+  if(ttChatPair===pairAtSend)await ttLoadChatMessages();
+ }catch(error){
+  alert('Koneksi bermasalah. Pesan belum dipastikan terkirim: '+ttFriendlyError(error));
+ }finally{if(sendButton)sendButton.disabled=false;}
 }
 
 async function ttLogout(){
@@ -3847,8 +3853,13 @@ async function ttLogout(){
 document.addEventListener('DOMContentLoaded',async()=>{
   ttRoleChanged();
   // Email confirmation may return the user to the app with an auth code in the URL.
-  const {data:{session}}=await ttSupabase.auth.getSession();
-  if(session) await ttAfterAuth(session.user);
+  try{
+    const {data:{session},error}=await ttSupabase.auth.getSession();
+    if(error)throw error;
+    if(session) await ttAfterAuth(session.user);
+  }catch(error){
+    ttMessage('ttLoginError','Sesi belum dapat diperiksa. Pastikan internet dan layanan Supabase aktif, lalu muat ulang halaman.');
+  }
 });
 </script>
 <div class="tt-chat-overlay" id="ttChatOverlay" role="dialog" aria-modal="true" aria-label="Pesan Guru BK dan siswa">
