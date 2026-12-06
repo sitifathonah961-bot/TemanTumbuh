@@ -3653,25 +3653,33 @@ function ttSetSyncStatus(message,state){
   el.style.color=state==='error'?'#b42318':state==='success'?'#18794e':'#64748b';
 }
 const ttSyncVersions=new Map();
+const ttSyncJobs=new Map();
 async function ttWriteStudentData(ownerId,key,value,version){
   let payload;
   try{payload=JSON.parse(value);}catch(e){payload=value;}
   for(let attempt=0;attempt<3;attempt++){
-    if(ttSyncVersions.get(key)!==version)return;
+    if(ttSyncVersions.get(key)!==version)return false;
     try{
       const {error}=await ttSupabase.from('student_data').upsert({
         owner_id:ownerId,category:key,payload,updated_at:new Date().toISOString()
       },{onConflict:'owner_id,category'});
       if(!error){
         if(ttSyncVersions.get(key)===version)ttSetSyncStatus('Semua perubahan terakhir tersimpan ke cloud.', 'success');
-        return;
+        return true;
       }
-      if(attempt===2){console.error('Sinkronisasi TemanTumbuh gagal:',key,error.message);ttSetSyncStatus('Gagal menyimpan ke cloud. Periksa koneksi; data lokal tetap ada.', 'error');return;}
+      if(attempt===2){console.error('Sinkronisasi TemanTumbuh gagal:',key,error.message);ttSetSyncStatus('Gagal menyimpan ke cloud. Periksa koneksi; data lokal tetap ada.', 'error');return false;}
     }catch(error){
-      if(attempt===2){console.error('Sinkronisasi TemanTumbuh gagal:',key,error);ttSetSyncStatus('Koneksi cloud gagal. Data lokal tetap ada, coba lagi saat online.', 'error');return;}
+      if(attempt===2){console.error('Sinkronisasi TemanTumbuh gagal:',key,error);ttSetSyncStatus('Koneksi cloud gagal. Data lokal tetap ada, coba lagi saat online.', 'error');return false;}
     }
     await new Promise(resolve=>setTimeout(resolve,700*(attempt+1)));
   }
+  return false;
+}
+function ttRunSync(ownerId,key,value,version){
+  const job=ttWriteStudentData(ownerId,key,value,version);
+  ttSyncJobs.set(key,job);
+  job.finally(()=>{if(ttSyncJobs.get(key)===job)ttSyncJobs.delete(key);});
+  return job;
 }
 function ttScheduleSync(key,value){
   if(ttHydrating||!ttActiveUser||!TT_DATA_KEYS.includes(key)) return;
@@ -3682,10 +3690,32 @@ function ttScheduleSync(key,value){
   if(ttSyncTimers.has(key)) clearTimeout(ttSyncTimers.get(key));
   const timer=setTimeout(()=>{
     ttSyncTimers.delete(key);
-    ttWriteStudentData(ownerId,key,value,version);
+    ttRunSync(ownerId,key,value,version);
   },400);
   ttSyncTimers.set(key,timer);
 }
+async function ttFlushPendingSync(){
+  if(!ttActiveUser)return true;
+  const ownerId=ttActiveUser.id;
+  const jobs=[];
+  TT_DATA_KEYS.forEach(key=>{
+    const value=localStorage.getItem(key);
+    if(value===null)return;
+    if(ttSyncTimers.has(key)){clearTimeout(ttSyncTimers.get(key));ttSyncTimers.delete(key);}
+    const version=(ttSyncVersions.get(key)||0)+1;
+    ttSyncVersions.set(key,version);
+    jobs.push(ttRunSync(ownerId,key,value,version));
+  });
+  const results=await Promise.all(jobs);
+  return results.every(Boolean);
+}
+window.addEventListener('online',()=>{
+  if(!ttActiveUser)return;
+  TT_DATA_KEYS.forEach(key=>{
+    const value=localStorage.getItem(key);
+    if(value!==null)ttScheduleSync(key,value);
+  });
+});
 // Simpan otomatis ke cloud setiap fitur lama menyimpan data di localStorage.
 const ttOriginalSetItem=Storage.prototype.setItem;
 Storage.prototype.setItem=function(key,value){
@@ -3800,10 +3830,23 @@ async function ttSendChat(event){
 }
 
 async function ttLogout(){
-  ttActiveUser=null;
-  await ttSupabase.auth.signOut();
-  TT_DATA_KEYS.forEach(k=>localStorage.removeItem(k));
-  location.reload();
+  const button=event?.currentTarget;
+  if(button)button.disabled=true;
+  try{
+    const saved=await ttFlushPendingSync();
+    if(!saved){
+      alert('Masih ada perubahan yang belum berhasil tersimpan ke cloud. Periksa koneksi, tunggu hingga sinkronisasi berhasil, lalu coba keluar kembali. Data lokal tetap dipertahankan.');
+      if(button)button.disabled=false;
+      return;
+    }
+    ttActiveUser=null;
+    await ttSupabase.auth.signOut();
+    TT_DATA_KEYS.forEach(k=>localStorage.removeItem(k));
+    location.reload();
+  }catch(error){
+    alert('Proses keluar belum berhasil: '+ttFriendlyError(error));
+    if(button)button.disabled=false;
+  }
 }
 document.addEventListener('DOMContentLoaded',async()=>{
   ttRoleChanged();
