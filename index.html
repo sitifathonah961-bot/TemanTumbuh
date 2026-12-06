@@ -3741,6 +3741,7 @@ async function ttAfterAuth(user){
     document.getElementById('ttAdmin').classList.add('tt-hidden');
     document.getElementById('ttPortal').classList.add('tt-hidden');
     document.getElementById('ttStudentApp').style.display='none';
+    document.body.classList.add('tt-guru-mode');
     document.getElementById('ttTeacher').classList.remove('tt-hidden');
     document.getElementById('ttTeacherGreeting').textContent='Selamat datang, '+(profile.full_name||'Guru BK')+'!';
     const codeEl=document.getElementById('ttTeacherCode');if(codeEl)codeEl.textContent=profile.invite_code||'Kode belum tersedia';
@@ -4440,6 +4441,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
 @media(max-width:480px){.tt-chat-overlay{padding:7px}.tt-chat-box{max-height:94vh}.tt-chat-message{max-width:88%}}
 </style>
 <style id="tt-guru-bk-sidebar-report-style">
+body.tt-guru-mode{padding:0!important;background:#f2f5fa!important}
 #ttTeacher{padding:0!important;min-height:100vh!important;background:#f2f5fa!important;color:#1d344c!important;font-family:Arial,Helvetica,sans-serif!important}
 #ttTeacher .tt-teacher-layout{min-height:100vh;display:grid;grid-template-columns:258px minmax(0,1fr);background:#f2f5fa}
 #ttTeacher .tt-sidebar{background:#142d55;color:#dbe8f8;padding:22px 15px 17px;display:flex;flex-direction:column;min-height:100vh;position:sticky;top:0;height:100vh;z-index:120}
