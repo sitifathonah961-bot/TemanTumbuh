@@ -1592,6 +1592,94 @@ input:focus,textarea:focus,select:focus{border-color:#6d9dc8!important;box-shado
 }
 @media(prefers-reduced-motion:reduce){#ttPortal .tt-start-button{transition:none}}
 </style>
+
+<style id="tt-student-sidebar-calendar-v1">
+:root{--tt-navy:#142d55;--tt-blue:#245fcb;--tt-blue-soft:#eaf2fc;--tt-ink:#203b5b;--tt-muted:#74869a}
+body.tt-student-mode{background:#f1f5fa!important;color:var(--tt-ink)!important;padding:0!important}
+#ttStudentApp.tt-student-shell{display:grid!important;grid-template-columns:252px minmax(0,1fr);width:100%;max-width:none;min-height:100vh;margin:0;background:#f4f7fb;box-shadow:none;padding:0;overflow:visible}
+#ttStudentApp .tt-student-sidebar{grid-column:1;grid-row:1 / span 30;position:sticky;top:0;height:100vh;min-height:100vh;background:var(--tt-navy);color:#dce8f7;padding:22px 14px 16px;display:flex;flex-direction:column;z-index:150}
+#ttStudentApp .tt-student-brand{display:flex;align-items:center;gap:11px;padding:2px 9px 25px;color:#fff}
+#ttStudentApp .tt-student-brand-mark{width:42px;height:42px;border-radius:12px;background:#284e83;display:grid;place-items:center;font-size:23px}
+#ttStudentApp .tt-student-brand strong{display:block;font-size:18px}
+#ttStudentApp .tt-student-brand small{display:block;color:#aebfd7;font-size:10px;margin-top:3px}
+#ttStudentApp .tt-student-nav-label{font-size:10px;letter-spacing:1.3px;color:#829cbd;font-weight:800;padding:0 11px 10px}
+#ttStudentApp .tt-student-side-nav{display:grid;gap:5px}
+#ttStudentApp .tt-student-side-link{width:100%;border:0;border-radius:10px;background:transparent;color:#c6d5e9;display:flex;align-items:center;gap:12px;text-align:left;padding:11px 12px;font-size:12px;font-weight:650;cursor:pointer}
+#ttStudentApp .tt-student-side-link:hover{background:#203e6e;color:#fff}
+#ttStudentApp .tt-student-side-link.active{background:var(--tt-blue);color:white;box-shadow:0 5px 14px #071d3a55}
+#ttStudentApp .tt-student-side-icon{width:21px;text-align:center;font-size:17px}
+#ttStudentApp .tt-student-side-spacer{flex:1;min-height:20px}
+#ttStudentApp .tt-student-side-link.logout{margin-top:8px;color:#d2deee}
+#ttStudentApp>.header,#ttStudentApp>.page,#ttStudentApp>.bottom-nav{grid-column:2;min-width:0;width:100%;max-width:none}
+#ttStudentApp>.header{border-radius:0 0 22px 22px;padding:20px clamp(18px,3vw,42px) 22px;background:linear-gradient(120deg,#173b68,#286397)!important;box-shadow:0 5px 18px #173b6018}
+#ttStudentApp>.header .logo-icon{background:#ffffff20}
+#ttStudentApp>.page{padding:22px clamp(18px,3vw,42px) 36px}
+#ttStudentApp .page-title h2,#ttStudentApp .card-title{color:#244d78}
+#ttStudentApp .card{border:1px solid #e0e8f1;box-shadow:0 4px 15px #173b6009;border-radius:16px}
+#ttStudentApp .welcome{background:linear-gradient(120deg,#eaf3fc,#f7fbff)!important;border-color:#dce9f5!important}
+#ttStudentApp .welcome h2{color:#214f7e!important}
+#ttStudentApp .btn{background:#245fcb;color:#fff}
+#ttStudentApp .btn-secondary{background:#e7f0fa;color:#285b8a}
+#ttStudentApp .garden-card{background:linear-gradient(120deg,#eaf4fc,#f3f8fd);border:1px solid #dce8f3}
+#ttStudentApp .progress-number,#ttStudentApp .stat strong{color:#245f9d}
+#ttStudentApp .progress-fill{background:#3479c6}
+#ttStudentApp .quick-card{border:1px solid #e1e9f1;box-shadow:0 3px 12px #173b6008}
+#ttStudentApp .quick-card strong{color:#294f75}
+#ttStudentApp .tt-student-calendar-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:16px;align-items:stretch;margin:0 0 16px}
+#ttStudentApp .tt-calendar-panel,#ttStudentApp .tt-calendar-detail{background:#fff;border:1px solid #e0e8f1;border-radius:16px;padding:18px;box-shadow:0 3px 12px #173b6008;min-width:0}
+#ttStudentApp .tt-calendar-month{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+#ttStudentApp .tt-calendar-month strong{font-size:16px;color:#294e73}
+#ttStudentApp .tt-calendar-month button{width:34px;height:34px;border:1px solid #dce7f1;background:#f8fbff;border-radius:9px;color:#286397;font-size:18px}
+#ttStudentApp .tt-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+#ttStudentApp .tt-calendar-weekday{text-align:center;color:#8292a4;font-size:10px;font-weight:700;padding:7px 0}
+#ttStudentApp .tt-calendar-day{min-height:42px;border:1px solid transparent;background:transparent;border-radius:10px;color:#3c536b;font-size:12px;position:relative}
+#ttStudentApp .tt-calendar-day:hover{background:#edf4fb}
+#ttStudentApp .tt-calendar-day.muted{color:#bdc7d2}
+#ttStudentApp .tt-calendar-day.today{background:#e9f2fc;color:#245fcb;font-weight:800}
+#ttStudentApp .tt-calendar-day.selected{background:#245fcb;color:white;font-weight:800;box-shadow:0 4px 10px #245fcb33}
+#ttStudentApp .tt-calendar-day.has-plan:after{content:"";position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#3985cc}
+#ttStudentApp .tt-calendar-day.selected.has-plan:after{background:white}
+#ttStudentApp .tt-calendar-detail h3{font-size:15px;color:#294e73;margin:0 0 6px}
+#ttStudentApp .tt-calendar-detail>p{font-size:11px;color:#8392a4;margin:0 0 14px}
+#ttStudentApp .tt-calendar-event{border-left:3px solid #3479c6;background:#f6f9fd;border-radius:10px;padding:11px 12px;margin:9px 0}
+#ttStudentApp .tt-calendar-event strong{display:block;font-size:12px;color:#345574}
+#ttStudentApp .tt-calendar-event small{display:block;color:#8494a5;font-size:10px;margin-top:5px}
+#ttStudentApp .tt-calendar-empty{padding:20px 8px;text-align:center;color:#8b99a8;font-size:11px;line-height:1.6}
+#ttStudentApp .tt-profile-page-card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center}
+#ttStudentApp .tt-profile-avatar{width:72px;height:72px;border-radius:20px;background:#e6f0fa;color:#245f9d;display:grid;place-items:center;font-size:26px;font-weight:800}
+#ttStudentApp .tt-profile-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:17px}
+#ttStudentApp .tt-profile-meta>div{background:#f6f9fc;border:1px solid #e8eef4;border-radius:11px;padding:12px;min-width:0}
+#ttStudentApp .tt-profile-meta small{display:block;font-size:10px;color:#8393a4;margin-bottom:5px}
+#ttStudentApp .tt-profile-meta strong{display:block;font-size:12px;color:#365775;overflow-wrap:anywhere}
+#ttStudentApp .tt-mobile-sidebar-toggle{display:none;border:1px solid #ffffff50;background:#ffffff18;color:#fff;border-radius:9px;padding:8px 11px;font-size:18px}
+#ttStudentApp .tt-student-sidebar-backdrop{display:none}
+@media(max-width:760px){
+ #ttStudentApp.tt-student-shell{display:block!important;padding-bottom:85px}
+ #ttStudentApp .tt-student-sidebar{position:fixed;left:0;top:0;width:270px;transform:translateX(-105%);transition:transform .2s;box-shadow:8px 0 28px #0d244455;height:100dvh;min-height:100dvh}
+ #ttStudentApp.tt-sidebar-open .tt-student-sidebar{transform:translateX(0)}
+ #ttStudentApp .tt-student-sidebar-backdrop{display:none;position:fixed;inset:0;background:#0b1f38a6;z-index:140}
+ #ttStudentApp.tt-sidebar-open .tt-student-sidebar-backdrop{display:block}
+ #ttStudentApp>.header{padding:15px 16px 20px;border-radius:0 0 18px 18px}
+ #ttStudentApp .tt-mobile-sidebar-toggle{display:inline-flex;align-items:center;justify-content:center;margin-right:10px}
+ #ttStudentApp .header-top{justify-content:flex-start}
+ #ttStudentApp .header-top .today{margin-left:auto}
+ #ttStudentApp>.page{padding:17px 14px 28px}
+ #ttStudentApp .tt-student-calendar-layout{grid-template-columns:1fr}
+ #ttStudentApp .tt-calendar-panel,#ttStudentApp .tt-calendar-detail{padding:14px}
+ #ttStudentApp .tt-calendar-day{min-height:38px}
+ #ttStudentApp .tt-profile-meta{grid-template-columns:1fr}
+ #ttStudentApp>.bottom-nav{display:grid;position:fixed;bottom:0;left:0;transform:none;width:100%;max-width:none;z-index:100;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+}
+@media(min-width:761px){
+ #ttStudentApp>.bottom-nav{display:none!important}
+ #ttStudentApp .tt-student-calendar-layout{grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr)}
+}
+@media print{
+ #ttStudentApp .tt-student-sidebar,#ttStudentApp .bottom-nav{display:none!important}
+ #ttStudentApp.tt-student-shell{display:block!important}
+ #ttStudentApp>.header,#ttStudentApp>.page{width:100%!important}
+}
+</style>
 </head>
 
 <body>
@@ -1784,6 +1872,27 @@ input:focus,textarea:focus,select:focus{border-color:#6d9dc8!important;box-shado
 </div>
 
 <div class="app" id="ttStudentApp" style="display:none">
+
+<aside class="tt-student-sidebar" id="ttStudentSidebar">
+ <div class="tt-student-brand"><span class="tt-student-brand-mark">🌱</span><span><strong>TemanTumbuh</strong><small>Ruang belajar digital</small></span></div>
+ <div class="tt-student-nav-label">MENU UTAMA</div>
+ <nav class="tt-student-side-nav" aria-label="Menu siswa">
+  <button class="tt-student-side-link active" data-student-page="homePage" onclick="ttStudentNavigate('homePage',this)"><span class="tt-student-side-icon">▦</span>Dashboard</button>
+  <button class="tt-student-side-link" data-student-page="plannerPage" onclick="ttStudentNavigate('plannerPage',this)"><span class="tt-student-side-icon">▦</span>Jadwal Belajar</button>
+  <button class="tt-student-side-link" data-student-page="plannerPage" onclick="ttStudentNavigate('plannerPage',this)"><span class="tt-student-side-icon">◷</span>Timer Belajar</button>
+  <button class="tt-student-side-link" onclick="ttStudentOpenChat()"><span class="tt-student-side-icon">▱</span>Konsultasi BK</button>
+  <button class="tt-student-side-link" data-student-page="reflectPage" onclick="ttStudentNavigate('reflectPage',this)"><span class="tt-student-side-icon">✎</span>Refleksi Diri</button>
+  <button class="tt-student-side-link" data-student-page="evaluationPage" onclick="ttStudentNavigate('evaluationPage',this)"><span class="tt-student-side-icon">▤</span>Evaluasi</button>
+  <button class="tt-student-side-link" data-student-page="tasksPage" onclick="ttStudentNavigate('tasksPage',this)"><span class="tt-student-side-icon">✓</span>Daftar Tugas</button>
+  <button class="tt-student-side-link" data-student-page="learnPage" onclick="ttStudentNavigate('learnPage',this)"><span class="tt-student-side-icon">▣</span>Belajar</button>
+  <button class="tt-student-side-link" data-student-page="gardenPage" onclick="ttStudentNavigate('gardenPage',this)"><span class="tt-student-side-icon">♧</span>Progres</button>
+  <button class="tt-student-side-link" data-student-page="profilePage" onclick="ttStudentNavigate('profilePage',this)"><span class="tt-student-side-icon">♙</span>Profil</button>
+ </nav>
+ <div class="tt-student-side-spacer"></div>
+ <a class="tt-student-side-link" href="./panduan.html" style="text-decoration:none"><span class="tt-student-side-icon">ⓘ</span>Panduan</a>
+ <button class="tt-student-side-link logout" onclick="ttLogout()"><span class="tt-student-side-icon">⇥</span>Keluar</button>
+</aside>
+<div class="tt-student-sidebar-backdrop" onclick="ttStudentToggleSidebar(false)"></div>
 
 <!-- ================= HEADER ================= -->
 
@@ -2014,6 +2123,18 @@ input:focus,textarea:focus,select:focus{border-color:#6d9dc8!important;box-shado
 
 <!-- ================= RENCANA BELAJAR ================= -->
 <section class="page" id="plannerPage">
+
+<div class="tt-student-calendar-layout" id="ttStudentCalendar">
+ <section class="tt-calendar-panel">
+  <div class="tt-calendar-month"><button type="button" onclick="ttStudentCalendarMove(-1)" aria-label="Bulan sebelumnya">‹</button><strong id="ttStudentCalendarMonth">Bulan Tahun</strong><button type="button" onclick="ttStudentCalendarMove(1)" aria-label="Bulan berikutnya">›</button></div>
+  <div class="tt-calendar-grid" id="ttStudentCalendarGrid"></div>
+ </section>
+ <aside class="tt-calendar-detail">
+  <h3>Detail Jadwal</h3><p id="ttStudentCalendarDate">Pilih tanggal untuk melihat rencana.</p>
+  <div id="ttStudentCalendarEvents" class="tt-calendar-empty">Pilih tanggal pada kalender.</div>
+  <button class="btn" type="button" style="width:100%;margin-top:12px" onclick="document.getElementById('planTitle')?.focus()">＋ Tambah Jadwal</button>
+ </aside>
+</div>
   <div class="page-title">
     <h2>🗓️ Rencana Belajar</h2>
     <p>Susun langkah yang realistis agar tugas tidak menumpuk di akhir.</p>
@@ -2310,6 +2431,15 @@ input:focus,textarea:focus,select:focus{border-color:#6d9dc8!important;box-shado
   </div>
 </section>
 
+
+<section class="page" id="profilePage">
+ <div class="page-title"><h2>Profil Siswa</h2><p>Informasi akun dan Guru BK pendampingmu.</p></div>
+ <div class="card">
+  <div class="tt-profile-page-card"><div class="tt-profile-avatar" id="ttStudentProfileInitial">S</div><div><h2 id="ttStudentProfileName" style="font-size:20px;color:#244d78">Siswa TemanTumbuh</h2><p id="ttStudentProfileEmail" style="font-size:12px;color:#8090a2;margin-top:5px">Email akun</p><button class="btn btn-secondary" type="button" onclick="changeUserName()" style="margin-top:10px">✎ Ubah nama tampilan</button></div></div>
+  <div class="tt-profile-meta"><div><small>Peran akun</small><strong>Siswa</strong></div><div><small>Status Guru BK</small><strong id="ttStudentProfileTeacherStatus">Memuat...</strong></div><div><small>Guru BK pendamping</small><strong id="ttStudentProfileTeacher">Memuat...</strong></div><div><small>Nama tampilan</small><strong id="ttStudentProfileDisplayName">—</strong></div></div>
+ </div>
+ <div class="card"><div class="card-title">Akun TemanTumbuh</div><p class="card-desc">Data tugas, rencana belajar, refleksi, dan evaluasi tetap menggunakan penyimpanan akun yang sama seperti sebelumnya.</p><button class="btn btn-secondary" type="button" onclick="ttSyncNow()">↻ Sinkronkan data</button></div>
+</section>
 <!-- ================= BOTTOM NAV ================= -->
 
 <nav class="bottom-nav">
@@ -4623,5 +4753,79 @@ body.tt-guru-mode{padding:0!important;background:#f2f5fa!important}
  #ttTeacher .tt-report-heading{margin-top:0}
 }
 </style>
+
+<script id="tt-student-sidebar-calendar-script">
+(function(){
+ let ttCalendarMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+ let ttCalendarSelected=new Date().toISOString().slice(0,10);
+ function ttDateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+ function ttReadPlans(){try{return typeof getStudyPlans==='function'?getStudyPlans():JSON.parse(localStorage.getItem('temanTumbuhStudyPlans')||'[]');}catch(e){return [];}}
+ window.ttStudentCalendarMove=function(delta){ttCalendarMonth.setMonth(ttCalendarMonth.getMonth()+delta);ttRenderStudentCalendar();};
+ window.ttStudentCalendarSelect=function(key){ttCalendarSelected=key;ttRenderStudentCalendar();};
+ window.ttRenderStudentCalendar=function(){
+  const grid=document.getElementById('ttStudentCalendarGrid');if(!grid)return;
+  const title=document.getElementById('ttStudentCalendarMonth');
+  title.textContent=ttCalendarMonth.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+  const plans=ttReadPlans();const first=new Date(ttCalendarMonth.getFullYear(),ttCalendarMonth.getMonth(),1);
+  const start=(first.getDay()+6)%7;const days=new Date(ttCalendarMonth.getFullYear(),ttCalendarMonth.getMonth()+1,0).getDate();
+  const prevDays=new Date(ttCalendarMonth.getFullYear(),ttCalendarMonth.getMonth(),0).getDate();
+  const today=ttDateKey(new Date());let cells='';
+  ['Sen','Sel','Rab','Kam','Jum','Sab','Min'].forEach(d=>cells+='<div class="tt-calendar-weekday">'+d+'</div>');
+  for(let i=0;i<42;i++){
+   let date,muted=false;
+   if(i<start){date=new Date(ttCalendarMonth.getFullYear(),ttCalendarMonth.getMonth()-1,prevDays-start+i+1);muted=true;}
+   else if(i>=start+days){date=new Date(ttCalendarMonth.getFullYear(),ttCalendarMonth.getMonth()+1,i-start-days+1);muted=true;}
+   else date=new Date(ttCalendarMonth.getFullYear(),ttCalendarMonth.getMonth(),i-start+1);
+   const key=ttDateKey(date),has=plans.some(p=>p&&p.date===key);
+   const cls=['tt-calendar-day',muted?'muted':'',key===today?'today':'',key===ttCalendarSelected?'selected':'',has?'has-plan':''].filter(Boolean).join(' ');
+   cells+='<button type="button" class="'+cls+'" onclick="ttStudentCalendarSelect(\''+key+'\')">'+date.getDate()+'</button>';
+  }
+  grid.innerHTML=cells;
+  const selected=new Date(ttCalendarSelected+'T00:00:00');
+  document.getElementById('ttStudentCalendarDate').textContent=selected.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const dayPlans=plans.filter(p=>p&&p.date===ttCalendarSelected);
+  const events=document.getElementById('ttStudentCalendarEvents');
+  events.className=dayPlans.length?'':'tt-calendar-empty';
+  events.innerHTML=dayPlans.length?dayPlans.map(p=>'<div class="tt-calendar-event"><strong>'+String(p.title||'Rencana belajar').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</strong><small>'+(Number(p.minutes)||25)+' menit · '+(p.done?'Selesai':'Belum selesai')+'</small></div>').join(''):'Belum ada rencana pada tanggal ini. Tambahkan rencana belajar melalui formulir di bawah kalender.';
+ };
+ window.ttStudentToggleSidebar=function(force){const app=document.getElementById('ttStudentApp');if(!app)return;if(force===false)app.classList.remove('tt-sidebar-open');else app.classList.toggle('tt-sidebar-open');};
+ window.ttStudentNavigate=function(page,button){
+  if(typeof showPage==='function')showPage(page);
+  document.querySelectorAll('#ttStudentApp .tt-student-side-link[data-student-page]').forEach(b=>b.classList.toggle('active',b.dataset.studentPage===page));
+  ttStudentToggleSidebar(false);
+  if(page==='plannerPage')ttRenderStudentCalendar();
+  if(page==='profilePage')ttRenderStudentProfile();
+ };
+ window.ttStudentOpenChat=function(){if(typeof ttOpenStudentChat==='function')ttOpenStudentChat();else alert('Fitur konsultasi belum siap. Silakan muat ulang halaman.');};
+ window.ttRenderStudentProfile=function(){
+  const name=localStorage.getItem('taskGardenUserName')||ttCurrentProfile?.full_name||'Siswa TemanTumbuh';
+  const email=ttActiveUser?.email||'Email tidak tersedia';
+  const teacher=document.getElementById('ttStudentTeacherName')?.textContent||'Belum terhubung';
+  const status=document.getElementById('ttStudentTeacherStatus')?.textContent||'Belum terhubung';
+  const initials=String(name).trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'S';
+  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+  set('ttStudentProfileName',name);set('ttStudentProfileEmail',email);set('ttStudentProfileInitial',initials);set('ttStudentProfileTeacher',teacher);set('ttStudentProfileTeacherStatus',status);set('ttStudentProfileDisplayName',name);
+ };
+ const oldShowPage=window.showPage;
+ if(typeof oldShowPage==='function'&&!oldShowPage.__ttStudentSidebarWrapped){
+  const wrapped=function(pageId){oldShowPage(pageId);document.querySelectorAll('#ttStudentApp .tt-student-side-link[data-student-page]').forEach(b=>b.classList.toggle('active',b.dataset.studentPage===pageId));if(pageId==='plannerPage')ttRenderStudentCalendar();if(pageId==='profilePage')ttRenderStudentProfile();};
+  wrapped.__ttStudentSidebarWrapped=true;window.showPage=wrapped;
+ }
+ document.addEventListener('DOMContentLoaded',()=>{
+  const app=document.getElementById('ttStudentApp');if(!app)return;
+  app.classList.add('tt-student-shell');document.body.classList.add('tt-student-mode');
+  const headerTop=app.querySelector('.header-top');
+  if(headerTop&&!headerTop.querySelector('.tt-mobile-sidebar-toggle')){
+   const toggle=document.createElement('button');toggle.type='button';toggle.className='tt-mobile-sidebar-toggle';toggle.textContent='☰';toggle.setAttribute('aria-label','Buka menu');toggle.onclick=()=>ttStudentToggleSidebar();headerTop.prepend(toggle);
+  }
+  ttRenderStudentCalendar();
+  const originalUpdate=window.updateUserNameUI;
+  if(typeof originalUpdate==='function'&&!originalUpdate.__ttProfileWrapped){
+   const wrapped=function(){originalUpdate();ttRenderStudentProfile();};wrapped.__ttProfileWrapped=true;window.updateUserNameUI=wrapped;
+  }
+  setTimeout(ttRenderStudentProfile,500);
+ });
+})();
+</script>
 </body>
 </html>
