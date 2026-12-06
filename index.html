@@ -3695,7 +3695,7 @@ function ttScheduleSync(key,value){
   ttSyncTimers.set(key,timer);
 }
 async function ttFlushPendingSync(){
-  if(!ttActiveUser)return true;
+  if(!ttActiveUser||ttCurrentProfile?.role!=='siswa')return true;
   const ownerId=ttActiveUser.id;
   const jobs=[];
   TT_DATA_KEYS.forEach(key=>{
@@ -3830,13 +3830,10 @@ async function ttSendChat(event){
 }
 
 async function ttLogout(){
-  const button=event?.currentTarget;
-  if(button)button.disabled=true;
   try{
     const saved=await ttFlushPendingSync();
     if(!saved){
       alert('Masih ada perubahan yang belum berhasil tersimpan ke cloud. Periksa koneksi, tunggu hingga sinkronisasi berhasil, lalu coba keluar kembali. Data lokal tetap dipertahankan.');
-      if(button)button.disabled=false;
       return;
     }
     ttActiveUser=null;
@@ -3845,7 +3842,6 @@ async function ttLogout(){
     location.reload();
   }catch(error){
     alert('Proses keluar belum berhasil: '+ttFriendlyError(error));
-    if(button)button.disabled=false;
   }
 }
 document.addEventListener('DOMContentLoaded',async()=>{
