@@ -3637,7 +3637,7 @@ async function ttAfterAuth(user){
     // Kode undangan disimpan juga di metadata Auth agar tidak hilang saat
     // pendaftaran memerlukan konfirmasi email atau login dari perangkat lain.
     const pendingCode=(localStorage.getItem('ttPendingTeacherCode')||user.user_metadata?.invite_code||'').trim().toUpperCase();
-    if(pendingCode && !profile.teacher_id){
+    if(pendingCode){
       // Hubungkan akun siswa berdasarkan kode undangan. RPC ini dipakai untuk
       // setiap akun baru; tidak perlu membuat relasi atau SQL manual per siswa.
       const {error:joinError}=await ttSupabase.rpc('tt_join_teacher_by_code_v2',{p_invite_code:pendingCode});
@@ -4058,6 +4058,7 @@ async function ttLogout(){
     ttActiveUser=null;
     await ttSupabase.auth.signOut();
     TT_DATA_KEYS.forEach(k=>localStorage.removeItem(k));
+    localStorage.removeItem('ttPendingTeacherCode');
     if(dirtyKey)localStorage.removeItem(dirtyKey);
     if(recoveryKey)localStorage.removeItem(recoveryKey);
     location.reload();
