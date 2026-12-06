@@ -1,4 +1,4 @@
-const CACHE_NAME = "teman-tumbuh-v37-password-recovery-generic-teachers";
+const CACHE_NAME = "teman-tumbuh-v38-auth-reset-generic-invites";
 const APP_SHELL = [
   "./",
   "./index.html",
