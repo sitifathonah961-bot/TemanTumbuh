@@ -3741,6 +3741,9 @@ async function ttLoadStudentData(userId,fullName){
   let loadError=null;
   const localBefore={};
   TT_DATA_KEYS.forEach(key=>{localBefore[key]=localStorage.getItem(key);});
+  // Satu kali pemulihan untuk data lokal dari versi lama yang mungkin belum tersinkron.
+  const recoveryKey='ttProgressRecoveryChecked:'+userId;
+  const legacyRecoveryPending=localStorage.getItem(recoveryKey)!=='1';
   try{
     const {data,error}=await ttSupabase.from('student_data').select('category,payload').eq('owner_id',userId);
     if(error)throw error;
@@ -3748,8 +3751,16 @@ async function ttLoadStudentData(userId,fullName){
     const cloudCategories=new Set(cloudRows.map(row=>row.category));
     const dirtyAtLoad=new Set(ttGetDirtyKeys(userId));
     cloudRows.forEach(row=>{
-      // Data yang masih bertanda belum tersinkron lebih baru daripada snapshot cloud.
-      if(!dirtyAtLoad.has(row.category))localStorage.setItem(row.category,JSON.stringify(row.payload));
+      const localValue=localBefore[row.category];
+      let legacyConflict=false;
+      if(legacyRecoveryPending&&localValue!==null){
+        let normalizedLocal=localValue;
+        try{normalizedLocal=JSON.stringify(JSON.parse(localValue));}catch(error){}
+        legacyConflict=normalizedLocal!==JSON.stringify(row.payload);
+        if(legacyConflict)ttMarkDirty(row.category,true,userId);
+      }
+      // Jangan menimpa perubahan lokal versi lama yang belum pernah tercatat status sync-nya.
+      if(!dirtyAtLoad.has(row.category)&&!legacyConflict)localStorage.setItem(row.category,JSON.stringify(row.payload));
     });
     if(!cloudCategories.has('taskGardenUserName')&&!localBefore.taskGardenUserName&&fullName){
       localStorage.setItem('taskGardenUserName',fullName);
@@ -3776,13 +3787,16 @@ async function ttLoadStudentData(userId,fullName){
   priorityTasks=JSON.parse(localStorage.getItem('taskGardenPriorityTasks')||'[]');
   missions=JSON.parse(localStorage.getItem('taskGardenTargets')||'[]');
   reflection=JSON.parse(localStorage.getItem('taskGardenReflection')||'null');
+  let recoverySuccessful=!loadError;
   if(rescueKeys.length){
     const ok=await ttSyncSelectedKeys(userId,rescueKeys);
+    recoverySuccessful=recoverySuccessful&&ok;
     if(!ok)ttSetSyncStatus('Sebagian data lokal belum tersimpan ke cloud. Data tetap ada di perangkat; tekan Coba sinkronkan.','error');
     else ttSetSyncStatus('Data lokal yang belum tersimpan berhasil dipulihkan ke cloud.','success');
   }else if(!loadError){
     ttSetSyncStatus('Data akun berhasil dimuat dan diperiksa dari cloud.','success');
   }
+  if(recoverySuccessful)localStorage.setItem(recoveryKey,'1');
   // Kegagalan jaringan tidak perlu memaksa siswa keluar dan tidak menghapus data lokal.
   return true;
 }
@@ -4040,10 +4054,12 @@ async function ttLogout(){
       return;
     }
     const dirtyKey=ttDirtyStorageKey(ttActiveUser?.id);
+    const recoveryKey=ttActiveUser?.id?'ttProgressRecoveryChecked:'+ttActiveUser.id:null;
     ttActiveUser=null;
     await ttSupabase.auth.signOut();
     TT_DATA_KEYS.forEach(k=>localStorage.removeItem(k));
     if(dirtyKey)localStorage.removeItem(dirtyKey);
+    if(recoveryKey)localStorage.removeItem(recoveryKey);
     location.reload();
   }catch(error){
     alert('Proses keluar belum berhasil: '+ttFriendlyError(error));
