@@ -3746,7 +3746,11 @@ async function ttLoadStudentData(userId,fullName){
     if(error)throw error;
     cloudRows=(data||[]).filter(row=>TT_DATA_KEYS.includes(row.category));
     const cloudCategories=new Set(cloudRows.map(row=>row.category));
-    cloudRows.forEach(row=>localStorage.setItem(row.category,JSON.stringify(row.payload)));
+    const dirtyAtLoad=new Set(ttGetDirtyKeys());
+    cloudRows.forEach(row=>{
+      // Data yang masih bertanda belum tersinkron lebih baru daripada snapshot cloud.
+      if(!dirtyAtLoad.has(row.category))localStorage.setItem(row.category,JSON.stringify(row.payload));
+    });
     if(!cloudCategories.has('taskGardenUserName')&&!localBefore.taskGardenUserName&&fullName){
       localStorage.setItem('taskGardenUserName',fullName);
     }
@@ -3761,9 +3765,10 @@ async function ttLoadStudentData(userId,fullName){
   }
   // Setelah status hidrasi selesai, unggah kategori lokal yang belum ada di cloud.
   const cloudCategories=new Set(cloudRows.map(row=>row.category));
+  const dirtyAfterLoad=new Set(ttGetDirtyKeys());
   const rescueKeys=TT_DATA_KEYS.filter(key=>{
     const current=localStorage.getItem(key);
-    return current!==null&&(loadError!==null||!cloudCategories.has(key));
+    return current!==null&&(loadError!==null||!cloudCategories.has(key)||dirtyAfterLoad.has(key));
   });
   // Muat ulang variabel fitur dari gabungan cloud dan data lokal yang dipertahankan.
   tasks=JSON.parse(localStorage.getItem('taskGardenTasks')||'[]');
@@ -3789,6 +3794,20 @@ function ttSetSyncStatus(message,state){
 }
 const ttSyncVersions=new Map();
 const ttSyncJobs=new Map();
+const TT_DIRTY_STORAGE_KEY='ttDirtyDataKeys';
+function ttGetDirtyKeys(){
+ try{
+  const value=JSON.parse(localStorage.getItem(TT_DIRTY_STORAGE_KEY)||'[]');
+  return Array.isArray(value)?value.filter(key=>TT_DATA_KEYS.includes(key)):[];
+ }catch(error){return [];}
+}
+function ttMarkDirty(key,isDirty){
+ if(!TT_DATA_KEYS.includes(key))return;
+ const dirty=new Set(ttGetDirtyKeys());
+ if(isDirty)dirty.add(key);else dirty.delete(key);
+ if(dirty.size)localStorage.setItem(TT_DIRTY_STORAGE_KEY,JSON.stringify([...dirty]));
+ else localStorage.removeItem(TT_DIRTY_STORAGE_KEY);
+}
 async function ttWriteStudentData(ownerId,key,value,version){
   let payload;
   try{payload=JSON.parse(value);}catch(e){payload=value;}
@@ -3812,7 +3831,10 @@ async function ttWriteStudentData(ownerId,key,value,version){
         if(error)throw error;
         if(!data)throw new Error('Server belum mengonfirmasi penyimpanan data.');
       }
-      if(ttSyncVersions.get(key)===version)ttSetSyncStatus('Semua perubahan terakhir tersimpan ke cloud.','success');
+      if(ttSyncVersions.get(key)===version){
+        ttMarkDirty(key,false);
+        ttSetSyncStatus('Semua perubahan terakhir tersimpan ke cloud.','success');
+      }
       return true;
     }catch(error){
       if(attempt===2){
@@ -3858,6 +3880,7 @@ function ttScheduleSync(key,value){
   const ownerId=ttActiveUser.id;
   const version=(ttSyncVersions.get(key)||0)+1;
   ttSyncVersions.set(key,version);
+  ttMarkDirty(key,true);
   ttSetSyncStatus('Menyimpan perubahan ke cloud…', 'pending');
   if(ttSyncTimers.has(key)) clearTimeout(ttSyncTimers.get(key));
   const timer=setTimeout(()=>{
@@ -3876,6 +3899,7 @@ async function ttFlushPendingSync(){
     if(ttSyncTimers.has(key)){clearTimeout(ttSyncTimers.get(key));ttSyncTimers.delete(key);}
     const version=(ttSyncVersions.get(key)||0)+1;
     ttSyncVersions.set(key,version);
+    ttMarkDirty(key,true);
     jobs.push(ttRunSync(ownerId,key,value,version));
   });
   const results=await Promise.all(jobs);
