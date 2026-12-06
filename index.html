@@ -4039,10 +4039,11 @@ async function ttLogout(){
       alert('Masih ada perubahan yang belum berhasil tersimpan ke cloud. Periksa koneksi, tunggu hingga sinkronisasi berhasil, lalu coba keluar kembali. Data lokal tetap dipertahankan.');
       return;
     }
+    const dirtyKey=ttDirtyStorageKey(ttActiveUser?.id);
     ttActiveUser=null;
     await ttSupabase.auth.signOut();
     TT_DATA_KEYS.forEach(k=>localStorage.removeItem(k));
-    localStorage.removeItem(ttDirtyStorageKey(ttActiveUser?.id));
+    if(dirtyKey)localStorage.removeItem(dirtyKey);
     location.reload();
   }catch(error){
     alert('Proses keluar belum berhasil: '+ttFriendlyError(error));
