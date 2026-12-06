@@ -1,7 +1,8 @@
-const CACHE_NAME = "teman-tumbuh-v30-blue-landing";
+const CACHE_NAME = "teman-tumbuh-v31-separate-auth-page";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./masuk.html",
   "./manifest.json",
   "./panduan.html",
   "./icon-192.png",
