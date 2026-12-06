@@ -1,4 +1,4 @@
-const CACHE_NAME = "teman-tumbuh-v29-guide-blue";
+const CACHE_NAME = "teman-tumbuh-v30-blue-landing";
 const APP_SHELL = [
   "./",
   "./index.html",
