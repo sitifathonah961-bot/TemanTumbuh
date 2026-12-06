@@ -1546,23 +1546,8 @@ input:focus,textarea:focus,select:focus{border-color:#6d9dc8!important;box-shado
 #ttPortal .tt-feature-icon{width:43px;height:43px;border-radius:13px;background:#e8f2fc;color:#2867a8;display:grid;place-items:center;font-size:25px;flex:0 0 auto}
 #ttPortal .tt-feature strong{display:block;font-size:13px;color:#2a4868}
 #ttPortal .tt-feature small{display:block;font-size:11px;color:#7a8ea2;margin-top:3px}
-#ttPortal .tt-auth-area{max-width:540px;margin:28px auto 10px;scroll-margin-top:24px}
-#ttPortal .tt-auth-area[hidden]{display:none!important}
-#ttPortal .tt-auth-card{background:#fff;border:1px solid #d8e5f0;border-radius:22px;padding:25px;box-shadow:0 12px 35px #193d5c16}
-#ttPortal .tt-auth-heading{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px}
-#ttPortal .tt-auth-kicker{font-size:10px;color:#2671ad;font-weight:800;letter-spacing:1.4px}
-#ttPortal .tt-auth-heading h2{font-size:23px;color:#173b60;margin:5px 0 4px}
-#ttPortal .tt-auth-heading p{font-size:12px;color:#71849a;margin:0}
-#ttPortal .tt-auth-close{width:34px;height:34px;border:1px solid #dce6ef;border-radius:50%;background:#fff;color:#60778e;cursor:pointer;font-size:16px}
-#ttPortal .tt-auth-card label{display:block;font-size:12px;font-weight:700;color:#415b74;margin:13px 0 6px}
-#ttPortal .tt-auth-card input,#ttPortal .tt-auth-card select{width:100%;border:1px solid #d5e1ec;border-radius:11px;padding:13px 14px;background:#fbfdff;color:#223f5c;font:15px Arial,sans-serif;outline:none}
-#ttPortal .tt-auth-card input:focus,#ttPortal .tt-auth-card select:focus{border-color:#4684bd;box-shadow:0 0 0 3px #deecf9}
-#ttPortal .tt-auth-card .tt-action{width:100%;border:0;border-radius:11px;padding:13px;margin-top:12px;background:#245fba;color:#fff;font-weight:800;font-size:14px;cursor:pointer}
-#ttPortal .tt-auth-card .tt-action.tt-secondary{background:#edf4fa;color:#285b87}
-#ttPortal .tt-auth-card .tt-error{color:#b54747;font-size:12px;min-height:16px;margin-top:9px}
-#ttPortal .tt-auth-card .tt-note{font-size:11px;line-height:1.5;color:#71849a;margin-top:12px}
-#ttPortal .tt-auth-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid #e7edf3;margin-top:18px;padding-top:13px;color:#75899d;font-size:11px}
-#ttPortal .tt-auth-foot a{color:#28699f;text-decoration:none;font-weight:700}
+#ttPortal .tt-portal-notice:empty{display:none}
+#ttPortal .tt-portal-notice{max-width:800px;margin:14px auto 0;padding:12px 15px;border:1px solid #f0dfa9;border-radius:11px;background:#fff8e8;color:#735b1e;font-size:12px;line-height:1.5}
 #ttPortal .tt-landing-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 5px 0;color:#8193a5;font-size:11px}
 #ttPortal .tt-landing-footer a{color:#47749c;text-decoration:none;font-weight:700}
 @media(max-width:900px){
@@ -1603,9 +1588,6 @@ input:focus,textarea:focus,select:focus{border-color:#6d9dc8!important;box-shado
  #ttPortal .tt-feature-icon{width:36px;height:36px;font-size:20px;border-radius:10px}
  #ttPortal .tt-feature strong{font-size:11px}
  #ttPortal .tt-feature small{font-size:9px}
- #ttPortal .tt-auth-area{margin:20px auto 5px}
- #ttPortal .tt-auth-card{padding:19px}
- #ttPortal .tt-auth-heading h2{font-size:20px}
  #ttPortal .tt-landing-footer{font-size:10px;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){#ttPortal .tt-start-button{transition:none}}
@@ -1623,7 +1605,7 @@ input:focus,textarea:focus,select:focus{border-color:#6d9dc8!important;box-shado
    <nav class="tt-landing-nav" aria-label="Navigasi utama">
     <a href="./panduan.html">Panduan Penggunaan</a>
     <a href="#ttLandingFeatures">Fitur</a>
-    <a class="tt-nav-login" href="#ttAuthArea" onclick="ttOpenAuth();return false;">Masuk</a>
+    <a class="tt-nav-login" href="./masuk.html" >Masuk</a>
    </nav>
   </header>
 
@@ -1633,7 +1615,7 @@ input:focus,textarea:focus,select:focus{border-color:#6d9dc8!important;box-shado
      <div class="tt-hero-eyebrow"><span></span> TEMAN TUMBUH · RUANG BELAJAR DIGITAL</div>
      <h1>Belajar Lebih Terarah,<br><em>Progres Makin Terlihat.</em></h1>
      <p>Atur jadwal, kelola tugas, konsultasi dengan Guru BK, dan pantau perkembangan belajarmu dalam satu platform.</p>
-     <button id="ttStartButton" class="tt-start-button" type="button" onclick="ttOpenAuth()">Mulai Sekarang <span aria-hidden="true">→</span></button>
+     <button id="ttStartButton" class="tt-start-button" type="button" onclick="window.location.href='./masuk.html'">Mulai Sekarang <span aria-hidden="true">→</span></button>
      <div class="tt-hero-caption"><span class="tt-caption-check">✓</span> Satu ruang untuk merencanakan, bertumbuh, dan berkembang.</div>
     </div>
 
@@ -1706,42 +1688,7 @@ input:focus,textarea:focus,select:focus{border-color:#6d9dc8!important;box-shado
     <div class="tt-feature"><span class="tt-feature-icon">▥</span><span><strong>Refleksi & Evaluasi</strong><small>Pantau perkembangan</small></span></div>
    </section>
 
-   <section class="tt-auth-area" id="ttAuthArea" aria-hidden="true" hidden>
-    <div class="tt-auth-card">
-     <div class="tt-auth-heading"><div><span class="tt-auth-kicker">SELAMAT DATANG</span><h2 id="ttAuthTitle">Masuk ke TemanTumbuh</h2><p>Gunakan akunmu untuk melanjutkan perjalanan belajar.</p></div><button type="button" class="tt-auth-close" onclick="ttCloseAuth()" aria-label="Tutup formulir masuk">✕</button></div>
-     <div id="ttLoginPanel">
-      <label for="ttLoginEmail">Email</label>
-      <input id="ttLoginEmail" type="email" autocomplete="email" placeholder="nama@email.com">
-      <label for="ttLoginPassword">Password</label>
-      <input id="ttLoginPassword" type="password" autocomplete="current-password" placeholder="Masukkan password">
-      <button class="tt-action" onclick="ttLogin()">Masuk ke TemanTumbuh</button>
-      <button class="tt-action tt-secondary" onclick="ttShowRegister()">Belum punya akun? Daftar</button>
-      <div id="ttLoginError" class="tt-error" role="status" aria-live="polite"></div>
-     </div>
-     <div id="ttRegisterPanel" class="tt-hidden">
-      <label for="ttRegName">Nama lengkap</label>
-      <input id="ttRegName" maxlength="50" autocomplete="name" placeholder="Nama kamu">
-      <label for="ttRegEmail">Email</label>
-      <input id="ttRegEmail" type="email" autocomplete="email" placeholder="nama@email.com">
-      <label for="ttRegPassword">Password (minimal 8 karakter)</label>
-      <input id="ttRegPassword" type="password" autocomplete="new-password" placeholder="Buat password">
-      <label for="ttRegRole">Daftar sebagai</label>
-      <select id="ttRegRole" onchange="ttRoleChanged()">
-       <option value="siswa">Siswa</option>
-       <option value="guru">Guru BK</option>
-      </select>
-      <div id="ttJoinCodeWrap">
-       <label for="ttJoinCode">Kode undangan dari Guru BK</label>
-       <input id="ttJoinCode" maxlength="12" placeholder="Masukkan kode guru">
-      </div>
-      <button class="tt-action" onclick="ttRegister()">Buat akun</button>
-      <button class="tt-action tt-secondary" onclick="ttShowLogin()">Sudah punya akun? Masuk</button>
-      <div id="ttRegisterError" class="tt-error" role="status" aria-live="polite"></div>
-      <p class="tt-note">Setelah mendaftar, buka email untuk konfirmasi akun sebelum masuk.</p>
-     </div>
-     <div class="tt-auth-foot"><span>🔒 Akun dan progres tersimpan online.</span><a href="./panduan.html">Lihat panduan penggunaan</a></div>
-    </div>
-   </section>
+   <div id="ttLoginError" class="tt-portal-notice" role="status" aria-live="polite"></div>
   </main>
   <footer class="tt-landing-footer"><span>© TemanTumbuh</span><span>Tumbuh Teratur, Belajar Lebih Baik.</span><a href="./panduan.html">Panduan Penggunaan</a></footer>
  </div>
@@ -3616,39 +3563,6 @@ let ttChatLoading = false;
 const ttSyncTimers = new Map();
 let ttHydrating = false;
 
-function ttOpenAuth(){
-  const area=document.getElementById('ttAuthArea');
-  if(!area)return;
-  area.hidden=false;
-  area.setAttribute('aria-hidden','false');
-  area.scrollIntoView({behavior:'smooth',block:'start'});
-  setTimeout(()=>document.getElementById('ttLoginEmail')?.focus({preventScroll:true}),350);
-}
-function ttCloseAuth(){
-  const area=document.getElementById('ttAuthArea');
-  if(!area)return;
-  area.hidden=true;
-  area.setAttribute('aria-hidden','true');
-  document.getElementById('ttStartButton')?.focus({preventScroll:true});
-}
-function ttShowRegister(){
-  ttOpenAuth();
-  document.getElementById('ttLoginPanel').classList.add('tt-hidden');
-  document.getElementById('ttRegisterPanel').classList.remove('tt-hidden');
-  document.getElementById('ttAuthTitle').textContent='Buat akun TemanTumbuh';
-  document.getElementById('ttRegName')?.focus({preventScroll:true});
-}
-function ttShowLogin(){
-  ttOpenAuth();
-  document.getElementById('ttRegisterPanel').classList.add('tt-hidden');
-  document.getElementById('ttLoginPanel').classList.remove('tt-hidden');
-  document.getElementById('ttAuthTitle').textContent='Masuk ke TemanTumbuh';
-  document.getElementById('ttLoginEmail')?.focus({preventScroll:true});
-}
-function ttRoleChanged(){
-  const isStudent = document.getElementById('ttRegRole').value === 'siswa';
-  document.getElementById('ttJoinCodeWrap').classList.toggle('tt-hidden', !isStudent);
-}
 function ttMessage(id, message){
   const el=document.getElementById(id); if(el) el.textContent=message||'';
 }
@@ -3659,50 +3573,6 @@ function ttFriendlyError(error){
   if(/Password should be at least/i.test(m)) return 'Password minimal 8 karakter.';
   if(/failed to fetch|network request failed|fetch failed/i.test(m)) return 'Tidak dapat terhubung ke Supabase. Periksa internet dan pastikan project Supabase sudah aktif.';
   return m;
-}
-async function ttRegister(){
-  const nama=document.getElementById('ttRegName').value.trim();
-  const email=document.getElementById('ttRegEmail').value.trim();
-  const password=document.getElementById('ttRegPassword').value;
-  const role=document.getElementById('ttRegRole').value;
-  const code=document.getElementById('ttJoinCode').value.trim().toUpperCase();
-  ttMessage('ttRegisterError','');
-  if(nama.length<2){ttMessage('ttRegisterError','Nama minimal 2 karakter.');return;}
-  if(role==='siswa' && !code){ttMessage('ttRegisterError','Masukkan kode undangan dari Guru BK terlebih dahulu.');return;}
-  if(!email){ttMessage('ttRegisterError','Masukkan email yang valid.');return;}
-  if(password.length<8){ttMessage('ttRegisterError','Password minimal 8 karakter.');return;}
-  if(role==='siswa' && code) localStorage.setItem('ttPendingTeacherCode',code);
-  else localStorage.removeItem('ttPendingTeacherCode');
-  try{
-    const {data,error}=await ttSupabase.auth.signUp({
-      email,password,
-      options:{emailRedirectTo:'https://sitifathonah961-bot.github.io/TemanTumbuh/',data:{full_name:nama,role,invite_code:role==='siswa'?code:null}}
-    });
-    if(error){ttMessage('ttRegisterError',ttFriendlyError(error));return;}
-    if(data.session){
-      await ttAfterAuth(data.session.user);
-    }else{
-      ttMessage('ttRegisterError','Pendaftaran berhasil. Silakan buka email untuk konfirmasi, lalu masuk menggunakan email dan password.');
-      ttShowLogin();
-    }
-  }catch(error){ttMessage('ttRegisterError',ttFriendlyError(error));}
-}
-async function ttLogin(){
-  const email=document.getElementById('ttLoginEmail').value.trim();
-  const password=document.getElementById('ttLoginPassword').value;
-  ttOpenAuth();
-  ttMessage('ttLoginError','');
-  if(!email||!password){ttMessage('ttLoginError','Isi email dan password terlebih dahulu.');return;}
-  try{
-    const {data,error}=await ttSupabase.auth.signInWithPassword({email,password});
-    if(error){ttMessage('ttLoginError',ttFriendlyError(error));return;}
-    await ttAfterAuth(data.user);
-  }catch(error){
-    const message=String(error&&error.message||error||'');
-    ttMessage('ttLoginError',/failed to fetch|network|fetch/i.test(message)
-      ?'Tidak dapat terhubung ke server. Periksa internet dan pastikan layanan Supabase aktif, lalu coba lagi.'
-      :ttFriendlyError(error));
-  }
 }
 async function ttAdminLoad(){
  const pending=document.getElementById('ttAdminPending'),approved=document.getElementById('ttAdminApproved'),inactive=document.getElementById('ttAdminInactive'),students=document.getElementById('ttAdminStudents'),summary=document.getElementById('ttAdminSummary'),err=document.getElementById('ttAdminError');
@@ -4070,7 +3940,6 @@ async function ttLogout(){
   }
 }
 document.addEventListener('DOMContentLoaded',async()=>{
-  ttRoleChanged();
   // Email confirmation may return the user to the app with an auth code in the URL.
   try{
     const {data:{session},error}=await ttSupabase.auth.getSession();
