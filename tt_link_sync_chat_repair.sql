@@ -22,6 +22,19 @@ $$;
 revoke all on function public.tt_is_active_approved_teacher(uuid) from public;
 grant execute on function public.tt_is_active_approved_teacher(uuid) to authenticated;
 
+-- Keep profiles readable by their owner and by the active counselor linked to a student.
+drop policy if exists "Users and their counselors can view profiles" on public.profiles;
+drop policy if exists "Users and their active counselors can view profiles" on public.profiles;
+create policy "Users and their active counselors can view profiles"
+on public.profiles for select to authenticated
+using (
+ id=(select auth.uid())
+ or (
+  teacher_id=(select auth.uid())
+  and public.tt_is_active_approved_teacher((select auth.uid()))
+ )
+);
+
 -- Ensure the private chat table exists without replacing existing messages.
 create table if not exists public.tt_chat_messages (
  id uuid primary key default gen_random_uuid(),
