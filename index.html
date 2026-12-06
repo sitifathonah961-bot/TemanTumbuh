@@ -849,7 +849,7 @@ textarea:focus{
 }
 .tt-student-profile{display:flex;align-items:center;gap:13px;margin:8px 0 18px}.tt-student-avatar{width:48px;height:48px;border-radius:16px;background:#e8f4e8;display:grid;place-items:center;font-size:25px}.tt-student-profile h2{margin:0;color:#514568}.tt-student-profile p{margin:4px 0 0;color:#887f95;font-size:13px}.tt-student-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 22px}.tt-student-overview>div{background:#f4f1f8;border-radius:14px;padding:13px;text-align:center}.tt-student-overview strong,.tt-student-overview span{display:block}.tt-student-overview strong{font-size:22px;color:#665486}.tt-student-overview span{font-size:11px;color:#81778e}.tt-detail-heading{font-size:16px;color:#5b506c;margin:22px 0 10px}.tt-teacher-data{background:#fff;border:1px solid #eee8f3;border-radius:14px;margin:10px 0;overflow:hidden}.tt-teacher-data summary{padding:14px 15px;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;font-weight:700;color:#5c506e;list-style:none}.tt-teacher-data summary::-webkit-details-marker{display:none}.tt-teacher-data summary:after{content:'＋';color:#8a79a4}.tt-teacher-data[open] summary:after{content:'−'}.tt-teacher-data summary small{font-weight:400;color:#93899e;font-size:11px;text-align:right}.tt-teacher-data-body{padding:0 14px 14px}.tt-value-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tt-value-item{background:#f8f6fa;border-radius:10px;padding:10px;min-width:0;overflow-wrap:anywhere}.tt-value-item>span{display:block;font-size:11px;color:#8b8197;margin-bottom:5px}.tt-value-item>div{font-size:13px;color:#51485f;line-height:1.5}.tt-value-list{margin:0;padding-left:20px;display:grid;gap:8px}.tt-value-list li{padding-left:3px;line-height:1.5;color:#51485f}.tt-value-empty{color:#9b93a5;font-style:italic;font-size:12px}@media(max-width:520px){.tt-student-overview{gap:6px}.tt-student-overview>div{padding:10px 5px}.tt-student-overview strong{font-size:19px}.tt-value-grid{grid-template-columns:1fr}.tt-teacher-data summary{align-items:flex-start}.tt-teacher-data summary small{max-width:42%}}</style>
 
-  <meta name="theme-color" content="#9b85cf">
+  <meta name="theme-color" content="#173b60">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1506,51 +1506,245 @@ input:focus,textarea:focus,select:focus{border-color:#6d9dc8!important;box-shado
   #evaluationPage .tt-evaluation-grid{display:block!important}
 }
 </style>
+<style id="tt-landing-login-style">
+#ttPortal.tt-landing{min-height:100vh;padding:0;background:#f4f8fc!important;color:#183754!important;font-family:Arial,Helvetica,sans-serif!important}
+#ttPortal .tt-landing-shell{max-width:1440px;margin:0 auto;padding:24px clamp(20px,5.2vw,84px) 24px}
+#ttPortal .tt-landing-header{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:18px}
+#ttPortal .tt-brand-lockup{display:flex;align-items:center;gap:12px;text-decoration:none;color:#173b60}
+#ttPortal .tt-brand-mark{width:54px;height:54px;border-radius:15px;background:#e3f0fc;display:grid;place-items:center;font-size:31px}
+#ttPortal .tt-brand-lockup strong{display:block;font-size:23px;line-height:1.15;letter-spacing:-.5px}
+#ttPortal .tt-brand-lockup small{display:block;font-size:12px;color:#647e98;margin-top:4px}
+#ttPortal .tt-landing-nav{display:flex;align-items:center;gap:26px}
+#ttPortal .tt-landing-nav a{color:#415d79;text-decoration:none;font-size:13px;font-weight:700}
+#ttPortal .tt-landing-nav a:hover{color:#155d9c}
+#ttPortal .tt-landing-nav .tt-nav-login{padding:10px 18px;border:1px solid #c8d9e9;border-radius:999px;background:#fff;color:#245f91}
+#ttPortal .tt-hero{min-height:510px;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(430px,.96fr);align-items:center;gap:12px;position:relative;border-radius:28px;overflow:hidden;padding:30px 0 18px 4px}
+#ttPortal .tt-hero-copy{position:relative;z-index:2;padding:25px 0 42px 0;max-width:690px}
+#ttPortal .tt-hero-eyebrow{display:flex;align-items:center;gap:9px;color:#27699e;font-size:11px;font-weight:800;letter-spacing:1.5px;margin-bottom:20px}
+#ttPortal .tt-hero-eyebrow span{width:8px;height:8px;border-radius:50%;background:#36a7bf;box-shadow:0 0 0 5px #d8edf5}
+#ttPortal .tt-hero h1{font-size:clamp(38px,4.8vw,66px);line-height:1.08;letter-spacing:-2px;color:#17375e;margin:0 0 22px;font-weight:800;max-width:760px}
+#ttPortal .tt-hero h1 em{font-style:normal;color:#245fba}
+#ttPortal .tt-hero-copy>p{font-size:clamp(15px,1.35vw,18px);line-height:1.65;color:#536b84;max-width:590px;margin:0 0 28px}
+#ttPortal .tt-start-button{display:inline-flex;align-items:center;gap:22px;border:0;border-radius:999px;padding:16px 28px;background:#245fba;color:#fff;font-size:15px;font-weight:800;box-shadow:0 9px 20px #245fba30;cursor:pointer;transition:transform .18s,box-shadow .18s}
+#ttPortal .tt-start-button:hover{transform:translateY(-2px);box-shadow:0 13px 24px #245fba3b}
+#ttPortal .tt-start-button span{font-size:20px;line-height:12px}
+#ttPortal .tt-hero-caption{display:flex;align-items:center;gap:9px;color:#6b8095;font-size:12px;margin-top:19px}
+#ttPortal .tt-caption-check{display:grid;place-items:center;width:19px;height:19px;background:#def1f2;color:#17899b;border-radius:50%;font-weight:900}
+#ttPortal .tt-hero-art{height:490px;position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate}
+#ttPortal .tt-art-orbit{position:absolute;inset:18px 0 4px 12px;border-radius:45% 20% 22% 40%;background:linear-gradient(140deg,#dcecff,#8bb9f3 60%,#4a83db);z-index:-2;transform:rotate(-2deg)}
+#ttPortal .tt-student-illustration{width:100%;height:100%;position:absolute;inset:0;z-index:0;overflow:visible}
+#ttPortal .tt-art-check-card{position:absolute;left:3%;top:15%;z-index:3;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 10px 28px #1d51852a;color:#304b67;font-size:14px;font-weight:700;display:grid;gap:12px}
+#ttPortal .tt-art-check-card div{display:flex;align-items:center;gap:10px;white-space:nowrap}
+#ttPortal .tt-art-check-card span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#d9f2f0;color:#1996a5;font-size:14px}
+#ttPortal .tt-art-message{position:absolute;right:0;top:24%;z-index:3;background:#fff;border-radius:15px;padding:14px 17px;box-shadow:0 10px 28px #1d51852a;color:#1c3856;max-width:180px}
+#ttPortal .tt-art-message:after{content:"";position:absolute;left:22px;bottom:-10px;border-width:11px 10px 0 0;border-style:solid;border-color:#fff transparent transparent transparent}
+#ttPortal .tt-art-message strong{display:block;font-size:14px}.tt-art-message small{display:block;font-size:10px;color:#71849a;margin-top:4px}
+#ttPortal .tt-art-spark{position:absolute;z-index:2;color:#fff;font-size:35px}.tt-spark-one{right:17%;top:6%}.tt-spark-two{left:15%;bottom:19%}
+#ttPortal .tt-art-paper-plane{position:absolute;right:8%;top:4%;font-size:36px;color:#dff3ff;transform:rotate(-25deg);z-index:2}
+#ttPortal .tt-feature-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:18px 10px 22px;margin-top:2px;border-top:1px solid #dce7f1;border-bottom:1px solid #dce7f1}
+#ttPortal .tt-feature{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0}
+#ttPortal .tt-feature-icon{width:43px;height:43px;border-radius:13px;background:#e8f2fc;color:#2867a8;display:grid;place-items:center;font-size:25px;flex:0 0 auto}
+#ttPortal .tt-feature strong{display:block;font-size:13px;color:#2a4868}
+#ttPortal .tt-feature small{display:block;font-size:11px;color:#7a8ea2;margin-top:3px}
+#ttPortal .tt-auth-area{max-width:540px;margin:28px auto 10px;scroll-margin-top:24px}
+#ttPortal .tt-auth-area[hidden]{display:none!important}
+#ttPortal .tt-auth-card{background:#fff;border:1px solid #d8e5f0;border-radius:22px;padding:25px;box-shadow:0 12px 35px #193d5c16}
+#ttPortal .tt-auth-heading{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px}
+#ttPortal .tt-auth-kicker{font-size:10px;color:#2671ad;font-weight:800;letter-spacing:1.4px}
+#ttPortal .tt-auth-heading h2{font-size:23px;color:#173b60;margin:5px 0 4px}
+#ttPortal .tt-auth-heading p{font-size:12px;color:#71849a;margin:0}
+#ttPortal .tt-auth-close{width:34px;height:34px;border:1px solid #dce6ef;border-radius:50%;background:#fff;color:#60778e;cursor:pointer;font-size:16px}
+#ttPortal .tt-auth-card label{display:block;font-size:12px;font-weight:700;color:#415b74;margin:13px 0 6px}
+#ttPortal .tt-auth-card input,#ttPortal .tt-auth-card select{width:100%;border:1px solid #d5e1ec;border-radius:11px;padding:13px 14px;background:#fbfdff;color:#223f5c;font:15px Arial,sans-serif;outline:none}
+#ttPortal .tt-auth-card input:focus,#ttPortal .tt-auth-card select:focus{border-color:#4684bd;box-shadow:0 0 0 3px #deecf9}
+#ttPortal .tt-auth-card .tt-action{width:100%;border:0;border-radius:11px;padding:13px;margin-top:12px;background:#245fba;color:#fff;font-weight:800;font-size:14px;cursor:pointer}
+#ttPortal .tt-auth-card .tt-action.tt-secondary{background:#edf4fa;color:#285b87}
+#ttPortal .tt-auth-card .tt-error{color:#b54747;font-size:12px;min-height:16px;margin-top:9px}
+#ttPortal .tt-auth-card .tt-note{font-size:11px;line-height:1.5;color:#71849a;margin-top:12px}
+#ttPortal .tt-auth-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid #e7edf3;margin-top:18px;padding-top:13px;color:#75899d;font-size:11px}
+#ttPortal .tt-auth-foot a{color:#28699f;text-decoration:none;font-weight:700}
+#ttPortal .tt-landing-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 5px 0;color:#8193a5;font-size:11px}
+#ttPortal .tt-landing-footer a{color:#47749c;text-decoration:none;font-weight:700}
+@media(max-width:900px){
+ #ttPortal .tt-landing-shell{padding:20px 22px}
+ #ttPortal .tt-hero{grid-template-columns:1fr minmax(330px,.9fr);min-height:440px}
+ #ttPortal .tt-hero-art{height:390px}
+ #ttPortal .tt-art-check-card{left:0;top:13%;padding:12px;font-size:12px}
+ #ttPortal .tt-art-check-card span{width:20px;height:20px}
+ #ttPortal .tt-art-message{top:20%;right:-3%;padding:11px}
+ #ttPortal .tt-feature-strip{gap:10px}
+}
+@media(max-width:650px){
+ #ttPortal .tt-landing-shell{padding:16px 15px 22px}
+ #ttPortal .tt-landing-header{margin-bottom:8px;align-items:center}
+ #ttPortal .tt-brand-mark{width:43px;height:43px;font-size:26px}
+ #ttPortal .tt-brand-lockup strong{font-size:19px}
+ #ttPortal .tt-brand-lockup small{font-size:10px}
+ #ttPortal .tt-landing-nav{gap:10px}
+ #ttPortal .tt-landing-nav a{font-size:11px}
+ #ttPortal .tt-landing-nav a:first-child{display:none}
+ #ttPortal .tt-landing-nav .tt-nav-login{padding:8px 12px}
+ #ttPortal .tt-hero{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:18px 0 7px;min-height:0}
+ #ttPortal .tt-hero-copy{padding:16px 3px 0}
+ #ttPortal .tt-hero-eyebrow{font-size:9px;letter-spacing:1.1px;margin-bottom:14px}
+ #ttPortal .tt-hero h1{font-size:clamp(34px,9vw,48px);letter-spacing:-1.5px;margin-bottom:14px}
+ #ttPortal .tt-hero-copy>p{font-size:14px;margin-bottom:19px}
+ #ttPortal .tt-start-button{padding:14px 22px;font-size:14px}
+ #ttPortal .tt-hero-art{height:320px;margin-top:3px}
+ #ttPortal .tt-art-orbit{inset:8px 0 0}
+ #ttPortal .tt-art-check-card{left:0;top:9%;padding:10px 11px;border-radius:12px;font-size:10px;gap:7px}
+ #ttPortal .tt-art-check-card span{width:17px;height:17px;font-size:11px}
+ #ttPortal .tt-art-message{right:0;top:14%;max-width:137px;padding:9px 10px}
+ #ttPortal .tt-art-message strong{font-size:11px}
+ #ttPortal .tt-art-message small{font-size:9px}
+ #ttPortal .tt-art-paper-plane{font-size:25px}
+ #ttPortal .tt-feature-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 8px;padding:16px 0}
+ #ttPortal .tt-feature{justify-content:flex-start;gap:8px}
+ #ttPortal .tt-feature-icon{width:36px;height:36px;font-size:20px;border-radius:10px}
+ #ttPortal .tt-feature strong{font-size:11px}
+ #ttPortal .tt-feature small{font-size:9px}
+ #ttPortal .tt-auth-area{margin:20px auto 5px}
+ #ttPortal .tt-auth-card{padding:19px}
+ #ttPortal .tt-auth-heading h2{font-size:20px}
+ #ttPortal .tt-landing-footer{font-size:10px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){#ttPortal .tt-start-button{transition:none}}
+</style>
 </head>
 
 <body>
-<div id="ttPortal">
-  <div class="tt-box">
-    <div class="tt-brand">🌱</div>
-    <h1>TemanTumbuh</h1>
-    <p class="tt-sub">Tumbuh Teratur, Belajar Lebih Baik.<br>Masuk atau buat akun untuk melanjutkan.</p>
+<div id="ttPortal" class="tt-landing">
+ <div class="tt-landing-shell">
+  <header class="tt-landing-header">
+   <a class="tt-brand-lockup" href="./" aria-label="TemanTumbuh beranda">
+    <span class="tt-brand-mark" aria-hidden="true">🌱</span>
+    <span><strong>TemanTumbuh</strong><small>Pendampingan Belajar Digital</small></span>
+   </a>
+   <nav class="tt-landing-nav" aria-label="Navigasi utama">
+    <a href="./panduan.html">Panduan Penggunaan</a>
+    <a href="#ttLandingFeatures">Fitur</a>
+    <a class="tt-nav-login" href="#ttAuthArea" onclick="ttOpenAuth();return false;">Masuk</a>
+   </nav>
+  </header>
 
-    <div id="ttLoginPanel">
-      <h2>Masuk</h2>
-      <label>Email</label>
+  <main>
+   <section class="tt-hero">
+    <div class="tt-hero-copy">
+     <div class="tt-hero-eyebrow"><span></span> TEMAN TUMBUH · RUANG BELAJAR DIGITAL</div>
+     <h1>Belajar Lebih Terarah,<br><em>Progres Makin Terlihat.</em></h1>
+     <p>Atur jadwal, kelola tugas, konsultasi dengan Guru BK, dan pantau perkembangan belajarmu dalam satu platform.</p>
+     <button id="ttStartButton" class="tt-start-button" type="button" onclick="ttOpenAuth()">Mulai Sekarang <span aria-hidden="true">→</span></button>
+     <div class="tt-hero-caption"><span class="tt-caption-check">✓</span> Satu ruang untuk merencanakan, bertumbuh, dan berkembang.</div>
+    </div>
+
+    <div class="tt-hero-art" aria-label="Ilustrasi siswa sedang belajar menggunakan laptop">
+     <div class="tt-art-orbit"></div>
+     <div class="tt-art-spark tt-spark-one">✦</div><div class="tt-art-spark tt-spark-two">✧</div>
+     <div class="tt-art-paper-plane">➤</div>
+     <div class="tt-art-check-card">
+      <div><span>✓</span> Jadwal Belajar</div>
+      <div><span>✓</span> Target Harian</div>
+      <div><span>✓</span> Konsultasi BK</div>
+     </div>
+     <div class="tt-art-message"><strong>Tumbuh Setiap Hari!</strong><small>Mulai dari satu langkah kecil</small></div>
+     <svg class="tt-student-illustration" viewBox="0 0 700 500" role="img" aria-labelledby="ttArtTitle">
+      <title id="ttArtTitle">Siswa sedang belajar di depan laptop</title>
+      <defs>
+       <linearGradient id="ttArtBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5798e6"/><stop offset="1" stop-color="#2e65b8"/></linearGradient>
+       <linearGradient id="ttShirt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9e8f8"/></linearGradient>
+       <linearGradient id="ttDesk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ca7e9"/><stop offset="1" stop-color="#285fae"/></linearGradient>
+       <filter id="ttSoftShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+      </defs>
+      <path d="M113 95Q124 34 205 40L583 64Q648 71 649 141L634 379Q625 435 558 436L142 411Q70 402 77 337Z" fill="url(#ttArtBg)"/>
+      <circle cx="560" cy="126" r="66" fill="#8bc0f0" opacity=".22"/>
+      <circle cx="157" cy="306" r="92" fill="#96c9ee" opacity=".14"/>
+      <ellipse cx="365" cy="441" rx="257" ry="24" fill="#174b91" opacity=".24" filter="url(#ttSoftShadow)"/>
+      <!-- plant -->
+      <path d="M132 346Q121 300 143 268M137 325Q99 314 95 282Q130 285 137 325M140 303Q164 270 160 244Q130 265 140 303" fill="none" stroke="#d6f0e7" stroke-width="9" stroke-linecap="round"/>
+      <path d="M111 345L165 345L156 390L121 390Z" fill="#ecf6fb"/><path d="M107 343H169L164 355H112Z" fill="#b7dff1"/>
+      <!-- student torso -->
+      <path d="M313 345Q322 273 370 258L443 258Q500 277 515 394L281 394Z" fill="url(#ttShirt)"/>
+      <path d="M378 261L407 291L432 260L416 246H391Z" fill="#c8ddf2"/>
+      <path d="M395 278L414 280L425 360L408 379L393 356Z" fill="#244f93"/>
+      <path d="M401 289L414 295L409 311L397 299Z" fill="#fff"/>
+      <!-- neck -->
+      <path d="M385 234L390 272Q403 290 422 270L426 226Z" fill="#e9b89b"/>
+      <!-- face -->
+      <ellipse cx="409" cy="190" rx="75" ry="88" fill="#f1c7aa"/>
+      <ellipse cx="337" cy="201" rx="13" ry="22" fill="#eab99a"/>
+      <ellipse cx="480" cy="197" rx="12" ry="20" fill="#eab99a"/>
+      <!-- hair silhouette -->
+      <path d="M336 190Q311 126 355 96Q374 58 427 76Q481 71 500 129Q512 159 485 189L469 169L460 128Q432 144 390 125Q375 150 350 164L350 209Z" fill="#1c2947"/>
+      <path d="M354 148Q370 109 403 105Q443 95 470 126Q447 119 431 129Q401 146 374 135Z" fill="#26395f"/>
+      <!-- face details -->
+      <ellipse cx="384" cy="195" rx="7" ry="10" fill="#26324c"/><ellipse cx="438" cy="194" rx="7" ry="10" fill="#26324c"/>
+      <circle cx="386" cy="192" r="2.4" fill="#fff"/><circle cx="440" cy="191" r="2.4" fill="#fff"/>
+      <path d="M400 224Q412 233 426 221" fill="none" stroke="#b66e67" stroke-width="4" stroke-linecap="round"/>
+      <path d="M373 178Q384 171 394 177M430 176Q441 170 451 177" fill="none" stroke="#29354e" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="369" cy="215" rx="10" ry="5" fill="#e99c91" opacity=".35"/><ellipse cx="450" cy="213" rx="10" ry="5" fill="#e99c91" opacity=".35"/>
+      <!-- arms -->
+      <path d="M321 304Q289 322 273 359L242 390Q228 402 240 414Q253 426 267 413L317 383Q348 359 361 320Z" fill="#f1c7aa"/>
+      <path d="M473 307Q504 307 522 351L546 385Q558 402 542 414Q525 425 511 408L468 368Q448 344 447 324Z" fill="#f1c7aa"/>
+      <!-- laptop body -->
+      <path d="M200 354Q203 340 219 340H459Q474 340 479 354L496 418H184Z" fill="#20395e"/>
+      <path d="M216 350H459L472 405H203Z" fill="#122a4c"/>
+      <path d="M181 417H502Q513 417 519 429L526 439H159L166 425Q170 417 181 417Z" fill="#d7e8f5"/>
+      <path d="M280 422H407L400 428H287Z" fill="#9ab9d2"/>
+      <circle cx="338" cy="377" r="5" fill="#6b98c4"/>
+      <!-- desk -->
+      <path d="M95 443Q341 429 602 443L620 465Q362 485 89 463Z" fill="url(#ttDesk)"/>
+      <path d="M90 443Q350 426 603 443L618 451Q345 468 94 454Z" fill="#9bcbf2"/>
+      <path d="M157 467L151 487M557 465L566 485" stroke="#25589a" stroke-width="10" stroke-linecap="round"/>
+     </svg>
+    </div>
+   </section>
+
+   <section class="tt-feature-strip" id="ttLandingFeatures" aria-label="Fitur TemanTumbuh">
+    <div class="tt-feature"><span class="tt-feature-icon">▦</span><span><strong>Atur Jadwal</strong><small>Rencana belajar</small></span></div>
+    <div class="tt-feature"><span class="tt-feature-icon">◷</span><span><strong>Timer Belajar</strong><small>Fokus bertahap</small></span></div>
+    <div class="tt-feature"><span class="tt-feature-icon">☏</span><span><strong>Konsultasi Guru BK</strong><small>Komunikasi pribadi</small></span></div>
+    <div class="tt-feature"><span class="tt-feature-icon">▥</span><span><strong>Refleksi & Evaluasi</strong><small>Pantau perkembangan</small></span></div>
+   </section>
+
+   <section class="tt-auth-area" id="ttAuthArea" aria-hidden="true" hidden>
+    <div class="tt-auth-card">
+     <div class="tt-auth-heading"><div><span class="tt-auth-kicker">SELAMAT DATANG</span><h2 id="ttAuthTitle">Masuk ke TemanTumbuh</h2><p>Gunakan akunmu untuk melanjutkan perjalanan belajar.</p></div><button type="button" class="tt-auth-close" onclick="ttCloseAuth()" aria-label="Tutup formulir masuk">✕</button></div>
+     <div id="ttLoginPanel">
+      <label for="ttLoginEmail">Email</label>
       <input id="ttLoginEmail" type="email" autocomplete="email" placeholder="nama@email.com">
-      <label>Password</label>
+      <label for="ttLoginPassword">Password</label>
       <input id="ttLoginPassword" type="password" autocomplete="current-password" placeholder="Masukkan password">
       <button class="tt-action" onclick="ttLogin()">Masuk ke TemanTumbuh</button>
       <button class="tt-action tt-secondary" onclick="ttShowRegister()">Belum punya akun? Daftar</button>
-      <div id="ttLoginError" class="tt-error"></div>
-    </div>
-
-    <div id="ttRegisterPanel" class="tt-hidden">
-      <h2>Buat Akun</h2>
-      <label>Nama lengkap</label>
+      <div id="ttLoginError" class="tt-error" role="status" aria-live="polite"></div>
+     </div>
+     <div id="ttRegisterPanel" class="tt-hidden">
+      <label for="ttRegName">Nama lengkap</label>
       <input id="ttRegName" maxlength="50" autocomplete="name" placeholder="Nama kamu">
-      <label>Email</label>
+      <label for="ttRegEmail">Email</label>
       <input id="ttRegEmail" type="email" autocomplete="email" placeholder="nama@email.com">
-      <label>Password (minimal 8 karakter)</label>
+      <label for="ttRegPassword">Password (minimal 8 karakter)</label>
       <input id="ttRegPassword" type="password" autocomplete="new-password" placeholder="Buat password">
-      <label>Daftar sebagai</label>
+      <label for="ttRegRole">Daftar sebagai</label>
       <select id="ttRegRole" onchange="ttRoleChanged()">
-        <option value="siswa">Siswa</option>
-        <option value="guru">Guru BK</option>
+       <option value="siswa">Siswa</option>
+       <option value="guru">Guru BK</option>
       </select>
       <div id="ttJoinCodeWrap">
-        <label>Kode undangan dari Guru BK (jika sudah ada)</label>
-        <input id="ttJoinCode" maxlength="12" placeholder="Masukkan kode guru">
+       <label for="ttJoinCode">Kode undangan dari Guru BK</label>
+       <input id="ttJoinCode" maxlength="12" placeholder="Masukkan kode guru">
       </div>
       <button class="tt-action" onclick="ttRegister()">Buat akun</button>
-      <button class="tt-action tt-secondary" onclick="ttShowLogin()">Kembali ke halaman masuk</button>
-      <div id="ttRegisterError" class="tt-error"></div>
+      <button class="tt-action tt-secondary" onclick="ttShowLogin()">Sudah punya akun? Masuk</button>
+      <div id="ttRegisterError" class="tt-error" role="status" aria-live="polite"></div>
       <p class="tt-note">Setelah mendaftar, buka email untuk konfirmasi akun sebelum masuk.</p>
+     </div>
+     <div class="tt-auth-foot"><span>🔒 Akun dan progres tersimpan online.</span><a href="./panduan.html">Lihat panduan penggunaan</a></div>
     </div>
-    <p class="tt-note">Akun dan progres tersimpan online. Gunakan email dan password yang sama saat berganti perangkat.</p>
-    <a class="tt-action tt-secondary" href="./panduan.html" style="display:block;text-align:center;text-decoration:none">📘 Baca panduan penggunaan</a>
-  </div>
+   </section>
+  </main>
+  <footer class="tt-landing-footer"><span>© TemanTumbuh</span><span>Tumbuh Teratur, Belajar Lebih Baik.</span><a href="./panduan.html">Panduan Penggunaan</a></footer>
+ </div>
 </div>
 
 <div id="ttAdmin" class="tt-hidden" style="min-height:100vh;padding:28px 16px;background:#f4f7f3;">
@@ -3422,13 +3616,34 @@ let ttChatLoading = false;
 const ttSyncTimers = new Map();
 let ttHydrating = false;
 
+function ttOpenAuth(){
+  const area=document.getElementById('ttAuthArea');
+  if(!area)return;
+  area.hidden=false;
+  area.setAttribute('aria-hidden','false');
+  area.scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(()=>document.getElementById('ttLoginEmail')?.focus({preventScroll:true}),350);
+}
+function ttCloseAuth(){
+  const area=document.getElementById('ttAuthArea');
+  if(!area)return;
+  area.hidden=true;
+  area.setAttribute('aria-hidden','true');
+  document.getElementById('ttStartButton')?.focus({preventScroll:true});
+}
 function ttShowRegister(){
+  ttOpenAuth();
   document.getElementById('ttLoginPanel').classList.add('tt-hidden');
   document.getElementById('ttRegisterPanel').classList.remove('tt-hidden');
+  document.getElementById('ttAuthTitle').textContent='Buat akun TemanTumbuh';
+  document.getElementById('ttRegName')?.focus({preventScroll:true});
 }
 function ttShowLogin(){
+  ttOpenAuth();
   document.getElementById('ttRegisterPanel').classList.add('tt-hidden');
   document.getElementById('ttLoginPanel').classList.remove('tt-hidden');
+  document.getElementById('ttAuthTitle').textContent='Masuk ke TemanTumbuh';
+  document.getElementById('ttLoginEmail')?.focus({preventScroll:true});
 }
 function ttRoleChanged(){
   const isStudent = document.getElementById('ttRegRole').value === 'siswa';
@@ -3475,6 +3690,7 @@ async function ttRegister(){
 async function ttLogin(){
   const email=document.getElementById('ttLoginEmail').value.trim();
   const password=document.getElementById('ttLoginPassword').value;
+  ttOpenAuth();
   ttMessage('ttLoginError','');
   if(!email||!password){ttMessage('ttLoginError','Isi email dan password terlebih dahulu.');return;}
   try{
