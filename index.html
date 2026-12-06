@@ -1638,6 +1638,7 @@ input:focus,textarea:focus,select:focus{border-color:#6d9dc8!important;box-shado
       Bisa digunakan seperti aplikasi dan tetap membantu saat koneksi sedang tidak stabil.
     </div>
     <div id="pwaStatus" class="pwa-status">Menyiapkan mode aplikasi…</div>
+    <div id="ttSyncStatus" role="status" aria-live="polite" style="margin:8px 0;font-size:13px;color:#64748b">Data akun akan disinkronkan setelah login.</div>
     <button id="installButton" class="btn pwa-install" type="button">📲 Tambahkan ke Layar Utama</button>
   </div>
 
@@ -3453,26 +3454,35 @@ async function ttRegister(){
   if(password.length<8){ttMessage('ttRegisterError','Password minimal 8 karakter.');return;}
   if(role==='siswa' && code) localStorage.setItem('ttPendingTeacherCode',code);
   else localStorage.removeItem('ttPendingTeacherCode');
-  const {data,error}=await ttSupabase.auth.signUp({
-    email,password,
-    options:{emailRedirectTo:'https://sitifathonah961-bot.github.io/TemanTumbuh/',data:{full_name:nama,role,invite_code:role==='siswa'?code:null}}
-  });
-  if(error){ttMessage('ttRegisterError',ttFriendlyError(error));return;}
-  if(data.session){
-    await ttAfterAuth(data.session.user);
-  }else{
-    ttMessage('ttRegisterError','Pendaftaran berhasil. Silakan buka email untuk konfirmasi, lalu masuk menggunakan email dan password.');
-    ttShowLogin();
-  }
+  try{
+    const {data,error}=await ttSupabase.auth.signUp({
+      email,password,
+      options:{emailRedirectTo:'https://sitifathonah961-bot.github.io/TemanTumbuh/',data:{full_name:nama,role,invite_code:role==='siswa'?code:null}}
+    });
+    if(error){ttMessage('ttRegisterError',ttFriendlyError(error));return;}
+    if(data.session){
+      await ttAfterAuth(data.session.user);
+    }else{
+      ttMessage('ttRegisterError','Pendaftaran berhasil. Silakan buka email untuk konfirmasi, lalu masuk menggunakan email dan password.');
+      ttShowLogin();
+    }
+  }catch(error){ttMessage('ttRegisterError',ttFriendlyError(error));}
 }
 async function ttLogin(){
   const email=document.getElementById('ttLoginEmail').value.trim();
   const password=document.getElementById('ttLoginPassword').value;
   ttMessage('ttLoginError','');
   if(!email||!password){ttMessage('ttLoginError','Isi email dan password terlebih dahulu.');return;}
-  const {data,error}=await ttSupabase.auth.signInWithPassword({email,password});
-  if(error){ttMessage('ttLoginError',ttFriendlyError(error));return;}
-  await ttAfterAuth(data.user);
+  try{
+    const {data,error}=await ttSupabase.auth.signInWithPassword({email,password});
+    if(error){ttMessage('ttLoginError',ttFriendlyError(error));return;}
+    await ttAfterAuth(data.user);
+  }catch(error){
+    const message=String(error&&error.message||error||'');
+    ttMessage('ttLoginError',/failed to fetch|network|fetch/i.test(message)
+      ?'Tidak dapat terhubung ke server. Periksa internet dan pastikan layanan Supabase aktif, lalu coba lagi.'
+      :ttFriendlyError(error));
+  }
 }
 async function ttAdminLoad(){
  const pending=document.getElementById('ttAdminPending'),approved=document.getElementById('ttAdminApproved'),inactive=document.getElementById('ttAdminInactive'),students=document.getElementById('ttAdminStudents'),summary=document.getElementById('ttAdminSummary'),err=document.getElementById('ttAdminError');
@@ -3607,46 +3617,73 @@ async function ttLoadStudentTeacher(profile){
 }
 
 async function ttLoadStudentData(userId,fullName){
-  // Bersihkan data lokal dari akun/perangkat lain sebelum memuat data milik akun ini.
+  // Jangan hapus salinan lokal sebelum data cloud berhasil dibaca.
   ttHydrating=true;
-  TT_DATA_KEYS.forEach(k=>localStorage.removeItem(k));
-  const {data,error}=await ttSupabase.from('student_data').select('category,payload').eq('owner_id',userId);
-  if(error){ttHydrating=false;ttMessage('ttLoginError','Gagal memuat data akun: '+ttFriendlyError(error));return false;}
-  (data||[]).forEach(row=>{
-    if(TT_DATA_KEYS.includes(row.category)) localStorage.setItem(row.category,JSON.stringify(row.payload));
-  });
-  localStorage.setItem('taskGardenUserName',fullName||'');
-  // Muat ulang variabel fitur yang dibaca saat halaman pertama kali dibuka.
-  tasks=JSON.parse(localStorage.getItem('taskGardenTasks')||'[]');
-  breakdownData=JSON.parse(localStorage.getItem('taskGardenBreakdown')||'null');
-  priorityTasks=JSON.parse(localStorage.getItem('taskGardenPriorityTasks')||'[]');
-  missions=JSON.parse(localStorage.getItem('taskGardenTargets')||'[]');
-  reflection=JSON.parse(localStorage.getItem('taskGardenReflection')||'null');
-  ttHydrating=false;
-  return true;
+  try{
+    const {data,error}=await ttSupabase.from('student_data').select('category,payload').eq('owner_id',userId);
+    if(error){
+      ttSetSyncStatus('Koneksi data bermasalah. Salinan lokal di perangkat dipertahankan; perubahan baru belum tentu tersimpan ke cloud.', 'error');
+      ttMessage('ttLoginError','Data cloud belum dapat dimuat: '+ttFriendlyError(error));
+      return false;
+    }
+    const cloudRows=(data||[]).filter(row=>TT_DATA_KEYS.includes(row.category));
+    TT_DATA_KEYS.forEach(k=>localStorage.removeItem(k));
+    cloudRows.forEach(row=>localStorage.setItem(row.category,JSON.stringify(row.payload)));
+    if(!cloudRows.some(row=>row.category==='taskGardenUserName') && fullName){
+      localStorage.setItem('taskGardenUserName',fullName);
+    }
+    // Muat ulang variabel fitur yang dibaca saat halaman pertama kali dibuka.
+    tasks=JSON.parse(localStorage.getItem('taskGardenTasks')||'[]');
+    breakdownData=JSON.parse(localStorage.getItem('taskGardenBreakdown')||'null');
+    priorityTasks=JSON.parse(localStorage.getItem('taskGardenPriorityTasks')||'[]');
+    missions=JSON.parse(localStorage.getItem('taskGardenTargets')||'[]');
+    reflection=JSON.parse(localStorage.getItem('taskGardenReflection')||'null');
+    ttSetSyncStatus('Data akun berhasil dimuat dari cloud.', 'success');
+    return true;
+  }catch(error){
+    ttSetSyncStatus('Cloud tidak dapat dijangkau. Salinan lokal dipertahankan.', 'error');
+    ttMessage('ttLoginError','Data akun belum dapat dimuat: '+ttFriendlyError(error));
+    return false;
+  }finally{ttHydrating=false;}
 }
-async function ttWriteStudentData(ownerId,key,value){
+function ttSetSyncStatus(message,state){
+  const el=document.getElementById('ttSyncStatus');
+  if(!el)return;
+  el.textContent=message;
+  el.style.color=state==='error'?'#b42318':state==='success'?'#18794e':'#64748b';
+}
+const ttSyncVersions=new Map();
+async function ttWriteStudentData(ownerId,key,value,version){
   let payload;
   try{payload=JSON.parse(value);}catch(e){payload=value;}
-  try{
-    const {error}=await ttSupabase.from('student_data').upsert({
-      owner_id:ownerId,category:key,payload,updated_at:new Date().toISOString()
-    },{onConflict:'owner_id,category'});
-    if(error) console.error('Sinkronisasi TemanTumbuh gagal:',key,error.message);
-  }catch(error){
-    console.error('Sinkronisasi TemanTumbuh gagal:',key,error);
+  for(let attempt=0;attempt<3;attempt++){
+    if(ttSyncVersions.get(key)!==version)return;
+    try{
+      const {error}=await ttSupabase.from('student_data').upsert({
+        owner_id:ownerId,category:key,payload,updated_at:new Date().toISOString()
+      },{onConflict:'owner_id,category'});
+      if(!error){
+        if(ttSyncVersions.get(key)===version)ttSetSyncStatus('Semua perubahan terakhir tersimpan ke cloud.', 'success');
+        return;
+      }
+      if(attempt===2){console.error('Sinkronisasi TemanTumbuh gagal:',key,error.message);ttSetSyncStatus('Gagal menyimpan ke cloud. Periksa koneksi; data lokal tetap ada.', 'error');return;}
+    }catch(error){
+      if(attempt===2){console.error('Sinkronisasi TemanTumbuh gagal:',key,error);ttSetSyncStatus('Koneksi cloud gagal. Data lokal tetap ada, coba lagi saat online.', 'error');return;}
+    }
+    await new Promise(resolve=>setTimeout(resolve,700*(attempt+1)));
   }
 }
 function ttScheduleSync(key,value){
   if(ttHydrating||!ttActiveUser||!TT_DATA_KEYS.includes(key)) return;
-  // Simpan ID pemilik saat perubahan terjadi; jangan membaca ttActiveUser
-  // belakangan karena pengguna mungkin sudah keluar sebelum timer berjalan.
   const ownerId=ttActiveUser.id;
+  const version=(ttSyncVersions.get(key)||0)+1;
+  ttSyncVersions.set(key,version);
+  ttSetSyncStatus('Menyimpan perubahan ke cloud…', 'pending');
   if(ttSyncTimers.has(key)) clearTimeout(ttSyncTimers.get(key));
   const timer=setTimeout(()=>{
     ttSyncTimers.delete(key);
-    ttWriteStudentData(ownerId,key,value);
-  },250);
+    ttWriteStudentData(ownerId,key,value,version);
+  },400);
   ttSyncTimers.set(key,timer);
 }
 // Simpan otomatis ke cloud setiap fitur lama menyimpan data di localStorage.
