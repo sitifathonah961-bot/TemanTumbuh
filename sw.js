@@ -1,4 +1,4 @@
-const CACHE_NAME = "teman-tumbuh-v31-separate-auth-page";
+const CACHE_NAME = "teman-tumbuh-v32-link-sync-repair";
 const APP_SHELL = [
   "./",
   "./index.html",
