@@ -1,8 +1,9 @@
-const CACHE_NAME = "teman-tumbuh-v27-release-hardening";
+const CACHE_NAME = "teman-tumbuh-v28-user-guide";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.json",
+  "./panduan.html",
   "./icon-192.png",
   "./icon-512.png"
 ];
