@@ -10,7 +10,7 @@ language sql
 stable
 security definer
 set search_path = public, auth, pg_temp
-as $
+as $$
  select exists(
   select 1 from public.profiles p
   where p.id=p_teacher_id
@@ -18,7 +18,7 @@ as $
     and p.approval_status='approved'
     and coalesce(p.account_status,'active')='active'
  );
-$;
+$$;
 revoke all on function public.tt_is_active_approved_teacher(uuid) from public;
 grant execute on function public.tt_is_active_approved_teacher(uuid) to authenticated;
 
