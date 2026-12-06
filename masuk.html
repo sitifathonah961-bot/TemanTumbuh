@@ -74,7 +74,29 @@ input:focus,select:focus{border-color:#4b89c0;box-shadow:0 0 0 3px #e3eff9}
      <button class="primary" id="loginButton" type="submit">Masuk ke TemanTumbuh</button>
     </form>
     <div id="loginError" class="error" role="alert" aria-live="polite"></div>
+    <button class="secondary" type="button" id="showReset" style="background:transparent;color:#28699f;padding:9px;margin-top:3px">Lupa password?</button>
     <button class="secondary" type="button" id="showRegister">Belum punya akun? Daftar</button>
+   </div>
+   <div id="resetPanel" class="panel" hidden>
+    <form id="resetForm" novalidate>
+     <label for="resetEmail">Email akun TemanTumbuh</label>
+     <input id="resetEmail" type="email" autocomplete="email" placeholder="nama@email.com" required>
+     <button class="primary" id="resetButton" type="submit">Kirim tautan reset password</button>
+    </form>
+    <div id="resetError" class="error" role="alert" aria-live="polite"></div>
+    <p class="note">Kami akan mengirim tautan untuk membuat password baru ke alamat email akun tersebut.</p>
+    <button class="secondary" type="button" id="backFromReset">Kembali ke masuk</button>
+   </div>
+   <div id="recoveryPanel" class="panel" hidden>
+    <form id="recoveryForm" novalidate>
+     <label for="newPassword">Password baru (minimal 8 karakter)</label>
+     <input id="newPassword" type="password" autocomplete="new-password" placeholder="Buat password baru" required>
+     <label for="confirmNewPassword">Ulangi password baru</label>
+     <input id="confirmNewPassword" type="password" autocomplete="new-password" placeholder="Ulangi password baru" required>
+     <button class="primary" id="recoveryButton" type="submit">Simpan password baru</button>
+    </form>
+    <div id="recoveryError" class="error" role="alert" aria-live="polite"></div>
+    <p class="note">Gunakan password baru ini saat masuk ke TemanTumbuh di perangkat mana pun.</p>
    </div>
    <div id="registerPanel" class="panel" hidden>
     <form id="registerForm" novalidate>
@@ -102,7 +124,7 @@ const authClient=window.supabase.createClient(TT_AUTH_URL,TT_AUTH_KEY,{auth:{sto
 const $=id=>document.getElementById(id);
 function friendlyAuthError(error){
  const m=String(error&&error.message||error||'Terjadi kesalahan.');
- if(/Invalid login credentials/i.test(m))return 'Email atau password belum cocok.';
+ if(/Invalid login credentials/i.test(m))return 'Supabase tidak menemukan kecocokan untuk email dan password ini. Pastikan email yang digunakan sama dengan email saat daftar. Bila yakin password benar, gunakan menu Lupa password untuk membuat password baru. Kesalahan ini tidak berkaitan dengan Guru BK pendamping.';
  if(/User already registered/i.test(m))return 'Email ini sudah terdaftar. Silakan masuk.';
  if(/Password should be at least/i.test(m))return 'Password minimal 8 karakter.';
  if(/failed to fetch|network request failed|fetch failed/i.test(m))return 'Tidak dapat terhubung ke Supabase. Periksa internet dan pastikan project Supabase aktif.';
@@ -111,11 +133,11 @@ function friendlyAuthError(error){
 function showNotice(message){$('pageNotice').textContent=message;$('pageNotice').hidden=!message;}
 function showError(id,message){$(id).textContent=message||'';}
 function setMode(mode){
- const isRegister=mode==='register';
- $('loginPanel').hidden=isRegister;$('registerPanel').hidden=!isRegister;
- $('formTitle').textContent=isRegister?'Buat Akun':'Masuk';
- $('formSubtitle').textContent=isRegister?'Daftarkan akun untuk mulai menggunakan TemanTumbuh.':'Gunakan email dan password akunmu untuk melanjutkan.';
- showError('loginError','');showError('registerError','');
+ const panels={login:'loginPanel',register:'registerPanel',reset:'resetPanel',recovery:'recoveryPanel'};
+ Object.entries(panels).forEach(([key,id])=>$(id).hidden=key!==mode);
+ const titles={login:['Masuk','Gunakan email dan password akunmu untuk melanjutkan.'],register:['Buat Akun','Daftarkan akun untuk mulai menggunakan TemanTumbuh.'],reset:['Atur Ulang Password','Kami akan mengirim tautan pemulihan ke email akunmu.'],recovery:['Buat Password Baru','Masukkan password baru untuk akun TemanTumbuh.']};
+ $('formTitle').textContent=titles[mode][0];$('formSubtitle').textContent=titles[mode][1];
+ ['loginError','registerError','resetError','recoveryError'].forEach(id=>showError(id,''));
 }
 function updateRole(){const student=$('registerRole').value==='siswa';$('joinCodeWrap').hidden=!student;}
 function setBusy(id,busy,label){const b=$(id);b.disabled=busy;if(busy){b.dataset.original=b.textContent;b.textContent=label;}else{b.textContent=b.dataset.original||b.textContent;}}
@@ -131,6 +153,36 @@ async function submitLogin(event){
   showNotice('Login berhasil. Membuka dashboard…');
   window.location.replace('./index.html');
  }catch(error){showError('loginError',friendlyAuthError(error));setBusy('loginButton',false);}
+}
+async function submitReset(event){
+ event.preventDefault();showError('resetError','');showNotice('');
+ const email=$('resetEmail').value.trim();
+ if(!email){showError('resetError','Masukkan email akun terlebih dahulu.');return;}
+ setBusy('resetButton',true,'Mengirim tautan…');
+ try{
+  const {error}=await authClient.auth.resetPasswordForEmail(email,{
+   redirectTo:'https://sitifathonah961-bot.github.io/TemanTumbuh/masuk.html'
+  });
+  if(error)throw error;
+  setMode('login');
+  showNotice('Permintaan reset diproses. Periksa kotak masuk dan folder spam email akunmu, lalu buka tautan pemulihan pada perangkat ini.');
+ }catch(error){showError('resetError',friendlyAuthError(error));}
+ finally{setBusy('resetButton',false);}
+}
+async function submitRecovery(event){
+ event.preventDefault();showError('recoveryError','');
+ const password=$('newPassword').value,confirmPassword=$('confirmNewPassword').value;
+ if(password.length<8){showError('recoveryError','Password minimal 8 karakter.');return;}
+ if(password!==confirmPassword){showError('recoveryError','Konfirmasi password belum sama.');return;}
+ setBusy('recoveryButton',true,'Menyimpan password…');
+ try{
+  const {error}=await authClient.auth.updateUser({password});
+  if(error)throw error;
+  await authClient.auth.signOut();
+  setMode('login');
+  showNotice('Password berhasil diperbarui. Sekarang masuk menggunakan password baru.');
+ }catch(error){showError('recoveryError',friendlyAuthError(error));}
+ finally{setBusy('recoveryButton',false);}
 }
 async function submitRegister(event){
  event.preventDefault();showError('registerError','');showNotice('');
@@ -156,14 +208,26 @@ async function submitRegister(event){
 }
 $('loginForm').addEventListener('submit',submitLogin);
 $('registerForm').addEventListener('submit',submitRegister);
+$('resetForm').addEventListener('submit',submitReset);
+$('recoveryForm').addEventListener('submit',submitRecovery);
 $('showRegister').addEventListener('click',()=>setMode('register'));
 $('showLogin').addEventListener('click',()=>setMode('login'));
+$('showReset').addEventListener('click',()=>{setMode('reset');$('resetEmail').value=$('loginEmail').value.trim();});
+$('backFromReset').addEventListener('click',()=>setMode('login'));
 $('registerRole').addEventListener('change',updateRole);
+authClient.auth.onAuthStateChange((event)=>{
+ if(event==='PASSWORD_RECOVERY'){
+  setMode('recovery');
+  showNotice('Tautan pemulihan berhasil diverifikasi. Silakan buat password baru.');
+ }
+});
 updateRole();
 document.addEventListener('DOMContentLoaded',async()=>{
+ const recoveryLink=/type=recovery/.test(window.location.hash)||/type=recovery/.test(window.location.search);
  try{
   const {data,error}=await authClient.auth.getSession();
   if(error)throw error;
+  if(recoveryLink){setMode('recovery');return;}
   if(data.session)window.location.replace('./index.html');
  }catch(error){showNotice('Sesi belum dapat diperiksa. Periksa koneksi internet dan coba kembali.');}
 });
