@@ -30,7 +30,7 @@ begin
  left join auth.users u on u.id=p.id
  where p.role='guru' and coalesce(p.approval_status,'pending')='pending'
  order by p.created_at desc;
-end; $;
+end; $$;
 revoke all on function public.admin_list_pending_teachers() from public;
 grant execute on function public.admin_list_pending_teachers() to authenticated;
 
