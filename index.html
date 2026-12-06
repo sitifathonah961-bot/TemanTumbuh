@@ -1716,9 +1716,60 @@ input:focus,textarea:focus,select:focus{border-color:#6d9dc8!important;box-shado
  </main>
 </div>
 <div id="ttTeacher" class="tt-hidden">
- <div class="tt-teacher-shell"><header class="tt-teacher-head"><div class="tt-teacher-brand">🌷 TemanTumbuh</div><h1>Dashboard Guru BK</h1><p id="ttTeacherGreeting">Selamat datang!</p><div class="tt-invite-panel"><span>Kode undangan siswa</span><strong id="ttTeacherCode">Memuat...</strong><small>Bagikan kode ini kepada siswa agar terhubung dengan akun Anda.</small></div><a href="./panduan.html" style="display:inline-block;margin-top:10px;padding:8px 12px;border-radius:10px;background:#ffffff24;color:#fff;text-decoration:none;font-size:12px">📘 Panduan penggunaan</a></header>
- <nav class="tt-teacher-tabs"><button class="active" data-tt-tab="ringkasan" onclick="ttTeacherTab('ringkasan',this)">🏡 Ringkasan</button><button data-tt-tab="siswa" onclick="ttTeacherTab('siswa',this)">👥 Siswa</button><button data-tt-tab="progres" onclick="ttTeacherTab('progres',this)">🌱 Progres</button><button data-tt-tab="evaluasi" onclick="ttTeacherTab('evaluasi',this)">📝 Evaluasi</button></nav>
- <main class="tt-teacher-content"><section class="tt-teacher-view" id="ttTeacherViewRingkasan"><div id="ttTeacherSummary"></div></section><section class="tt-teacher-view tt-hidden" id="ttTeacherViewSiswa"><div id="ttTeacherStudents"></div></section><section class="tt-teacher-view tt-hidden" id="ttTeacherViewProgres"><div id="ttTeacherProgress"></div></section><section class="tt-teacher-view tt-hidden" id="ttTeacherViewEvaluasi"><div id="ttTeacherEvaluations"></div></section><section class="tt-teacher-view tt-hidden" id="ttTeacherViewDetail"><button class="tt-back" onclick="ttTeacherTab('siswa')">← Kembali ke siswa</button><div id="ttTeacherStudentDetail"></div></section><button class="tt-action tt-secondary" onclick="ttLogout()">Keluar</button></main></div>
+ <div class="tt-teacher-layout" id="ttTeacherLayout">
+  <aside class="tt-sidebar" id="ttTeacherSidebar">
+   <a class="tt-sidebar-brand" href="./" aria-label="TemanTumbuh">
+    <span class="tt-sidebar-logo">🌱</span><span><strong>TemanTumbuh</strong><small>Ruang pendampingan BK</small></span>
+   </a>
+   <div class="tt-sidebar-label">MENU UTAMA</div>
+   <nav class="tt-sidebar-nav" aria-label="Menu Guru BK">
+    <button class="tt-side-link active" data-page="ringkasan" onclick="ttTeacherNav('ringkasan',this)"><span class="tt-side-icon">▦</span>Dashboard Guru BK</button>
+    <button class="tt-side-link" data-page="siswa" onclick="ttTeacherNav('siswa',this)"><span class="tt-side-icon">♙</span>Data Siswa</button>
+    <button class="tt-side-link" data-page="laporan" onclick="ttTeacherNav('laporan',this)"><span class="tt-side-icon">▥</span>Laporan</button>
+    <button class="tt-side-link" data-page="konsultasi" onclick="ttTeacherNav('konsultasi',this)"><span class="tt-side-icon">▱</span>Konsultasi</button>
+    <button class="tt-side-link" data-page="evaluasi" onclick="ttTeacherNav('evaluasi',this)"><span class="tt-side-icon">▤</span>Evaluasi Siswa</button>
+    <button class="tt-side-link" data-page="pengaturan" onclick="ttTeacherNav('pengaturan',this)"><span class="tt-side-icon">⚙</span>Pengaturan</button>
+   </nav>
+   <div class="tt-sidebar-spacer"></div>
+   <a class="tt-sidebar-guide" href="./panduan.html">ⓘ Panduan penggunaan</a>
+   <button class="tt-sidebar-logout" onclick="ttLogout()"><span>↪</span> Keluar</button>
+   <div class="tt-sidebar-version">TemanTumbuh · Guru BK</div>
+  </aside>
+  <main class="tt-teacher-main">
+   <header class="tt-main-top">
+    <div class="tt-main-top-left"><button class="tt-mobile-menu" type="button" onclick="ttToggleTeacherSidebar()" aria-label="Buka menu">☰</button><div><div class="tt-breadcrumb">TemanTumbuh <span>/</span> <b id="ttTeacherBreadcrumb">Dashboard Guru BK</b></div><div class="tt-main-welcome" id="ttTeacherGreeting">Selamat datang!</div></div></div>
+    <div class="tt-main-top-right"><span class="tt-role-chip">Guru BK</span><div class="tt-avatar" id="ttTeacherAvatar">BK</div></div>
+   </header>
+   <section class="tt-teacher-view" id="ttTeacherViewRingkasan">
+    <div id="ttTeacherSummary"><div class="tt-empty">Memuat ringkasan...</div></div>
+   </section>
+   <section class="tt-teacher-view tt-hidden" id="ttTeacherViewSiswa">
+    <div id="ttTeacherStudents"></div>
+   </section>
+   <section class="tt-teacher-view tt-hidden" id="ttTeacherViewLaporan">
+    <div class="tt-section-heading"><div><h1>Laporan Perkembangan</h1><p>Pilih siswa untuk melihat dan mengunduh laporan individual.</p></div></div>
+    <div class="tt-report-toolbar no-print"><label for="ttReportStudentSelect">Pilih siswa</label><select id="ttReportStudentSelect" onchange="ttTeacherReportChanged()"><option value="">Pilih siswa</option></select><button class="tt-report-button" type="button" onclick="ttTeacherPrintReport()">▣ Cetak / PDF</button><button class="tt-report-button tt-report-secondary" type="button" onclick="ttTeacherDownloadReport()">↓ Unduh CSV</button></div>
+    <div id="ttTeacherReportContent"><div class="tt-empty">Pilih siswa untuk membuka laporan perkembangan.</div></div>
+   </section>
+   <section class="tt-teacher-view tt-hidden" id="ttTeacherViewKonsultasi">
+    <div class="tt-section-heading"><div><h1>Konsultasi</h1><p>Percakapan pribadi dengan siswa yang terhubung.</p></div></div>
+    <div id="ttTeacherConsultations"></div>
+   </section>
+   <section class="tt-teacher-view tt-hidden" id="ttTeacherViewEvaluasi">
+    <div class="tt-section-heading"><div><h1>Evaluasi Siswa</h1><p>Jawaban evaluasi dan refleksi yang dikirim siswa.</p></div></div>
+    <div id="ttTeacherEvaluations"></div>
+   </section>
+   <section class="tt-teacher-view tt-hidden" id="ttTeacherViewPengaturan">
+    <div class="tt-section-heading"><div><h1>Pengaturan Akun</h1><p>Informasi akun dan kode undangan pendampingan.</p></div></div>
+    <div id="ttTeacherSettings"></div>
+   </section>
+   <section class="tt-teacher-view tt-hidden" id="ttTeacherViewDetail">
+    <button class="tt-back" onclick="ttTeacherNav('siswa')">← Kembali ke Data Siswa</button>
+    <div id="ttTeacherStudentDetail"></div>
+   </section>
+  </main>
+ </div>
+ <div class="tt-sidebar-backdrop" id="ttTeacherBackdrop" onclick="ttToggleTeacherSidebar(false)"></div>
 </div>
 <!-- ================= USER NAME ================= -->
 <div class="name-overlay hidden" id="nameOverlay" aria-hidden="true">
@@ -3536,10 +3587,31 @@ function renderStudyPlans(){
   if(!plans.length){list.innerHTML='<div class="empty-plans">Belum ada rencana. Mulai dari satu tugas kecil hari ini 🌷</div>';return;}
   list.innerHTML=plans.map(p=>{const date=p.date?new Date(p.date+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'Tanpa tanggal target';return `<div class="study-plan-item ${p.done?'done':''}"><input class="plan-check" type="checkbox" aria-label="Tandai selesai" ${p.done?'checked':''} onchange="toggleStudyPlan('${p.id}')"><div class="plan-main"><div class="plan-name">${escapeHTML(p.title)}</div><div class="plan-meta">📅 ${date} · ⏱️ ${p.minutes} menit · ${p.done?'Selesai':'Belum selesai'}</div></div><button class="plan-delete" aria-label="Hapus rencana" onclick="deleteStudyPlan('${p.id}')">Hapus</button></div>`}).join('');
 }
-let focusSeconds=25*60,focusInterval=null,focusRunning=false;
+let focusSeconds=25*60,focusInterval=null,focusRunning=false,focusSessionStartedAt=null;
 function renderFocusTimer(){const face=document.getElementById('focusTimer'),status=document.getElementById('focusTimerStatus'),btn=document.getElementById('focusStartBtn');if(!face||!status||!btn)return;face.textContent=String(Math.floor(focusSeconds/60)).padStart(2,'0')+':'+String(focusSeconds%60).padStart(2,'0');btn.textContent=focusRunning?'Ⅱ Jeda':'▶ Lanjut fokus';status.textContent=focusSeconds===0?'Sesi selesai — hebat, kamu sudah meluangkan waktu!':focusRunning?'Sedang fokus. Satu langkah pada satu waktu.':'Siap untuk satu sesi fokus?';}
-function toggleFocusTimer(){if(focusRunning){clearInterval(focusInterval);focusInterval=null;focusRunning=false;renderFocusTimer();return;}if(focusSeconds<=0)focusSeconds=25*60;focusRunning=true;renderFocusTimer();focusInterval=setInterval(()=>{focusSeconds--;if(focusSeconds<=0){focusSeconds=0;clearInterval(focusInterval);focusInterval=null;focusRunning=false;}renderFocusTimer();},1000);}
-function resetFocusTimer(){if(focusInterval)clearInterval(focusInterval);focusInterval=null;focusRunning=false;focusSeconds=25*60;renderFocusTimer();}
+function ttSaveCompletedFocusSession(){
+ try{
+  const sessions=JSON.parse(localStorage.getItem('temanTumbuhFocusSessions')||'[]');
+  sessions.push({id:'focus-'+Date.now(),minutes:25,startedAt:focusSessionStartedAt||new Date(Date.now()-25*60000).toISOString(),completedAt:new Date().toISOString()});
+  localStorage.setItem('temanTumbuhFocusSessions',JSON.stringify(sessions.slice(-500)));
+ }catch(error){console.warn('Riwayat sesi fokus belum dapat disimpan:',error);}
+ focusSessionStartedAt=null;
+}
+function toggleFocusTimer(){
+ if(focusRunning){clearInterval(focusInterval);focusInterval=null;focusRunning=false;renderFocusTimer();return;}
+ if(focusSeconds<=0)focusSeconds=25*60;
+ if(!focusSessionStartedAt)focusSessionStartedAt=new Date().toISOString();
+ focusRunning=true;renderFocusTimer();
+ focusInterval=setInterval(()=>{
+  focusSeconds--;
+  if(focusSeconds<=0){
+   focusSeconds=0;clearInterval(focusInterval);focusInterval=null;focusRunning=false;
+   ttSaveCompletedFocusSession();
+  }
+  renderFocusTimer();
+ },1000);
+}
+function resetFocusTimer(){if(focusInterval)clearInterval(focusInterval);focusInterval=null;focusRunning=false;focusSeconds=25*60;focusSessionStartedAt=null;renderFocusTimer();}
 
 renderStudyPlans();
 renderFocusTimer();
@@ -3553,7 +3625,7 @@ const ttSupabase = window.supabase.createClient(TT_SUPABASE_URL, TT_SUPABASE_KEY
 });
 const TT_DATA_KEYS = [
   'taskGardenTasks','taskGardenBreakdown','taskGardenPriorityTasks','taskGardenTargets',
-  'taskGardenReflection','taskGardenEvaluation','temanTumbuhStudyPlans','taskGardenUserName'
+  'taskGardenReflection','taskGardenEvaluation','temanTumbuhStudyPlans','temanTumbuhFocusSessions','taskGardenUserName'
 ];
 let ttActiveUser = null;
 let ttCurrentProfile = null;
@@ -3935,30 +4007,283 @@ Storage.prototype.setItem=function(key,value){
   if(this===window.localStorage) ttScheduleSync(String(key),String(value));
 };
 let ttTeacherStudentCache=[];
-function ttTeacherTab(tab,button){document.querySelectorAll('.tt-teacher-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.ttTab===tab));document.querySelectorAll('.tt-teacher-view').forEach(v=>v.classList.add('tt-hidden'));const target=document.getElementById('ttTeacherView'+tab.charAt(0).toUpperCase()+tab.slice(1));if(target)target.classList.remove('tt-hidden');if(button)button.classList.add('active');}
+let ttTeacherCurrentPage='ringkasan';
+let ttTeacherSelectedReportId='';
+function ttTeacherNav(page,button){
+ const titles={ringkasan:'Dashboard Guru BK',siswa:'Data Siswa',laporan:'Laporan',konsultasi:'Konsultasi',evaluasi:'Evaluasi Siswa',pengaturan:'Pengaturan',detail:'Data Siswa'};
+ const ids={ringkasan:'ttTeacherViewRingkasan',siswa:'ttTeacherViewSiswa',laporan:'ttTeacherViewLaporan',konsultasi:'ttTeacherViewKonsultasi',evaluasi:'ttTeacherViewEvaluasi',pengaturan:'ttTeacherViewPengaturan',detail:'ttTeacherViewDetail'};
+ ttTeacherCurrentPage=page;
+ document.querySelectorAll('#ttTeacher .tt-teacher-view').forEach(v=>v.classList.add('tt-hidden'));
+ const target=document.getElementById(ids[page]||ids.ringkasan);if(target)target.classList.remove('tt-hidden');
+ document.querySelectorAll('#ttTeacher .tt-side-link').forEach(b=>b.classList.toggle('active',b.dataset.page===(page==='detail'?'siswa':page)));
+ const crumb=document.getElementById('ttTeacherBreadcrumb');if(crumb)crumb.textContent=titles[page]||titles.ringkasan;
+ const layout=document.getElementById('ttTeacherLayout');if(layout)layout.classList.remove('sidebar-open');
+ if(page==='laporan'){ttTeacherFillReportSelect();ttTeacherRenderReport();}
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function ttTeacherTab(tab,button){
+ const map={ringkasan:'ringkasan',siswa:'siswa',progres:'laporan',evaluasi:'evaluasi',detail:'detail'};
+ ttTeacherNav(map[tab]||tab,button);
+}
+function ttToggleTeacherSidebar(force){
+ const layout=document.getElementById('ttTeacherLayout');if(!layout)return;
+ if(force===false)layout.classList.remove('sidebar-open');else layout.classList.toggle('sidebar-open');
+}
+
 function ttTeacherOpenStudent(id){const s=ttTeacherStudentCache.find(x=>x.id===id);if(!s)return;document.querySelectorAll('.tt-teacher-view').forEach(v=>v.classList.add('tt-hidden'));document.getElementById('ttTeacherViewDetail').classList.remove('tt-hidden');document.querySelectorAll('.tt-teacher-tabs button').forEach(b=>b.classList.remove('active'));window.ttChatStudentIdForRow=s.id;const rows=s.rows||[];const progress=rows.filter(r=>['taskGardenTasks','taskGardenBreakdown','taskGardenPriorityTasks','taskGardenTargets','temanTumbuhStudyPlans'].includes(r.category));const evaluations=rows.filter(r=>['taskGardenEvaluation','taskGardenReflection'].includes(r.category));const other=rows.filter(r=>!progress.includes(r)&&!evaluations.includes(r));const countItems=v=>Array.isArray(v)?v.length:(v&&typeof v==='object'?Object.keys(v).length:(v==null||v===''?0:1));document.getElementById('ttTeacherStudentDetail').innerHTML='<button class="tt-chat-open" type="button" onclick="ttOpenTeacherChat(\''+s.id+'\')">💬 Kirim pesan / masukan kepada siswa <span class="tt-unread-badge" id="ttTeacherUnread" hidden>0</span></button><div class="tt-student-profile"><div class="tt-student-avatar">🌱</div><div><h2>'+ttEscape(s.full_name||'Siswa')+'</h2><p>Detail perkembangan belajar</p></div></div><div class="tt-student-overview"><div><strong>'+progress.length+'</strong><span>Bagian progres</span></div><div><strong>'+evaluations.length+'</strong><span>Bagian evaluasi</span></div><div><strong>'+rows.length+'</strong><span>Total data</span></div></div>'+(rows.length?'<h3 class="tt-detail-heading">🌿 Progres belajar</h3>'+(progress.map(r=>ttTeacherRenderRow(r,s.id)).join('')||'<div class="tt-empty">Belum ada progres belajar.</div>')+'<h3 class="tt-detail-heading">📝 Evaluasi dan refleksi</h3>'+(evaluations.map(r=>ttTeacherRenderRow(r,s.id)).join('')||'<div class="tt-empty">Belum ada evaluasi atau refleksi.</div>')+(other.length?'<h3 class="tt-detail-heading">📁 Data pendukung</h3>'+other.map(r=>ttTeacherRenderRow(r,s.id)).join(''):''):'<div class="tt-empty">Belum ada data tersimpan.</div>');}
-function ttTeacherCategoryLabel(key){const labels={taskGardenTasks:'Daftar tugas',taskGardenBreakdown:'Rincian kegiatan',taskGardenPriorityTasks:'Prioritas belajar',taskGardenTargets:'Target belajar',taskGardenReflection:'Refleksi diri',taskGardenEvaluation:'Evaluasi belajar',temanTumbuhStudyPlans:'Rencana belajar',taskGardenUserName:'Profil siswa'};return labels[key]||String(key).replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[_-]/g,' ').replace(/^./,c=>c.toUpperCase());}
+function ttTeacherCategoryLabel(key){const labels={taskGardenTasks:'Daftar tugas',taskGardenBreakdown:'Rincian kegiatan',taskGardenPriorityTasks:'Prioritas belajar',taskGardenTargets:'Target belajar',taskGardenReflection:'Refleksi diri',taskGardenEvaluation:'Evaluasi belajar',temanTumbuhStudyPlans:'Rencana belajar',temanTumbuhFocusSessions:'Riwayat sesi fokus',taskGardenUserName:'Profil siswa'};return labels[key]||String(key).replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[_-]/g,' ').replace(/^./,c=>c.toUpperCase());}
 function ttTeacherFieldLabel(key){return String(key).replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[_-]/g,' ').replace(/^./,c=>c.toUpperCase());}
 function ttTeacherRenderValue(value){if(value===null||value===undefined||value==='')return '<span class="tt-value-empty">Belum diisi</span>';if(typeof value==='boolean')return value?'Ya':'Tidak';if(Array.isArray(value)){if(!value.length)return '<span class="tt-value-empty">Belum ada item</span>';return '<ul class="tt-value-list">'+value.map((item,i)=>'<li>'+(item&&typeof item==='object'?ttTeacherRenderObject(item):ttTeacherRenderValue(item))+'</li>').join('')+'</ul>';}if(typeof value==='object')return ttTeacherRenderObject(value);return ttEscape(value);}
 function ttTeacherRenderObject(obj){const entries=Object.entries(obj||{});if(!entries.length)return '<span class="tt-value-empty">Belum ada rincian</span>';return '<div class="tt-value-grid">'+entries.map(([key,value])=>'<div class="tt-value-item"><span>'+ttEscape(ttTeacherFieldLabel(key))+'</span><div>'+ttTeacherRenderValue(value)+'</div></div>').join('')+'</div>';}
-function ttTeacherRenderRow(row,studentId){return '<details class="tt-teacher-data"><summary><span>'+ttEscape(ttTeacherCategoryLabel(row.category))+'</span><small>'+new Date(row.updated_at).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})+'</small></summary><div class="tt-teacher-data-body">'+ttTeacherRenderValue(row.payload)+'</div><button type="button" class="tt-chat-open" onclick="ttOpenTeacherChat(\''+studentId+'\',\''+row.category+'\')">💬 Beri masukan pada bagian ini</button></details>';}
-async function ttLoadTeacherStudents(teacherId){
- const summary=document.getElementById('ttTeacherSummary'),studentBox=document.getElementById('ttTeacherStudents'),progressBox=document.getElementById('ttTeacherProgress'),evaluationBox=document.getElementById('ttTeacherEvaluations');[summary,studentBox,progressBox,evaluationBox].forEach(x=>x.innerHTML='<div class="tt-empty">Memuat data siswa...</div>');
- const {data:students,error}=await ttSupabase.from('profiles').select('id,full_name,created_at').eq('teacher_id',teacherId).eq('role','siswa').order('full_name');
- if(error){[summary,studentBox,progressBox,evaluationBox].forEach(x=>x.textContent='Data belum dapat dimuat: '+ttFriendlyError(error));return;}
- ttTeacherStudentCache=[];const dataIssues=[];for(const student of(students||[])){const {data:rows,error:dataError}=await ttSupabase.from('student_data').select('category,payload,updated_at').eq('owner_id',student.id).order('category');if(dataError)dataIssues.push((student.full_name||'Siswa')+': '+ttFriendlyError(dataError));ttTeacherStudentCache.push({...student,rows:dataError?[]:(rows||[]),dataError:dataError?ttFriendlyError(dataError):null});}
- const total=ttTeacherStudentCache.length,withProgress=ttTeacherStudentCache.filter(x=>x.rows.length).length,evalCount=ttTeacherStudentCache.reduce((n,x)=>n+x.rows.filter(r=>/evaluation|reflection/i.test(r.category)).length,0);
- summary.innerHTML='<h2>Ringkasan kelas</h2><div class="tt-teacher-grid"><div class="tt-teacher-stat"><b>'+total+'</b><span>Siswa terhubung</span></div><div class="tt-teacher-stat"><b>'+withProgress+'</b><span>Siswa memiliki progres</span></div><div class="tt-teacher-stat"><b>'+evalCount+'</b><span>Data evaluasi/refleksi</span></div><div class="tt-teacher-stat"><b>'+Math.max(0,total-withProgress)+'</b><span>Belum ada progres</span></div></div><p style="font-size:13px;color:#81798e">Pilih menu di atas untuk melihat data lebih rinci.</p>'+(dataIssues.length?'<div class="tt-empty" style="color:#9a4d32">Sebagian data siswa gagal dibaca: '+ttEscape(dataIssues.join(' · '))+'</div>':'');
- const empty='<div class="tt-empty">Belum ada siswa yang bergabung. Bagikan kode undangan di atas.</div>';
- const card=x=>'<div class="tt-teacher-card"><button class="tt-open-student" onclick="ttTeacherOpenStudent(\''+x.id+'\')"><span class="tt-card-arrow">›</span><strong>'+ttEscape(x.full_name||'Siswa')+'</strong><small>'+x.rows.length+' bagian data tersimpan · Klik untuk profil lengkap</small></button></div>';
- studentBox.innerHTML='<h2>Daftar siswa</h2>'+(ttTeacherStudentCache.map(card).join('')||empty);
- const progressKeys=['taskGardenTasks','taskGardenBreakdown','taskGardenPriorityTasks','taskGardenTargets','temanTumbuhStudyPlans'];const evaluationKeys=['taskGardenEvaluation','taskGardenReflection'];
- const renderRowsByStudent=(student,keys)=>{const rows=student.rows.filter(r=>keys.includes(r.category));return rows.length?'<div class="tt-teacher-card"><strong>'+ttEscape(student.full_name||'Siswa')+'</strong><div class="tt-teacher-data-list">'+rows.map(r=>ttTeacherRenderRow(r,student.id)).join('')+'</div></div>':'';};
- const progressHtml=ttTeacherStudentCache.map(x=>renderRowsByStudent(x,progressKeys)).filter(Boolean).join('');
- progressBox.innerHTML='<h2>Progres belajar</h2>'+(progressHtml||(dataIssues.length?'<div class="tt-empty">Data progres belum dapat dibaca. Periksa kebijakan akses student_data atau jalankan migrasi perbaikan.</div>':'<div class="tt-empty">Belum ada data progres belajar.</div>'));
- const evaluationHtml=ttTeacherStudentCache.map(x=>renderRowsByStudent(x,evaluationKeys)).filter(Boolean).join('');
- evaluationBox.innerHTML='<h2>Hasil evaluasi dan refleksi</h2>'+(evaluationHtml||(dataIssues.length?'<div class="tt-empty">Data evaluasi belum dapat dibaca. Periksa kebijakan akses student_data atau jalankan migrasi perbaikan.</div>':'<div class="tt-empty">Belum ada hasil evaluasi atau refleksi tersimpan.</div>'));
+function ttTeacherRenderRow(row,studentId){const date=ttTeacherSafeDate(row.updated_at);return '<details class="tt-teacher-data"><summary><span>'+ttEscape(ttTeacherCategoryLabel(row.category))+'</span><small>'+(date?date.toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):'Tanggal tidak tersedia')+'</small></summary><div class="tt-teacher-data-body">'+ttTeacherRenderValue(row.payload)+'</div><button type="button" class="tt-chat-open" onclick="ttOpenTeacherChat(\''+studentId+'\',\''+row.category+'\')">▱ Beri masukan pada bagian ini</button></details>';}
+function ttTeacherPayload(student,key,fallback){
+ const row=(student.rows||[]).find(item=>item.category===key);
+ return row?row.payload:fallback;
 }
+function ttTeacherSafeDate(value){
+ if(!value)return null;
+ const date=new Date(value);
+ return Number.isNaN(date.getTime())?null:date;
+}
+function ttTeacherFormatDate(value){
+ const date=ttTeacherSafeDate(value);
+ return date?date.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'—';
+}
+function ttTeacherRelativeDate(value){
+ const date=ttTeacherSafeDate(value);if(!date)return 'waktu tidak tersedia';
+ const diff=Math.max(0,Date.now()-date.getTime()),mins=Math.floor(diff/60000);
+ if(mins<1)return 'baru saja';if(mins<60)return mins+' menit lalu';
+ const hours=Math.floor(mins/60);if(hours<24)return hours+' jam lalu';
+ const days=Math.floor(hours/24);return days<7?days+' hari lalu':ttTeacherFormatDate(date);
+}
+function ttTeacherEscapeCsv(value){
+ const text=String(value??'').replace(/\r?\n/g,' ');
+ return '"'+text.replace(/"/g,'""')+'"';
+}
+function ttTeacherBuildSessionData(student){
+ const raw=ttTeacherPayload(student,'temanTumbuhFocusSessions',[]);
+ return (Array.isArray(raw)?raw:[]).map(item=>{
+  const completed=ttTeacherSafeDate(item.completedAt||item.completed_at||item.date);
+  const minutes=Number(item.minutes||item.durationMinutes||0);
+  return completed&&Number.isFinite(minutes)&&minutes>0?{...item,minutes,completedAt:completed.toISOString(),date:completed}:null;
+ }).filter(Boolean).sort((a,b)=>a.date-b.date);
+}
+function ttTeacherWeekStart(date){
+ const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+ const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);d.setHours(0,0,0,0);return d;
+}
+function ttTeacherMakeWeeklyMetrics(sessions){
+ const now=new Date(),thisWeek=ttTeacherWeekStart(now),weeks=[];
+ for(let i=5;i>=0;i--){
+  const start=new Date(thisWeek);start.setDate(start.getDate()-i*7);
+  const end=new Date(start);end.setDate(end.getDate()+7);
+  const items=sessions.filter(s=>s.date>=start&&s.date<end);
+  const activeDays=new Set(items.map(s=>s.date.toLocaleDateString('en-CA'))).size;
+  weeks.push({start,minutes:items.reduce((n,s)=>n+s.minutes,0),sessions:items.length,activeDays,consistency:Math.round(activeDays/7*100)});
+ }
+ return weeks;
+}
+function ttTeacherRenderBarChart(values,labels){
+ const max=Math.max(25,...values),height=190,width=620,left=42,right=18,top=18,bottom=38,plotH=height-top-bottom,plotW=width-left-right;
+ const grid=[0,.25,.5,.75,1].map(f=>{const y=top+plotH*(1-f);return '<line x1="'+left+'" y1="'+y+'" x2="'+(width-right)+'" y2="'+y+'" stroke="#e6edf4"/><text x="'+(left-9)+'" y="'+(y+4)+'" text-anchor="end" fill="#8393a3" font-size="10">'+Math.round(max*f)+'</text>';}).join('');
+ const step=plotW/Math.max(values.length,1),barW=Math.min(44,step*.48);
+ const bars=values.map((v,i)=>{const h=(v/max)*plotH,x=left+i*step+(step-barW)/2,y=top+plotH-h;return '<rect x="'+x+'" y="'+y+'" width="'+barW+'" height="'+Math.max(0,h)+'" rx="7" fill="#3476bd"/><text x="'+(x+barW/2)+'" y="'+(Math.max(top+12,y-7))+'" text-anchor="middle" fill="#385b7b" font-size="10">'+v+'</text><text x="'+(x+barW/2)+'" y="'+(height-12)+'" text-anchor="middle" fill="#71869b" font-size="10">'+ttEscape(labels[i])+'</text>';}).join('');
+ return '<svg class="tt-report-chart-svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Grafik durasi belajar mingguan">'+grid+bars+'</svg>';
+}
+function ttTeacherRenderLineChart(values,labels){
+ const width=620,height=190,left=42,right=20,top=18,bottom=38,plotH=height-top-bottom,plotW=width-left-right,max=100;
+ const grid=[0,25,50,75,100].map(v=>{const y=top+plotH*(1-v/max);return '<line x1="'+left+'" y1="'+y+'" x2="'+(width-right)+'" y2="'+y+'" stroke="#e6edf4"/><text x="'+(left-9)+'" y="'+(y+4)+'" text-anchor="end" fill="#8393a3" font-size="10">'+v+'%</text>';}).join('');
+ const points=values.map((v,i)=>({x:left+(values.length===1?plotW/2:i*plotW/(values.length-1)),y:top+plotH*(1-Math.max(0,Math.min(100,v))/100)}));
+ const path=points.map((p,i)=>(i?'L':'M')+p.x+' '+p.y).join(' ');
+ const markers=points.map((p,i)=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="4.5" fill="#245fba"/><text x="'+p.x+'" y="'+(height-12)+'" text-anchor="middle" fill="#71869b" font-size="10">'+ttEscape(labels[i])+'</text>').join('');
+ return '<svg class="tt-report-chart-svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Grafik konsistensi belajar">'+grid+'<path d="'+path+'" fill="none" stroke="#245fba" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'+markers+'</svg>';
+}
+function ttTeacherRenderDashboard(){
+ const box=document.getElementById('ttTeacherSummary');if(!box)return;
+ const students=ttTeacherStudentCache||[];
+ const total=students.length;
+ const evaluationCount=students.filter(s=>!!ttTeacherPayload(s,'taskGardenEvaluation',null)).length;
+ const activeThreshold=Date.now()-7*86400000;
+ const active=students.filter(s=>(s.rows||[]).some(r=>{const d=ttTeacherSafeDate(r.updated_at);return d&&d.getTime()>=activeThreshold;})).length;
+ const completed=students.reduce((n,s)=>n+(Array.isArray(ttTeacherPayload(s,'taskGardenTasks',[]))?ttTeacherPayload(s,'taskGardenTasks',[]).filter(t=>t&&t.completed).length:0),0);
+ const totalTasks=students.reduce((n,s)=>n+(Array.isArray(ttTeacherPayload(s,'taskGardenTasks',[]))?ttTeacherPayload(s,'taskGardenTasks',[]).length:0),0);
+ const progressCards=students.slice(0,8).map(s=>{
+  const tasks=ttTeacherPayload(s,'taskGardenTasks',[]),list=Array.isArray(tasks)?tasks:[];
+  const pct=list.length?Math.round(list.filter(t=>t&&t.completed).length/list.length*100):0;
+  return '<div class="tt-progress-student"><div class="tt-progress-student-top"><strong>'+ttEscape(s.full_name||'Siswa')+'</strong><span>'+(list.length?pct+'%':'Belum ada tugas')+'</span></div><div class="tt-mini-track"><span style="width:'+pct+'%"></span></div><small>'+list.filter(t=>t&&t.completed).length+' dari '+list.length+' tugas selesai</small></div>';
+ }).join('');
+ const activities=[];
+ students.forEach(s=>(s.rows||[]).forEach(r=>{
+  const date=ttTeacherSafeDate(r.updated_at);if(date)activities.push({student:s.full_name||'Siswa',category:r.category,date});
+ }));
+ activities.sort((a,b)=>b.date-a.date);
+ const activityHtml=activities.slice(0,8).map(a=>'<div class="tt-activity-row"><span class="tt-activity-avatar">'+ttEscape((a.student||'S').slice(0,1).toUpperCase())+'</span><div><strong>'+ttEscape(a.student)+'</strong><small>Memperbarui '+ttEscape(ttTeacherCategoryLabel(a.category).toLowerCase())+' · '+ttEscape(ttTeacherRelativeDate(a.date))+'</small></div></div>').join('');
+ box.innerHTML=
+  '<div class="tt-section-heading"><div><h1>Dashboard Guru BK</h1><p>Ringkasan pendampingan dan perkembangan siswa yang terhubung.</p></div><button class="tt-refresh-button no-print" type="button" onclick="ttLoadTeacherStudents(ttActiveUser.id)">↻ Perbarui data</button></div>'+
+  '<div class="tt-summary-grid">'+
+   '<div class="tt-summary-card"><span class="tt-summary-icon blue">♙</span><div><small>Total Siswa</small><strong>'+total+'</strong></div></div>'+
+   '<div class="tt-summary-card"><span class="tt-summary-icon green">✓</span><div><small>Aktif 7 Hari Terakhir</small><strong>'+active+'</strong></div></div>'+
+   '<div class="tt-summary-card"><span class="tt-summary-icon amber">▤</span><div><small>Evaluasi Masuk</small><strong>'+evaluationCount+'</strong></div></div>'+
+   '<div class="tt-summary-card"><span class="tt-summary-icon violet">✓</span><div><small>Tugas Selesai</small><strong>'+completed+'<small class="tt-stat-sub"> / '+totalTasks+'</small></strong></div></div>'+
+  '</div>'+
+  '<div class="tt-dashboard-grid">'+
+   '<section class="tt-panel tt-progress-panel"><div class="tt-panel-title"><div><h2>Perkembangan Siswa</h2><p>Persentase tugas selesai berdasarkan data yang dikirim siswa.</p></div><button class="tt-text-link no-print" onclick="ttTeacherNav(\'siswa\')">Lihat semua</button></div>'+
+   (progressCards||'<div class="tt-empty">Belum ada siswa terhubung.</div>')+
+   '</section>'+
+   '<section class="tt-panel tt-activity-panel"><div class="tt-panel-title"><div><h2>Aktivitas Terbaru</h2><p>Pembaruan data terakhir dari siswa.</p></div></div>'+
+   (activityHtml||'<div class="tt-empty">Aktivitas siswa akan tampil di sini setelah ada data tersimpan.</div>')+
+   '</section>'+
+  '</div>'+
+  '<div class="tt-invite-inline"><div><strong>Kode Undangan Siswa</strong><small>Bagikan kode ini agar siswa dapat terhubung ke akun Guru BK Anda.</small></div><b>'+ttEscape(ttCurrentProfile?.invite_code||'Belum tersedia')+'</b></div>';
+}
+function ttTeacherRenderStudents(){
+ const box=document.getElementById('ttTeacherStudents');if(!box)return;
+ const cards=ttTeacherStudentCache.map(s=>{
+  const tasks=ttTeacherPayload(s,'taskGardenTasks',[]),list=Array.isArray(tasks)?tasks:[];
+  const plans=ttTeacherPayload(s,'temanTumbuhStudyPlans',[]),planList=Array.isArray(plans)?plans:[];
+  const last=(s.rows||[]).map(r=>ttTeacherSafeDate(r.updated_at)).filter(Boolean).sort((a,b)=>b-a)[0];
+  const pct=list.length?Math.round(list.filter(t=>t&&t.completed).length/list.length*100):0;
+  return '<article class="tt-student-list-card"><div class="tt-student-list-avatar">'+ttEscape((s.full_name||'S').slice(0,1).toUpperCase())+'</div><div class="tt-student-list-info"><strong>'+ttEscape(s.full_name||'Siswa')+'</strong><small>'+list.filter(t=>t&&t.completed).length+'/'+list.length+' tugas selesai · '+planList.length+' rencana belajar</small><small>Pembaruan: '+ttEscape(ttTeacherRelativeDate(last))+'</small><div class="tt-mini-track"><span style="width:'+pct+'%"></span></div></div><div class="tt-student-list-actions"><button type="button" onclick="ttTeacherOpenStudent(\''+s.id+'\')">Detail</button><button type="button" onclick="ttTeacherSetReport(\''+s.id+'\')">Laporan</button></div></article>';
+ }).join('');
+ box.innerHTML='<div class="tt-section-heading"><div><h1>Data Siswa</h1><p>'+ttTeacherStudentCache.length+' siswa terhubung dengan akun Guru BK Anda.</p></div><button type="button" class="tt-refresh-button no-print" onclick="ttLoadTeacherStudents(ttActiveUser.id)">↻ Perbarui</button></div>'+(cards||'<div class="tt-empty">Belum ada siswa yang terhubung. Bagikan kode undangan dari dashboard.</div>');
+}
+function ttTeacherFillReportSelect(){
+ const select=document.getElementById('ttReportStudentSelect');if(!select)return;
+ const current=ttTeacherSelectedReportId||select.value;
+ select.innerHTML='<option value="">Pilih siswa</option>'+ttTeacherStudentCache.map(s=>'<option value="'+s.id+'">'+ttEscape(s.full_name||'Siswa')+'</option>').join('');
+ if(ttTeacherStudentCache.some(s=>s.id===current))select.value=current;
+ else if(ttTeacherStudentCache.length){select.value=ttTeacherStudentCache[0].id;ttTeacherSelectedReportId=select.value;}
+}
+function ttTeacherReportChanged(){ttTeacherSelectedReportId=document.getElementById('ttReportStudentSelect')?.value||'';ttTeacherRenderReport();}
+function ttTeacherSetReport(id){
+ ttTeacherSelectedReportId=id;ttTeacherNav('laporan');
+ const select=document.getElementById('ttReportStudentSelect');if(select)select.value=id;
+ ttTeacherRenderReport();
+}
+function ttTeacherRenderReport(){
+ const box=document.getElementById('ttTeacherReportContent');if(!box)return;
+ const select=document.getElementById('ttReportStudentSelect');
+ const id=ttTeacherSelectedReportId||(select&&select.value)||'';
+ const student=ttTeacherStudentCache.find(s=>s.id===id);
+ if(!student){box.innerHTML='<div class="tt-empty">Pilih siswa untuk membuka laporan perkembangan.</div>';return;}
+ const sessions=ttTeacherBuildSessionData(student);
+ const totalMinutes=sessions.reduce((n,s)=>n+s.minutes,0);
+ const now=new Date(),since30=new Date(now.getTime()-30*86400000);
+ const recentSessions=sessions.filter(s=>s.date>=since30);
+ const activeDays=new Set(recentSessions.map(s=>s.date.toLocaleDateString('en-CA'))).size;
+ const consistency=Math.round(activeDays/30*100);
+ const weekly=ttTeacherMakeWeeklyMetrics(sessions);
+ const labels=weekly.map(w=>w.start.toLocaleDateString('id-ID',{day:'numeric',month:'short'}));
+ const tasks=ttTeacherPayload(student,'taskGardenTasks',[]),taskList=Array.isArray(tasks)?tasks:[];
+ const completed=taskList.filter(t=>t&&t.completed).length;
+ const plans=ttTeacherPayload(student,'temanTumbuhStudyPlans',[]),planList=Array.isArray(plans)?plans:[];
+ const plansDone=planList.filter(p=>p&&p.done).length;
+ const reflection=ttTeacherPayload(student,'taskGardenReflection',null);
+ const evaluation=ttTeacherPayload(student,'taskGardenEvaluation',null);
+ const minutesLabel=totalMinutes>=60?Math.floor(totalMinutes/60)+'j '+(totalMinutes%60)+'m':totalMinutes+'m';
+ const sessionNote=sessions.length?'Menghitung sesi timer fokus 25 menit yang berhasil diselesaikan.':'Belum ada sesi timer fokus selesai yang tercatat. Durasi dan sesi mulai dihitung saat siswa menyelesaikan timer setelah pembaruan ini.';
+ const reflectionHtml=reflection?'<div class="tt-report-info-grid">'+Object.entries(reflection).filter(([k,v])=>k!=='savedAt'&&v).map(([k,v])=>'<div><small>'+ttEscape(ttTeacherFieldLabel(k))+'</small><p>'+ttTeacherRenderValue(v)+'</p></div>').join('')+'</div><small class="tt-report-muted">Disimpan: '+ttEscape(reflection.savedAt||'—')+'</small>':'<div class="tt-empty">Belum ada refleksi yang dikirim.</div>';
+ const evalHtml=evaluation?'<div class="tt-report-info-grid">'+Object.entries(evaluation).filter(([k,v])=>k!=='savedAt'&&v!==''&&v!==null&&v!==undefined).map(([k,v])=>'<div><small>'+ttEscape(k==='suggestion'?'Saran':ttTeacherFieldLabel(k))+'</small><p>'+ttTeacherRenderValue(v)+'</p></div>').join('')+'</div><small class="tt-report-muted">Dikirim: '+ttEscape(evaluation.savedAt||'—')+'</small>':'<div class="tt-empty">Belum ada evaluasi yang dikirim.</div>';
+ const taskHtml=taskList.length?'<div class="tt-report-list">'+taskList.map(t=>'<div><span>'+ttEscape(t.title||'Tugas')+'</span><b class="'+(t.completed?'done':'pending')+'">'+(t.completed?'Selesai':'Belum selesai')+'</b></div>').join('')+'</div>':'<div class="tt-empty">Belum ada tugas yang dicatat.</div>';
+ const planHtml=planList.length?'<div class="tt-report-list">'+planList.map(p=>'<div><span>'+ttEscape(p.title||'Rencana belajar')+'<small>'+ttEscape(p.date||'Tanpa tanggal')+' · '+ttEscape(p.minutes||'—')+' menit</small></span><b class="'+(p.done?'done':'pending')+'">'+(p.done?'Selesai':'Direncanakan')+'</b></div>').join('')+'</div>':'<div class="tt-empty">Belum ada rencana belajar.</div>';
+ box.innerHTML=
+  '<div class="tt-report-heading"><div><span class="tt-report-eyebrow">LAPORAN INDIVIDUAL</span><h2>'+ttEscape(student.full_name||'Siswa')+'</h2><p>Disusun '+new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+'</p></div><span class="tt-report-student-tag">Siswa TemanTumbuh</span></div>'+
+  '<div class="tt-report-kpis">'+
+   '<div class="tt-report-kpi"><span>◷</span><small>Total Durasi Fokus</small><strong>'+minutesLabel+'</strong></div>'+
+   '<div class="tt-report-kpi"><span>↻</span><small>Jumlah Sesi Fokus</small><strong>'+sessions.length+'</strong></div>'+
+   '<div class="tt-report-kpi"><span>♨</span><small>Konsistensi 30 Hari</small><strong>'+consistency+'%</strong></div>'+
+  '</div>'+
+  '<div class="tt-report-grid">'+
+   '<section class="tt-report-panel"><h3>Durasi Belajar per Minggu (menit)</h3>'+ttTeacherRenderBarChart(weekly.map(w=>w.minutes),labels)+'<p class="tt-report-muted">'+ttEscape(sessionNote)+'</p></section>'+
+   '<section class="tt-report-panel"><h3>Perkembangan Kebiasaan Belajar</h3><p class="tt-report-subtitle">Persentase hari aktif per minggu dari sesi timer yang selesai.</p>'+ttTeacherRenderLineChart(weekly.map(w=>w.consistency),labels)+'</section>'+
+   '<section class="tt-report-panel"><h3>Progres Tugas</h3><div class="tt-report-progress-summary"><strong>'+completed+' dari '+taskList.length+'</strong><span>tugas selesai</span></div><div class="tt-mini-track large"><span style="width:'+(taskList.length?Math.round(completed/taskList.length*100):0)+'%"></span></div>'+taskHtml+'</section>'+
+   '<section class="tt-report-panel"><h3>Rencana Belajar</h3><div class="tt-report-progress-summary"><strong>'+plansDone+' dari '+planList.length+'</strong><span>rencana selesai</span></div><div class="tt-mini-track large"><span style="width:'+(planList.length?Math.round(plansDone/planList.length*100):0)+'%"></span></div>'+planHtml+'</section>'+
+   '<section class="tt-report-panel"><h3>Riwayat Refleksi</h3>'+reflectionHtml+'</section>'+
+   '<section class="tt-report-panel"><h3>Hasil Evaluasi</h3>'+evalHtml+'</section>'+
+  '</div>'+
+  '<div class="tt-report-footnote">Laporan ini disusun dari data tugas, rencana belajar, refleksi, evaluasi, dan sesi timer fokus yang tersimpan di TemanTumbuh. Data durasi hanya menghitung sesi timer 25 menit yang diselesaikan, bukan perkiraan waktu belajar di luar aplikasi.</div>';
+}
+function ttTeacherPrintReport(){
+ if(!ttTeacherStudentCache.some(s=>s.id===ttTeacherSelectedReportId)){alert('Pilih siswa terlebih dahulu.');return;}
+ window.print();
+}
+function ttTeacherDownloadReport(){
+ const student=ttTeacherStudentCache.find(s=>s.id===ttTeacherSelectedReportId);
+ if(!student){alert('Pilih siswa terlebih dahulu.');return;}
+ const sessions=ttTeacherBuildSessionData(student);
+ const tasks=ttTeacherPayload(student,'taskGardenTasks',[]),plans=ttTeacherPayload(student,'temanTumbuhStudyPlans',[]);
+ const reflection=ttTeacherPayload(student,'taskGardenReflection',null),evaluation=ttTeacherPayload(student,'taskGardenEvaluation',null);
+ const rows=[['Bagian','Rincian','Nilai'],['Siswa','Nama',student.full_name||''],['Ringkasan','Total durasi fokus (menit)',sessions.reduce((n,s)=>n+s.minutes,0)],['Ringkasan','Jumlah sesi fokus',sessions.length],['Sesi Fokus','Tanggal','Durasi (menit)']];
+ sessions.forEach(s=>rows.push(['Sesi Fokus',s.date.toLocaleString('id-ID'),s.minutes]));
+ (Array.isArray(tasks)?tasks:[]).forEach(t=>rows.push(['Tugas',t.title||'Tugas',t.completed?'Selesai':'Belum selesai']));
+ (Array.isArray(plans)?plans:[]).forEach(p=>rows.push(['Rencana Belajar',(p.title||'')+' · '+(p.date||'Tanpa tanggal'),p.done?'Selesai':'Belum selesai']));
+ if(reflection)Object.entries(reflection).forEach(([k,v])=>rows.push(['Refleksi',k,v]));
+ if(evaluation)Object.entries(evaluation).forEach(([k,v])=>rows.push(['Evaluasi',k,v]));
+ const csv='\uFEFF'+rows.map(row=>row.map(ttTeacherEscapeCsv).join(',')).join('\r\n');
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
+ const a=document.createElement('a');a.href=url;a.download='Laporan-TemanTumbuh-'+(student.full_name||'Siswa').replace(/[^a-z0-9-]/gi,'-')+'.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+function ttTeacherRenderConsultations(){
+ const box=document.getElementById('ttTeacherConsultations');if(!box)return;
+ box.innerHTML=ttTeacherStudentCache.map(s=>'<article class="tt-consult-card"><span class="tt-student-list-avatar">'+ttEscape((s.full_name||'S').slice(0,1).toUpperCase())+'</span><div><strong>'+ttEscape(s.full_name||'Siswa')+'</strong><small>Diskusi pribadi tentang progres belajar</small></div><button type="button" onclick="ttOpenTeacherChat(\''+s.id+'\')">Buka chat</button></article>').join('')||'<div class="tt-empty">Belum ada siswa yang dapat diajak berkonsultasi.</div>';
+}
+function ttTeacherRenderEvaluations(){
+ const box=document.getElementById('ttTeacherEvaluations');if(!box)return;
+ const rows=ttTeacherStudentCache.filter(s=>ttTeacherPayload(s,'taskGardenEvaluation',null)||ttTeacherPayload(s,'taskGardenReflection',null));
+ box.innerHTML=rows.map(s=>{
+  const ev=ttTeacherPayload(s,'taskGardenEvaluation',null),ref=ttTeacherPayload(s,'taskGardenReflection',null);
+  return '<article class="tt-evaluation-card"><div><strong>'+ttEscape(s.full_name||'Siswa')+'</strong><small>'+ (ev?'Evaluasi: '+ttEscape(ev.savedAt||'Tersimpan'):'Belum ada evaluasi')+' · '+(ref?'Refleksi tersedia':'Belum ada refleksi')+'</small></div><button type="button" onclick="ttTeacherOpenStudent(\''+s.id+'\')">Lihat jawaban</button></article>';
+ }).join('')||'<div class="tt-empty">Belum ada evaluasi atau refleksi yang masuk.</div>';
+}
+function ttTeacherRenderSettings(){
+ const box=document.getElementById('ttTeacherSettings');if(!box)return;
+ box.innerHTML='<div class="tt-settings-grid"><section class="tt-panel"><h2>Profil Guru BK</h2><div class="tt-setting-row"><small>Nama</small><strong>'+ttEscape(ttCurrentProfile?.full_name||'Guru BK')+'</strong></div><div class="tt-setting-row"><small>Email akun</small><strong>'+ttEscape(ttActiveUser?.email||'—')+'</strong></div><div class="tt-setting-row"><small>Status akun</small><strong>Aktif dan disetujui</strong></div></section><section class="tt-panel"><h2>Kode Undangan Siswa</h2><p>Bagikan kode ini kepada siswa yang akan Anda dampingi. Siswa memasukkan kode pada saat pendaftaran.</p><div class="tt-settings-code">'+ttEscape(ttCurrentProfile?.invite_code||'Kode belum tersedia')+'</div><button type="button" class="tt-report-button" onclick="ttTeacherCopyInviteCode()">Salin kode undangan</button></section></div>';
+}
+async function ttTeacherCopyInviteCode(){
+ const code=ttCurrentProfile?.invite_code||'';
+ if(!code){alert('Kode undangan belum tersedia. Hubungi Admin.');return;}
+ try{await navigator.clipboard.writeText(code);alert('Kode undangan berhasil disalin.');}
+ catch(error){window.prompt('Salin kode undangan ini:',code);}
+}
+async function ttLoadTeacherStudents(teacherId){
+ const summary=document.getElementById('ttTeacherSummary'),studentBox=document.getElementById('ttTeacherStudents'),evaluationBox=document.getElementById('ttTeacherEvaluations');
+ [summary,studentBox,evaluationBox].filter(Boolean).forEach(x=>x.innerHTML='<div class="tt-empty">Memuat data siswa...</div>');
+ try{
+  const {data:students,error}=await ttSupabase.from('profiles').select('id,full_name,created_at').eq('teacher_id',teacherId).eq('role','siswa').order('full_name');
+  if(error)throw error;
+  ttTeacherStudentCache=[];const dataIssues=[];
+  for(const student of(students||[])){
+   const {data:rows,error:dataError}=await ttSupabase.from('student_data').select('category,payload,updated_at').eq('owner_id',student.id).order('category');
+   if(dataError)dataIssues.push((student.full_name||'Siswa')+': '+ttFriendlyError(dataError));
+   ttTeacherStudentCache.push({...student,rows:dataError?[]:(rows||[]),dataError:dataError?ttFriendlyError(dataError):null});
+  }
+  ttTeacherRenderDashboard();ttTeacherRenderStudents();ttTeacherRenderConsultations();ttTeacherRenderEvaluations();ttTeacherRenderSettings();
+  ttTeacherFillReportSelect();if(ttTeacherCurrentPage==='laporan')ttTeacherRenderReport();
+  if(dataIssues.length){
+   const warning='<div class="tt-data-warning">Sebagian data belum dapat dibaca: '+ttEscape(dataIssues.join(' · '))+'</div>';
+   summary.insertAdjacentHTML('beforeend',warning);
+  }
+ }catch(error){
+  const message='Data belum dapat dimuat: '+ttFriendlyError(error);
+  [summary,studentBox,evaluationBox].filter(Boolean).forEach(x=>x.textContent=message);
+ }
+}
+function ttTeacherOpenStudent(id){
+ const s=ttTeacherStudentCache.find(x=>x.id===id);if(!s)return;
+ const rows=s.rows||[];
+ const progress=rows.filter(r=>['taskGardenTasks','taskGardenBreakdown','taskGardenPriorityTasks','taskGardenTargets','temanTumbuhStudyPlans','temanTumbuhFocusSessions'].includes(r.category));
+ const evaluations=rows.filter(r=>['taskGardenEvaluation','taskGardenReflection'].includes(r.category));
+ const other=rows.filter(r=>!progress.includes(r)&&!evaluations.includes(r));
+ const detail=document.getElementById('ttTeacherStudentDetail');
+ detail.innerHTML='<div class="tt-detail-actions no-print"><button type="button" class="tt-report-button" onclick="ttTeacherSetReport(\''+s.id+'\')">▥ Buka laporan</button><button type="button" class="tt-report-button tt-report-secondary" onclick="ttOpenTeacherChat(\''+s.id+'\')">▱ Kirim pesan / masukan</button></div>'+
+  '<div class="tt-student-profile"><div class="tt-student-avatar">'+ttEscape((s.full_name||'S').slice(0,1).toUpperCase())+'</div><div><h2>'+ttEscape(s.full_name||'Siswa')+'</h2><p>Detail perkembangan belajar · Terdaftar '+ttTeacherFormatDate(s.created_at)+'</p></div></div>'+
+  '<div class="tt-student-overview"><div><strong>'+progress.length+'</strong><span>Bagian progres</span></div><div><strong>'+evaluations.length+'</strong><span>Bagian evaluasi</span></div><div><strong>'+rows.length+'</strong><span>Total data</span></div></div>'+
+  '<h3 class="tt-detail-heading">Progres belajar</h3>'+(progress.map(r=>ttTeacherRenderRow(r,s.id)).join('')||'<div class="tt-empty">Belum ada progres belajar.</div>')+
+  '<h3 class="tt-detail-heading">Evaluasi dan refleksi</h3>'+(evaluations.map(r=>ttTeacherRenderRow(r,s.id)).join('')||'<div class="tt-empty">Belum ada evaluasi atau refleksi.</div>')+
+  (other.length?'<h3 class="tt-detail-heading">Data pendukung</h3>'+other.map(r=>ttTeacherRenderRow(r,s.id)).join(''):'');
+ ttTeacherNav('detail');
+}
+
 function ttEscape(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
 let ttUnreadTimer=null;
@@ -4112,6 +4437,188 @@ document.addEventListener('DOMContentLoaded',async()=>{
 .tt-chat-compose button{background:#286397!important}
 .tt-chat-hint{color:#698096!important}
 @media(max-width:480px){.tt-chat-overlay{padding:7px}.tt-chat-box{max-height:94vh}.tt-chat-message{max-width:88%}}
+</style>
+<style id="tt-guru-bk-sidebar-report-style">
+#ttTeacher{padding:0!important;min-height:100vh!important;background:#f2f5fa!important;color:#1d344c!important;font-family:Arial,Helvetica,sans-serif!important}
+#ttTeacher .tt-teacher-layout{min-height:100vh;display:grid;grid-template-columns:258px minmax(0,1fr);background:#f2f5fa}
+#ttTeacher .tt-sidebar{background:#142d55;color:#dbe8f8;padding:22px 15px 17px;display:flex;flex-direction:column;min-height:100vh;position:sticky;top:0;height:100vh;z-index:120}
+#ttTeacher .tt-sidebar-brand{display:flex;align-items:center;gap:11px;padding:4px 8px 27px;color:#fff;text-decoration:none}
+#ttTeacher .tt-sidebar-logo{width:42px;height:42px;border-radius:12px;background:#284e83;display:grid;place-items:center;font-size:24px}
+#ttTeacher .tt-sidebar-brand strong{display:block;font-size:18px;letter-spacing:-.3px}
+#ttTeacher .tt-sidebar-brand small{display:block;font-size:10px;color:#aebfd7;margin-top:3px}
+#ttTeacher .tt-sidebar-label{font-size:10px;letter-spacing:1.4px;font-weight:800;color:#839cbe;padding:0 12px 10px}
+#ttTeacher .tt-sidebar-nav{display:grid;gap:7px}
+#ttTeacher .tt-side-link{width:100%;display:flex;align-items:center;gap:12px;border:0;border-radius:11px;padding:12px 13px;background:transparent;color:#c5d3e7;font-size:13px;font-weight:600;text-align:left;cursor:pointer;transition:background .15s,color .15s}
+#ttTeacher .tt-side-link:hover{background:#203e6e;color:#fff}
+#ttTeacher .tt-side-link.active{background:#245fcb;color:#fff;box-shadow:0 5px 14px #071d3a55}
+#ttTeacher .tt-side-icon{width:21px;text-align:center;font-size:19px;line-height:1}
+#ttTeacher .tt-sidebar-spacer{flex:1}
+#ttTeacher .tt-sidebar-guide,#ttTeacher .tt-sidebar-logout{display:flex;align-items:center;gap:10px;border:0;border-radius:10px;padding:11px 12px;text-decoration:none;color:#c6d5e9;background:transparent;font-size:12px;font-weight:600;cursor:pointer}
+#ttTeacher .tt-sidebar-guide:hover,#ttTeacher .tt-sidebar-logout:hover{background:#203e6e;color:#fff}
+#ttTeacher .tt-sidebar-logout{text-align:left}
+#ttTeacher .tt-sidebar-logout span{font-size:19px}
+#ttTeacher .tt-sidebar-version{font-size:10px;color:#8199b8;padding:9px 12px 0}
+#ttTeacher .tt-teacher-main{min-width:0;padding:24px clamp(17px,3vw,42px) 48px}
+#ttTeacher .tt-main-top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:28px}
+#ttTeacher .tt-main-top-left{display:flex;align-items:center;gap:13px}
+#ttTeacher .tt-breadcrumb{font-size:11px;color:#8a9aab;margin-bottom:7px}
+#ttTeacher .tt-breadcrumb span{padding:0 5px;color:#b2bdc9}
+#ttTeacher .tt-breadcrumb b{color:#4e6680;font-weight:700}
+#ttTeacher .tt-main-welcome{font-size:15px;font-weight:700;color:#213d5a}
+#ttTeacher .tt-main-top-right{display:flex;align-items:center;gap:11px}
+#ttTeacher .tt-role-chip{border:1px solid #d8e3ed;background:#fff;color:#54708c;border-radius:99px;padding:8px 12px;font-size:11px;font-weight:700}
+#ttTeacher .tt-avatar{width:36px;height:36px;border-radius:50%;background:#d9e9f8;color:#245b91;display:grid;place-items:center;font-size:12px;font-weight:800}
+#ttTeacher .tt-mobile-menu{display:none;border:1px solid #d8e3ed;background:#fff;border-radius:9px;padding:8px 11px;color:#21486e;font-size:19px}
+#ttTeacher .tt-section-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:17px}
+#ttTeacher .tt-section-heading h1{font-size:25px;letter-spacing:-.5px;color:#203e5d;margin:0 0 5px}
+#ttTeacher .tt-section-heading p{font-size:12px;color:#75879a;margin:0;line-height:1.5}
+#ttTeacher .tt-refresh-button{white-space:nowrap;border:1px solid #d7e4ef;background:#fff;color:#285e8e;border-radius:9px;padding:10px 13px;font-size:12px;font-weight:700;cursor:pointer}
+#ttTeacher .tt-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:19px}
+#ttTeacher .tt-summary-card{background:#fff;border:1px solid #e1e8ef;border-radius:15px;padding:16px;display:flex;align-items:center;gap:12px;min-width:0;box-shadow:0 3px 12px #193c5c08}
+#ttTeacher .tt-summary-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:22px;flex:0 0 auto}
+#ttTeacher .tt-summary-icon.blue{background:#e9f0fc;color:#356ec1}
+#ttTeacher .tt-summary-icon.green{background:#e4f4ee;color:#38936e}
+#ttTeacher .tt-summary-icon.amber{background:#fbf3dc;color:#a98228}
+#ttTeacher .tt-summary-icon.violet{background:#eeeaf9;color:#7864b1}
+#ttTeacher .tt-summary-card small{display:block;font-size:11px;color:#74869a}
+#ttTeacher .tt-summary-card strong{display:block;font-size:25px;color:#1d3958;margin-top:3px;line-height:1.1}
+#ttTeacher .tt-stat-sub{display:inline!important;font-size:12px!important;color:#8b9aab!important;font-weight:500}
+#ttTeacher .tt-dashboard-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.85fr);gap:16px;align-items:stretch}
+#ttTeacher .tt-panel{background:#fff;border:1px solid #e1e8ef;border-radius:16px;padding:19px;box-shadow:0 3px 12px #193c5c08;min-width:0}
+#ttTeacher .tt-panel-title{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:15px}
+#ttTeacher .tt-panel h2{font-size:16px;color:#264968;margin:0 0 5px}
+#ttTeacher .tt-panel-title p{font-size:11px;color:#8797a8;margin:0;line-height:1.5}
+#ttTeacher .tt-text-link{border:0;background:transparent;color:#2d6ab0;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+#ttTeacher .tt-progress-student{padding:12px 0;border-bottom:1px solid #edf1f5}
+#ttTeacher .tt-progress-student:last-child{border-bottom:0}
+#ttTeacher .tt-progress-student-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+#ttTeacher .tt-progress-student-top strong{font-size:12px;color:#38536d}
+#ttTeacher .tt-progress-student-top span{font-size:11px;color:#326db1;font-weight:800}
+#ttTeacher .tt-progress-student small{display:block;color:#8a9aab;font-size:10px;margin-top:6px}
+#ttTeacher .tt-mini-track{height:7px;background:#eaf0f5;border-radius:99px;overflow:hidden;margin-top:8px}
+#ttTeacher .tt-mini-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3676c7,#65a2dc)}
+#ttTeacher .tt-mini-track.large{height:9px;margin:10px 0 14px}
+#ttTeacher .tt-activity-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #edf1f5}
+#ttTeacher .tt-activity-row:last-child{border-bottom:0}
+#ttTeacher .tt-activity-avatar{width:35px;height:35px;border-radius:50%;background:#e6eff9;color:#32689f;display:grid;place-items:center;font-size:12px;font-weight:800;flex:0 0 auto}
+#ttTeacher .tt-activity-row strong{display:block;font-size:12px;color:#38536d}
+#ttTeacher .tt-activity-row small{display:block;font-size:10px;color:#8696a8;margin-top:4px}
+#ttTeacher .tt-invite-inline{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#eaf2fb;border:1px solid #d7e5f2;border-radius:13px;padding:15px 18px;margin-top:16px}
+#ttTeacher .tt-invite-inline strong{display:block;color:#244f77;font-size:13px}
+#ttTeacher .tt-invite-inline small{display:block;color:#6f8499;font-size:11px;margin-top:4px}
+#ttTeacher .tt-invite-inline>b{font-size:18px;letter-spacing:2px;color:#245fba;white-space:nowrap}
+#ttTeacher .tt-teacher-view h2{color:#264968}
+#ttTeacher .tt-student-list-card{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #e1e8ef;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 3px 10px #193c5c06}
+#ttTeacher .tt-student-list-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e6eff9;color:#2a639f;font-weight:800;flex:0 0 auto}
+#ttTeacher .tt-student-list-info{flex:1;min-width:0}
+#ttTeacher .tt-student-list-info>strong{font-size:13px;color:#294967;display:block}
+#ttTeacher .tt-student-list-info>small{display:block;font-size:10px;color:#8696a8;margin-top:4px}
+#ttTeacher .tt-student-list-actions{display:flex;gap:7px;flex-wrap:wrap}
+#ttTeacher .tt-student-list-actions button,#ttTeacher .tt-evaluation-card button,#ttTeacher .tt-consult-card button{border:1px solid #d7e5f2;border-radius:8px;background:#edf4fa;color:#285d8b;padding:8px 10px;font-size:11px;font-weight:700;cursor:pointer}
+#ttTeacher .tt-data-warning{border:1px solid #f2d5bf;background:#fff7f0;color:#945b2b;border-radius:10px;padding:11px;margin-top:12px;font-size:11px}
+#ttTeacher .tt-report-toolbar{display:flex;align-items:end;gap:9px;background:#fff;border:1px solid #e0e8f0;border-radius:13px;padding:13px;margin-bottom:17px;flex-wrap:wrap}
+#ttTeacher .tt-report-toolbar label{font-size:11px;color:#63798f;font-weight:700;display:block;margin:0 0 6px}
+#ttTeacher .tt-report-toolbar select{min-width:190px;flex:1;border:1px solid #d4e0eb;border-radius:8px;padding:10px;background:#fbfdff;color:#34546f}
+#ttTeacher .tt-report-button{border:1px solid #245fba;border-radius:8px;background:#245fba;color:white;padding:10px 14px;font-size:11px;font-weight:800;cursor:pointer}
+#ttTeacher .tt-report-button.tt-report-secondary{background:#edf4fa;color:#285d8b;border-color:#d7e5f2}
+#ttTeacher .tt-report-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:18px 0}
+#ttTeacher .tt-report-eyebrow{font-size:9px;letter-spacing:1.5px;color:#3774ad;font-weight:800}
+#ttTeacher .tt-report-heading h2{font-size:25px;color:#203e5d;margin:5px 0}
+#ttTeacher .tt-report-heading p{font-size:11px;color:#8192a4;margin:0}
+#ttTeacher .tt-report-student-tag{background:#eaf2fb;color:#2c649b;border:1px solid #d6e5f3;border-radius:99px;padding:7px 11px;font-size:10px;font-weight:700}
+#ttTeacher .tt-report-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+#ttTeacher .tt-report-kpi{display:grid;grid-template-columns:38px 1fr;column-gap:10px;align-items:center;background:#fff;border:1px solid #e1e8ef;border-radius:14px;padding:15px}
+#ttTeacher .tt-report-kpi>span{grid-row:span 2;width:36px;height:36px;border-radius:11px;background:#e9f1fb;color:#3875bc;display:grid;place-items:center;font-size:19px}
+#ttTeacher .tt-report-kpi small{font-size:10px;color:#7f91a4}
+#ttTeacher .tt-report-kpi strong{font-size:22px;color:#203e5d;margin-top:3px}
+#ttTeacher .tt-report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#ttTeacher .tt-report-panel{background:#fff;border:1px solid #e1e8ef;border-radius:15px;padding:17px;min-width:0;box-shadow:0 3px 12px #193c5c06;break-inside:avoid}
+#ttTeacher .tt-report-panel h3{font-size:14px;color:#294d6e;margin:0 0 10px}
+#ttTeacher .tt-report-subtitle{font-size:10px;color:#8293a5;margin:-5px 0 8px}
+#ttTeacher .tt-report-chart-svg{display:block;width:100%;height:auto;min-height:130px}
+#ttTeacher .tt-report-muted{font-size:10px;line-height:1.5;color:#8796a7;margin-top:8px}
+#ttTeacher .tt-report-progress-summary{display:flex;align-items:baseline;gap:7px}
+#ttTeacher .tt-report-progress-summary strong{font-size:22px;color:#203e5d}
+#ttTeacher .tt-report-progress-summary span{font-size:11px;color:#7c8da0}
+#ttTeacher .tt-report-list{display:grid;gap:8px;margin-top:12px}
+#ttTeacher .tt-report-list>div{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:9px 0;border-top:1px solid #edf1f5;font-size:11px;color:#4d657c}
+#ttTeacher .tt-report-list>div small{display:block;color:#8797a8;font-size:9px;margin-top:4px}
+#ttTeacher .tt-report-list b{font-size:9px;border-radius:99px;padding:4px 7px;white-space:nowrap}
+#ttTeacher .tt-report-list b.done{background:#e5f4ec;color:#2d835d}
+#ttTeacher .tt-report-list b.pending{background:#f2f4f6;color:#7e8b99}
+#ttTeacher .tt-report-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#ttTeacher .tt-report-info-grid>div{background:#f7f9fc;border:1px solid #edf1f5;border-radius:9px;padding:10px;min-width:0;overflow-wrap:anywhere}
+#ttTeacher .tt-report-info-grid small{font-size:9px;color:#7e90a3;text-transform:capitalize}
+#ttTeacher .tt-report-info-grid p{font-size:11px;color:#485f75;margin:5px 0 0;line-height:1.55}
+#ttTeacher .tt-report-footnote{font-size:10px;line-height:1.55;color:#8292a3;margin:16px 0}
+#ttTeacher .tt-consult-card,#ttTeacher .tt-evaluation-card{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e1e8ef;border-radius:13px;padding:13px;margin:10px 0}
+#ttTeacher .tt-consult-card>div,#ttTeacher .tt-evaluation-card>div{flex:1;min-width:0}
+#ttTeacher .tt-consult-card strong,#ttTeacher .tt-evaluation-card strong{display:block;color:#294967;font-size:12px}
+#ttTeacher .tt-consult-card small,#ttTeacher .tt-evaluation-card small{display:block;color:#8393a4;font-size:10px;margin-top:4px}
+#ttTeacher .tt-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#ttTeacher .tt-setting-row{border-bottom:1px solid #edf1f5;padding:11px 0}
+#ttTeacher .tt-setting-row small{display:block;color:#8293a5;font-size:10px;margin-bottom:5px}
+#ttTeacher .tt-setting-row strong{font-size:13px;color:#365470;overflow-wrap:anywhere}
+#ttTeacher .tt-settings-code{font-size:25px;font-weight:800;letter-spacing:3px;color:#245fba;background:#edf4fa;padding:15px;border-radius:10px;text-align:center;margin:12px 0}
+#ttTeacher .tt-detail-actions{display:flex;gap:9px;margin-bottom:15px;flex-wrap:wrap}
+#ttTeacher .tt-report-panel .tt-value-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#ttTeacher .tt-sidebar-backdrop{display:none}
+@media(max-width:1100px){
+ #ttTeacher .tt-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #ttTeacher .tt-dashboard-grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ #ttTeacher .tt-teacher-layout{grid-template-columns:minmax(0,1fr)}
+ #ttTeacher .tt-sidebar{position:fixed;left:0;top:0;width:270px;transform:translateX(-105%);transition:transform .2s;box-shadow:8px 0 28px #0d244455}
+ #ttTeacher .tt-teacher-layout.sidebar-open .tt-sidebar{transform:translateX(0)}
+ #ttTeacher .tt-sidebar-backdrop{display:none;position:fixed;inset:0;background:#0b1f38a6;z-index:110}
+ #ttTeacher .tt-teacher-layout.sidebar-open~.tt-sidebar-backdrop{display:block}
+ #ttTeacher .tt-teacher-main{padding:14px 13px 34px}
+ #ttTeacher .tt-mobile-menu{display:block}
+ #ttTeacher .tt-main-top{margin-bottom:20px}
+ #ttTeacher .tt-main-top-right .tt-role-chip{display:none}
+ #ttTeacher .tt-section-heading h1{font-size:22px}
+ #ttTeacher .tt-summary-grid{gap:9px}
+ #ttTeacher .tt-summary-card{padding:12px;gap:8px}
+ #ttTeacher .tt-summary-icon{width:34px;height:34px;font-size:18px}
+ #ttTeacher .tt-summary-card strong{font-size:21px}
+ #ttTeacher .tt-report-kpis{gap:7px}
+ #ttTeacher .tt-report-kpi{grid-template-columns:1fr;padding:11px}
+ #ttTeacher .tt-report-kpi>span{grid-row:auto;width:30px;height:30px;margin-bottom:6px}
+ #ttTeacher .tt-report-kpi strong{font-size:18px}
+ #ttTeacher .tt-report-kpi small{font-size:9px}
+ #ttTeacher .tt-student-list-card{align-items:flex-start;flex-wrap:wrap}
+ #ttTeacher .tt-student-list-actions{width:100%;padding-left:54px}
+ #ttTeacher .tt-report-toolbar{align-items:stretch}
+ #ttTeacher .tt-report-toolbar select{min-width:100%;flex-basis:100%}
+ #ttTeacher .tt-report-button{flex:1}
+ #ttTeacher .tt-report-grid{grid-template-columns:1fr}
+ #ttTeacher .tt-settings-grid{grid-template-columns:1fr}
+ #ttTeacher .tt-invite-inline{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:390px){
+ #ttTeacher .tt-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #ttTeacher .tt-summary-card{align-items:flex-start;flex-direction:column}
+ #ttTeacher .tt-report-heading{align-items:flex-start;flex-direction:column}
+ #ttTeacher .tt-report-kpis{grid-template-columns:1fr}
+ #ttTeacher .tt-report-info-grid{grid-template-columns:1fr}
+}
+@media print{
+ @page{size:A4 landscape;margin:12mm}
+ body,html{background:#fff!important}
+ body *{visibility:hidden!important}
+ #ttTeacher{display:block!important;position:absolute!important;inset:0!important;width:100%!important;min-height:0!important;background:#fff!important;padding:0!important}
+ #ttTeacher #ttTeacherViewLaporan,#ttTeacher #ttTeacherViewLaporan *{visibility:visible!important}
+ #ttTeacher .tt-teacher-layout{display:block!important;min-height:0!important}
+ #ttTeacher .tt-sidebar,#ttTeacher .tt-main-top,#ttTeacher .tt-report-toolbar,#ttTeacher .no-print{display:none!important}
+ #ttTeacher .tt-teacher-main{padding:0!important}
+ #ttTeacher .tt-teacher-view{display:none!important}
+ #ttTeacher #ttTeacherViewLaporan{display:block!important}
+ #ttTeacher .tt-report-panel,#ttTeacher .tt-report-kpi{box-shadow:none!important;border:1px solid #d4dce5!important}
+ #ttTeacher .tt-report-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #ttTeacher .tt-report-kpis{grid-template-columns:repeat(3,1fr)!important}
+ #ttTeacher .tt-report-heading{margin-top:0}
+}
 </style>
 </body>
 </html>
