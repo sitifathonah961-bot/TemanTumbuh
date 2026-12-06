@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b60">
+<title>Masuk | TemanTumbuh</title>
+<link rel="manifest" href="manifest.json">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(145deg,#edf4fb,#f8fafc 55%,#eaf2f9);font-family:Arial,Helvetica,sans-serif;color:#173b60}
+.wrap{max-width:1080px;margin:auto;padding:24px 20px 40px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:35px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#173b60}
+.mark{width:48px;height:48px;border-radius:14px;background:#dceafa;display:grid;place-items:center;font-size:28px}
+.brand strong{display:block;font-size:21px}.brand small{display:block;color:#72879d;font-size:11px;margin-top:3px}
+.back{color:#315e87;text-decoration:none;font-size:13px;font-weight:700}
+.layout{display:grid;grid-template-columns:1fr 460px;gap:45px;align-items:center;max-width:990px;margin:0 auto}
+.intro{padding:20px 0}
+.eyebrow{font-size:11px;letter-spacing:1.5px;color:#3473a8;font-weight:800}
+.intro h1{font-size:clamp(32px,4.5vw,49px);line-height:1.12;letter-spacing:-1.3px;color:#173b60;margin:14px 0}
+.intro p{font-size:15px;line-height:1.7;color:#647c94;max-width:440px}
+.feature-list{display:grid;gap:13px;margin-top:25px}
+.feature{display:flex;align-items:center;gap:11px;color:#45647f;font-size:13px}
+.check{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#d9eff0;color:#168994;font-weight:800}
+.card{background:#fff;border:1px solid #d8e5f0;border-radius:22px;padding:28px;box-shadow:0 15px 42px rgba(24,58,91,.12)}
+.card-top{margin-bottom:20px}
+.kicker{font-size:10px;letter-spacing:1.5px;color:#3473a8;font-weight:800}
+h2{margin:7px 0 5px;color:#173b60;font-size:25px}
+.card-top p{margin:0;color:#71859a;font-size:12px;line-height:1.6}
+.panel[hidden]{display:none!important}
+label{display:block;margin:13px 0 6px;color:#3c5873;font-size:12px;font-weight:700}
+input,select{width:100%;height:46px;border:1px solid #d5e1ec;background:#fbfdff;border-radius:10px;padding:0 13px;font:14px Arial,sans-serif;color:#213f5d;outline:none}
+input:focus,select:focus{border-color:#4b89c0;box-shadow:0 0 0 3px #e3eff9}
+.primary,.secondary{display:block;width:100%;border:0;border-radius:10px;padding:14px;font-size:14px;font-weight:800;cursor:pointer;margin-top:13px}
+.primary{background:#245fba;color:#fff;box-shadow:0 5px 14px #245fba25}
+.secondary{background:#edf4fa;color:#2b608e}
+.error{min-height:16px;color:#b54747;font-size:12px;margin-top:10px;line-height:1.5}
+.note{font-size:11px;color:#778a9e;line-height:1.55;margin:12px 0 0}
+.help{border-top:1px solid #e6edf3;margin-top:18px;padding-top:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11px;color:#778a9e}
+.help a{color:#2d6d9f;text-decoration:none;font-weight:700}
+.toast{max-width:990px;margin:0 auto 18px;padding:12px 15px;background:#fff8e8;border:1px solid #f0dfa9;border-radius:11px;color:#735b1e;font-size:12px;line-height:1.5}
+.toast[hidden]{display:none!important}
+.footer{text-align:center;color:#8a9aaa;font-size:11px;margin-top:36px}
+@media(max-width:800px){.wrap{padding:16px}.header{margin-bottom:14px}.layout{grid-template-columns:1fr;gap:15px;max-width:500px}.intro{padding:10px 4px 0}.intro h1{font-size:34px;margin:8px 0}.intro p{font-size:13px;margin:0}.feature-list{grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.feature{font-size:11px}.check{width:21px;height:21px;flex:0 0 auto}.card{padding:22px}.footer{margin-top:20px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="wrap">
+ <header class="header">
+  <a class="brand" href="./"><span class="mark">🌱</span><span><strong>TemanTumbuh</strong><small>Pendampingan Belajar Digital</small></span></a>
+  <a class="back" href="./">← Kembali ke beranda</a>
+ </header>
+ <div id="pageNotice" class="toast" role="status" aria-live="polite" hidden></div>
+ <main class="layout">
+  <section class="intro">
+   <div class="eyebrow">SELAMAT DATANG KEMBALI</div>
+   <h1>Mulai langkah kecil menuju belajar yang lebih terarah.</h1>
+   <p>Masuk ke akun TemanTumbuh untuk mengelola kegiatan belajar, memantau perkembangan, dan terhubung dengan Guru BK.</p>
+   <div class="feature-list">
+    <div class="feature"><span class="check">✓</span> Rencana belajar terarah</div>
+    <div class="feature"><span class="check">✓</span> Pantau progres harian</div>
+    <div class="feature"><span class="check">✓</span> Konsultasi dengan Guru BK</div>
+    <div class="feature"><span class="check">✓</span> Refleksi dan evaluasi</div>
+   </div>
+  </section>
+  <section class="card" aria-label="Formulir autentikasi">
+   <div class="card-top"><span class="kicker">AKSES TEMANTUMBUH</span><h2 id="formTitle">Masuk</h2><p id="formSubtitle">Gunakan email dan password akunmu untuk melanjutkan.</p></div>
+   <div id="loginPanel" class="panel">
+    <form id="loginForm" novalidate>
+     <label for="loginEmail">Email</label><input id="loginEmail" type="email" autocomplete="email" placeholder="nama@email.com" required>
+     <label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
+     <button class="primary" id="loginButton" type="submit">Masuk ke TemanTumbuh</button>
+    </form>
+    <div id="loginError" class="error" role="alert" aria-live="polite"></div>
+    <button class="secondary" type="button" id="showRegister">Belum punya akun? Daftar</button>
+   </div>
+   <div id="registerPanel" class="panel" hidden>
+    <form id="registerForm" novalidate>
+     <label for="registerName">Nama lengkap</label><input id="registerName" type="text" maxlength="50" autocomplete="name" placeholder="Nama kamu" required>
+     <label for="registerEmail">Email</label><input id="registerEmail" type="email" autocomplete="email" placeholder="nama@email.com" required>
+     <label for="registerPassword">Password (minimal 8 karakter)</label><input id="registerPassword" type="password" autocomplete="new-password" placeholder="Buat password" required>
+     <label for="registerRole">Daftar sebagai</label>
+     <select id="registerRole"><option value="siswa">Siswa</option><option value="guru">Guru BK</option></select>
+     <div id="joinCodeWrap"><label for="joinCode">Kode undangan dari Guru BK</label><input id="joinCode" maxlength="12" placeholder="Masukkan kode guru"></div>
+     <button class="primary" id="registerButton" type="submit">Buat akun</button>
+    </form>
+    <div id="registerError" class="error" role="alert" aria-live="polite"></div>
+    <p class="note">Akun Guru BK perlu menunggu persetujuan Admin. Untuk siswa, kode undangan menghubungkan akun dengan Guru BK pendamping.</p>
+    <button class="secondary" type="button" id="showLogin">Sudah punya akun? Masuk</button>
+   </div>
+   <div class="help"><span>🔒 Data akun disimpan secara online.</span><a href="./panduan.html">Baca panduan penggunaan</a></div>
+  </section>
+ </main>
+ <footer class="footer">TemanTumbuh · Tumbuh Teratur, Belajar Lebih Baik.</footer>
+</div>
+<script>
+const TT_AUTH_URL='https://ozemwmbcrfvvniraxkkb.supabase.co';
+const TT_AUTH_KEY='sb_publishable_I8H4X_bk7K7uH-OMVzJDNQ_KwIITxp4';
+const authClient=window.supabase.createClient(TT_AUTH_URL,TT_AUTH_KEY,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+function friendlyAuthError(error){
+ const m=String(error&&error.message||error||'Terjadi kesalahan.');
+ if(/Invalid login credentials/i.test(m))return 'Email atau password belum cocok.';
+ if(/User already registered/i.test(m))return 'Email ini sudah terdaftar. Silakan masuk.';
+ if(/Password should be at least/i.test(m))return 'Password minimal 8 karakter.';
+ if(/failed to fetch|network request failed|fetch failed/i.test(m))return 'Tidak dapat terhubung ke Supabase. Periksa internet dan pastikan project Supabase aktif.';
+ return m;
+}
+function showNotice(message){$('pageNotice').textContent=message;$('pageNotice').hidden=!message;}
+function showError(id,message){$(id).textContent=message||'';}
+function setMode(mode){
+ const isRegister=mode==='register';
+ $('loginPanel').hidden=isRegister;$('registerPanel').hidden=!isRegister;
+ $('formTitle').textContent=isRegister?'Buat Akun':'Masuk';
+ $('formSubtitle').textContent=isRegister?'Daftarkan akun untuk mulai menggunakan TemanTumbuh.':'Gunakan email dan password akunmu untuk melanjutkan.';
+ showError('loginError','');showError('registerError','');
+}
+function updateRole(){const student=$('registerRole').value==='siswa';$('joinCodeWrap').hidden=!student;}
+function setBusy(id,busy,label){const b=$(id);b.disabled=busy;if(busy){b.dataset.original=b.textContent;b.textContent=label;}else{b.textContent=b.dataset.original||b.textContent;}}
+async function submitLogin(event){
+ event.preventDefault();showError('loginError','');showNotice('');
+ const email=$('loginEmail').value.trim(),password=$('loginPassword').value;
+ if(!email||!password){showError('loginError','Isi email dan password terlebih dahulu.');return;}
+ setBusy('loginButton',true,'Memeriksa akun…');
+ try{
+  const {data,error}=await authClient.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  if(!data.session)throw new Error('Sesi login belum terbentuk. Silakan coba kembali.');
+  showNotice('Login berhasil. Membuka dashboard…');
+  window.location.replace('./index.html');
+ }catch(error){showError('loginError',friendlyAuthError(error));setBusy('loginButton',false);}
+}
+async function submitRegister(event){
+ event.preventDefault();showError('registerError','');showNotice('');
+ const nama=$('registerName').value.trim(),email=$('registerEmail').value.trim(),password=$('registerPassword').value,role=$('registerRole').value,code=$('joinCode').value.trim().toUpperCase();
+ if(nama.length<2){showError('registerError','Nama minimal 2 karakter.');return;}
+ if(!email){showError('registerError','Masukkan email yang valid.');return;}
+ if(password.length<8){showError('registerError','Password minimal 8 karakter.');return;}
+ if(role==='siswa'&&!code){showError('registerError','Masukkan kode undangan dari Guru BK terlebih dahulu.');return;}
+ if(role==='siswa')localStorage.setItem('ttPendingTeacherCode',code);else localStorage.removeItem('ttPendingTeacherCode');
+ setBusy('registerButton',true,'Membuat akun…');
+ try{
+  const {data,error}=await authClient.auth.signUp({email,password,options:{emailRedirectTo:'https://sitifathonah961-bot.github.io/TemanTumbuh/',data:{full_name:nama,role,invite_code:role==='siswa'?code:null}}});
+  if(error)throw error;
+  if(data.session){
+   showNotice('Pendaftaran berhasil. Membuka TemanTumbuh…');
+   window.location.replace('./index.html');
+  }else{
+   showNotice('Pendaftaran berhasil. Silakan buka email untuk konfirmasi akun, lalu kembali ke halaman ini untuk masuk.');
+   setMode('login');
+  }
+ }catch(error){showError('registerError',friendlyAuthError(error));}
+ finally{setBusy('registerButton',false);}
+}
+$('loginForm').addEventListener('submit',submitLogin);
+$('registerForm').addEventListener('submit',submitRegister);
+$('showRegister').addEventListener('click',()=>setMode('register'));
+$('showLogin').addEventListener('click',()=>setMode('login'));
+$('registerRole').addEventListener('change',updateRole);
+updateRole();
+document.addEventListener('DOMContentLoaded',async()=>{
+ try{
+  const {data,error}=await authClient.auth.getSession();
+  if(error)throw error;
+  if(data.session)window.location.replace('./index.html');
+ }catch(error){showNotice('Sesi belum dapat diperiksa. Periksa koneksi internet dan coba kembali.');}
+});
+</script>
+</body>
+</html>
