@@ -143,7 +143,7 @@ function updateRole(){const student=$('registerRole').value==='siswa';$('joinCod
 function setBusy(id,busy,label){const b=$(id);b.disabled=busy;if(busy){b.dataset.original=b.textContent;b.textContent=label;}else{b.textContent=b.dataset.original||b.textContent;}}
 async function submitLogin(event){
  event.preventDefault();showError('loginError','');showNotice('');
- const email=$('loginEmail').value.trim(),password=$('loginPassword').value;
+ const email=$('loginEmail').value.trim().toLowerCase(),password=$('loginPassword').value;
  if(!email||!password){showError('loginError','Isi email dan password terlebih dahulu.');return;}
  setBusy('loginButton',true,'Memeriksa akun…');
  try{
@@ -186,7 +186,7 @@ async function submitRecovery(event){
 }
 async function submitRegister(event){
  event.preventDefault();showError('registerError','');showNotice('');
- const nama=$('registerName').value.trim(),email=$('registerEmail').value.trim(),password=$('registerPassword').value,role=$('registerRole').value,code=$('joinCode').value.trim().toUpperCase();
+ const nama=$('registerName').value.trim(),email=$('registerEmail').value.trim().toLowerCase(),password=$('registerPassword').value,role=$('registerRole').value,code=$('joinCode').value.trim().toUpperCase();
  if(nama.length<2){showError('registerError','Nama minimal 2 karakter.');return;}
  if(!email){showError('registerError','Masukkan email yang valid.');return;}
  if(password.length<8){showError('registerError','Password minimal 8 karakter.');return;}
