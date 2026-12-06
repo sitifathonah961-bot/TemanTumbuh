@@ -1,4 +1,4 @@
-const CACHE_NAME = "teman-tumbuh-v32-link-sync-repair";
+const CACHE_NAME = "teman-tumbuh-v33-link-sync-stable";
 const APP_SHELL = [
   "./",
   "./index.html",
