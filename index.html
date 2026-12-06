@@ -1880,7 +1880,7 @@ body.tt-student-mode{background:#f1f5fa!important;color:var(--tt-ink)!important;
  <nav class="tt-student-side-nav" aria-label="Menu siswa">
   <button class="tt-student-side-link active" data-student-page="homePage" onclick="ttStudentNavigate('homePage',this)"><span class="tt-student-side-icon">▦</span>Dashboard</button>
   <button class="tt-student-side-link" data-student-page="plannerPage" onclick="ttStudentNavigate('plannerPage',this)"><span class="tt-student-side-icon">▦</span>Jadwal Belajar</button>
-  <button class="tt-student-side-link" data-student-page="plannerPage" onclick="ttStudentNavigate('plannerPage',this)"><span class="tt-student-side-icon">◷</span>Timer Belajar</button>
+  <button class="tt-student-side-link" data-student-page="plannerPage" onclick="ttStudentOpenTimer(this)"><span class="tt-student-side-icon">◷</span>Timer Belajar</button>
   <button class="tt-student-side-link" onclick="ttStudentOpenChat()"><span class="tt-student-side-icon">▱</span>Konsultasi BK</button>
   <button class="tt-student-side-link" data-student-page="reflectPage" onclick="ttStudentNavigate('reflectPage',this)"><span class="tt-student-side-icon">✎</span>Refleksi Diri</button>
   <button class="tt-student-side-link" data-student-page="evaluationPage" onclick="ttStudentNavigate('evaluationPage',this)"><span class="tt-student-side-icon">▤</span>Evaluasi</button>
@@ -4797,6 +4797,7 @@ body.tt-guru-mode{padding:0!important;background:#f2f5fa!important}
   if(page==='plannerPage')ttRenderStudentCalendar();
   if(page==='profilePage')ttRenderStudentProfile();
  };
+ window.ttStudentOpenTimer=function(){ttStudentNavigate('plannerPage');setTimeout(()=>document.querySelector('#plannerPage .focus-card')?.scrollIntoView({behavior:'smooth',block:'center'}),120);};
  window.ttStudentOpenChat=function(){if(typeof ttOpenStudentChat==='function')ttOpenStudentChat();else alert('Fitur konsultasi belum siap. Silakan muat ulang halaman.');};
  window.ttRenderStudentProfile=function(){
   const name=localStorage.getItem('taskGardenUserName')||ttCurrentProfile?.full_name||'Siswa TemanTumbuh';
