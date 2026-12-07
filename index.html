@@ -4924,6 +4924,10 @@ body.tt-guru-mode{padding:0!important;background:#f2f5fa!important}
         profile=document.getElementById('profilePage');
   if(!home||!learn||!planner||!tasks)return;
 
+  /* Header sambutan dan kartu Guru BK hanya tampil pada Dashboard. */
+  const studentHeader=app.querySelector(':scope > header.header');
+  if(studentHeader)home.insertBefore(studentHeader,home.firstChild);
+
   /* Satukan Motivation & Tips ke dalam Ruang Belajar tanpa menghilangkan fungsi nextTip(). */
   if(tips){
    const tipBox=tips.querySelector('.tip-box');
