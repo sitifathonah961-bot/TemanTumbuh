@@ -5054,5 +5054,125 @@ body.tt-guru-mode{padding:0!important;background:#f2f5fa!important}
  else restructure();
 })();
 </script>
+
+<style id="tt-admin-dashboard-v2">
+#ttAdmin{padding:0!important;background:#f2f5fa!important;color:#243447!important;font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif!important}
+#ttAdmin .tt-admin-shell{display:grid;grid-template-columns:258px minmax(0,1fr);min-height:100vh}
+#ttAdmin .tt-admin-sidebar{position:sticky;top:0;height:100vh;background:#142f55;color:#dce8f7;padding:24px 15px 18px;display:flex;flex-direction:column;z-index:150}
+#ttAdmin .tt-admin-brand{display:flex;align-items:center;gap:11px;padding:2px 10px 28px;color:#fff}
+#ttAdmin .tt-admin-brand-mark{width:42px;height:42px;border-radius:12px;background:#244a79;display:grid;place-items:center;font-size:23px}
+#ttAdmin .tt-admin-brand strong{display:block;font-size:18px}
+#ttAdmin .tt-admin-brand small{display:block;color:#aebfd7;font-size:10px;margin-top:3px}
+#ttAdmin .tt-admin-nav-label{font-size:10px;letter-spacing:1.2px;color:#8ca4c2;font-weight:800;padding:0 11px 10px}
+#ttAdmin .tt-admin-nav{display:grid;gap:6px}
+#ttAdmin .tt-admin-nav button{width:100%;border:0;border-radius:10px;background:transparent;color:#c6d5e9;display:flex;align-items:center;gap:11px;text-align:left;padding:12px 11px;font-size:12px;font-weight:650;cursor:pointer}
+#ttAdmin .tt-admin-nav button:hover{background:#203f6d;color:#fff}
+#ttAdmin .tt-admin-nav button.active{background:#2869b0;color:#fff;box-shadow:0 5px 14px #071d3a55}
+#ttAdmin .tt-admin-nav button span:first-child{width:22px;text-align:center;font-size:17px}
+#ttAdmin .tt-admin-side-bottom{margin-top:auto;padding:12px 10px 0;color:#9eb2cc;font-size:11px;line-height:1.5}
+#ttAdmin .tt-admin-main{min-width:0;padding:28px clamp(18px,3vw,42px) 48px;max-width:1500px;width:100%;margin:0 auto}
+#ttAdmin .tt-admin-main>header{padding:28px 30px!important;border-radius:20px!important;margin:0 0 20px!important;background:linear-gradient(120deg,#17365d,#28649a)!important;box-shadow:0 8px 24px #17365d20}
+#ttAdmin .tt-admin-main>header h1{font-size:clamp(23px,2.4vw,32px)!important;letter-spacing:-.5px}
+#ttAdmin .tt-admin-main>header>div{font-size:27px!important}
+#ttAdmin .tt-admin-main>section{background:#fff!important;border:1px solid #dce5ef!important;border-radius:17px!important;padding:22px!important;margin:0 0 18px!important;box-shadow:0 4px 16px #17365d0b!important;scroll-margin-top:22px}
+#ttAdmin .tt-admin-main>section h2{font-size:19px!important;color:#17365d!important;margin-bottom:8px!important}
+#ttAdmin .tt-admin-main>section>p{font-size:13px!important;line-height:1.6}
+#ttAdmin #ttAdminSummary{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#ttAdmin #ttAdminSummary>div{background:#eef4fa!important;border:1px solid #e1eaf3;border-radius:14px!important;padding:17px!important}
+#ttAdmin #ttAdminSummary>div>div:first-child{font-size:27px!important;color:#245b91!important}
+#ttAdmin #ttAdminSummary>div>div:last-child{font-size:12px!important;color:#64748b!important}
+#ttAdmin .tt-admin-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+#ttAdmin .tt-admin-section-heading h2{margin:0!important}
+#ttAdmin .tt-admin-mobile-toggle{display:none}
+#ttAdmin .tt-admin-sidebar-backdrop{display:none}
+#ttAdmin .tt-admin-main table{border-collapse:separate!important;border-spacing:0!important;min-width:560px}
+#ttAdmin .tt-admin-main th{background:#edf3f9;color:#294968;text-align:left}
+#ttAdmin .tt-admin-main th,#ttAdmin .tt-admin-main td{padding:11px 12px!important;border-bottom:1px solid #e6edf4}
+#ttAdmin .tt-admin-main article{padding:15px!important;border:1px solid #e5ebf2;border-radius:13px;background:#fbfdff;margin:10px 0}
+#ttAdmin .tt-admin-main .tt-action{width:auto!important;min-width:100px;padding:10px 14px!important;font-size:12px!important}
+#ttAdmin #ttAdminError{margin:6px 0 12px}
+#ttAdmin .tt-admin-main>button{width:auto!important;min-width:130px;margin:4px 8px 0 0!important}
+@media(max-width:820px){
+ #ttAdmin .tt-admin-shell{display:block}
+ #ttAdmin .tt-admin-sidebar{position:fixed;left:0;top:0;width:270px;transform:translateX(-105%);transition:transform .2s;box-shadow:8px 0 28px #0d244455}
+ #ttAdmin.tt-admin-menu-open .tt-admin-sidebar{transform:translateX(0)}
+ #ttAdmin .tt-admin-sidebar-backdrop{display:none;position:fixed;inset:0;background:#0b1f38a6;z-index:140}
+ #ttAdmin.tt-admin-menu-open .tt-admin-sidebar-backdrop{display:block}
+ #ttAdmin .tt-admin-main{padding:14px 13px 34px}
+ #ttAdmin .tt-admin-mobile-toggle{display:inline-flex;align-items:center;justify-content:center;border:1px solid #ffffff55;background:#ffffff20;color:#fff;border-radius:9px;padding:7px 11px;font-size:19px;margin-right:10px}
+ #ttAdmin .tt-admin-main>header{padding:20px!important}
+ #ttAdmin #ttAdminSummary{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:390px){#ttAdmin #ttAdminSummary{gap:7px!important}#ttAdmin #ttAdminSummary>div{padding:12px!important}}
+</style>
+<script id="tt-admin-dashboard-v2-script">
+(function(){
+ function setupAdminDashboard(){
+  const root=document.getElementById('ttAdmin');
+  if(!root||root.dataset.ttAdminLayout==='v2')return;
+  const main=root.querySelector(':scope > main');
+  if(!main)return;
+  const header=main.querySelector(':scope > header');
+  const sections=Array.from(main.querySelectorAll(':scope > section'));
+  if(!header||sections.length<6)return;
+  const summary=sections.find(s=>s.querySelector('#ttAdminSummary'));
+  const pending=sections.find(s=>s.querySelector('#ttAdminPending'));
+  const active=sections.find(s=>s.querySelector('#ttAdminApproved'));
+  const inactive=sections.find(s=>s.querySelector('#ttAdminInactive'));
+  const students=sections.find(s=>s.querySelector('#ttAdminStudents'));
+  const roster=sections.find(s=>s.querySelector('#ttAdminClassRoster'));
+  const items=[
+   {id:'ttAdminOverview',el:summary,label:'Ringkasan akun',icon:'▦'},
+   {id:'ttAdminPendingSection',el:pending,label:'Persetujuan Guru BK',icon:'◷'},
+   {id:'ttAdminActiveSection',el:active,label:'Guru BK Aktif',icon:'✓'},
+   {id:'ttAdminInactiveSection',el:inactive,label:'Guru BK Nonaktif',icon:'Ⅱ'},
+   {id:'ttAdminStudentsSection',el:students,label:'Seluruh Siswa',icon:'♙'},
+   {id:'ttAdminRosterSection',el:roster,label:'Kelas & Username',icon:'▤'}
+  ];
+  items.forEach(item=>{if(item.el)item.el.id=item.id;});
+  const shell=document.createElement('div');shell.className='tt-admin-shell';
+  const sidebar=document.createElement('aside');sidebar.className='tt-admin-sidebar';
+  sidebar.innerHTML='<div class="tt-admin-brand"><div class="tt-admin-brand-mark">🌱</div><div><strong>TemanTumbuh</strong><small>ADMINISTRATOR</small></div></div><div class="tt-admin-nav-label">MENU UTAMA</div><nav class="tt-admin-nav" aria-label="Menu Admin"></nav><div class="tt-admin-side-bottom">Kelola akun, kelas, dan pendampingan siswa dalam satu tempat.</div>';
+  const nav=sidebar.querySelector('nav');
+  items.forEach((item,index)=>{
+   if(!item.el)return;
+   const button=document.createElement('button');button.type='button';button.innerHTML='<span>'+item.icon+'</span><span>'+item.label+'</span>';
+   button.addEventListener('click',()=>{
+    item.el.scrollIntoView({behavior:'smooth',block:'start'});
+    nav.querySelectorAll('button').forEach(b=>b.classList.remove('active'));button.classList.add('active');
+    root.classList.remove('tt-admin-menu-open');
+   });
+   nav.appendChild(button);if(index===0)button.classList.add('active');
+  });
+  const content=document.createElement('div');content.className='tt-admin-main';
+  main.parentNode.insertBefore(shell,main);shell.appendChild(sidebar);shell.appendChild(content);
+  content.appendChild(header);
+  if(summary)content.appendChild(summary);
+  items.slice(1).forEach(item=>{if(item.el)content.appendChild(item.el);});
+  const error=main.querySelector('#ttAdminError'),refresh=main.querySelector('button[onclick="ttAdminLoad()"]'),logout=main.querySelector('button[onclick="ttLogout()"]');
+  if(error)content.appendChild(error);
+  const actions=document.createElement('div');actions.className='tt-admin-footer-actions';
+  if(refresh)actions.appendChild(refresh);if(logout)actions.appendChild(logout);content.appendChild(actions);
+  main.remove();
+  const backdrop=document.createElement('div');backdrop.className='tt-admin-sidebar-backdrop';backdrop.addEventListener('click',()=>root.classList.remove('tt-admin-menu-open'));root.appendChild(backdrop);
+  const toggle=document.createElement('button');toggle.type='button';toggle.className='tt-admin-mobile-toggle';toggle.textContent='☰';toggle.setAttribute('aria-label','Buka menu Admin');
+  header.insertBefore(toggle,header.firstChild);
+  toggle.addEventListener('click',()=>root.classList.toggle('tt-admin-menu-open'));
+  const greeting=header.querySelector('#ttAdminGreeting');
+  if(greeting){const title=header.querySelector('h1');if(title)title.textContent='Dashboard Admin TemanTumbuh';}
+  const observer=new IntersectionObserver(entries=>{
+   const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+   if(!visible)return;
+   const idx=items.findIndex(item=>item.el===visible.target);
+   nav.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active',i===idx));
+  },{rootMargin:'-15% 0px -70% 0px',threshold:[0,.15,.35]});
+  items.forEach(item=>{if(item.el)observer.observe(item.el);});
+  root.dataset.ttAdminLayout='v2';
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupAdminDashboard,{once:true});
+ else setupAdminDashboard();
+})();
+</script>
+
 </body>
 </html>
