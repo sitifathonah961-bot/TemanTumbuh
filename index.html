@@ -1879,17 +1879,14 @@ body.tt-student-mode{background:#f1f5fa!important;color:var(--tt-ink)!important;
  <div class="tt-student-nav-label">MENU UTAMA</div>
  <nav class="tt-student-side-nav" aria-label="Menu siswa">
   <button class="tt-student-side-link active" data-student-page="homePage" onclick="ttStudentNavigate('homePage',this)"><span class="tt-student-side-icon">▦</span>Dashboard</button>
-  <button class="tt-student-side-link" data-student-page="plannerPage" onclick="ttStudentNavigate('plannerPage',this)"><span class="tt-student-side-icon">▦</span>Jadwal Belajar</button>
-  <button class="tt-student-side-link" data-student-page="plannerPage" onclick="ttStudentOpenTimer(this)"><span class="tt-student-side-icon">◷</span>Timer Belajar</button>
+  <button class="tt-student-side-link" data-student-page="learnPage" onclick="ttStudentNavigate('learnPage',this)"><span class="tt-student-side-icon">▣</span>Ruang Belajar</button>
+  <button class="tt-student-side-link" data-student-page="plannerPage" onclick="ttStudentNavigate('plannerPage',this)"><span class="tt-student-side-icon">◷</span>Jadwal Belajar</button>
+  <button class="tt-student-side-link" data-student-page="tasksPage" onclick="ttStudentNavigate('tasksPage',this)"><span class="tt-student-side-icon">✓</span>Ruang Tugas</button>
   <button class="tt-student-side-link" onclick="ttStudentOpenChat()"><span class="tt-student-side-icon">▱</span>Konsultasi BK</button>
   <button class="tt-student-side-link" data-student-page="reflectPage" onclick="ttStudentNavigate('reflectPage',this)"><span class="tt-student-side-icon">✎</span>Refleksi Diri</button>
   <button class="tt-student-side-link" data-student-page="evaluationPage" onclick="ttStudentNavigate('evaluationPage',this)"><span class="tt-student-side-icon">▤</span>Evaluasi</button>
-  <button class="tt-student-side-link" data-student-page="tasksPage" onclick="ttStudentNavigate('tasksPage',this)"><span class="tt-student-side-icon">✓</span>Daftar Tugas</button>
-  <button class="tt-student-side-link" data-student-page="learnPage" onclick="ttStudentNavigate('learnPage',this)"><span class="tt-student-side-icon">▣</span>Belajar</button>
-  <button class="tt-student-side-link" data-student-page="gardenPage" onclick="ttStudentNavigate('gardenPage',this)"><span class="tt-student-side-icon">♧</span>Progres</button>
   <button class="tt-student-side-link" data-student-page="profilePage" onclick="ttStudentNavigate('profilePage',this)"><span class="tt-student-side-icon">♙</span>Profil</button>
- </nav>
- <div class="tt-student-side-spacer"></div>
+ </nav> <div class="tt-student-side-spacer"></div>
  <a class="tt-student-side-link" href="./panduan.html" style="text-decoration:none"><span class="tt-student-side-icon">ⓘ</span>Panduan</a>
  <button class="tt-student-side-link logout" onclick="ttLogout()"><span class="tt-student-side-icon">⇥</span>Keluar</button>
 </aside>
@@ -4827,6 +4824,152 @@ body.tt-guru-mode{padding:0!important;background:#f2f5fa!important}
   }
   setTimeout(ttRenderStudentProfile,500);
  });
+})();
+</script>
+
+<style id="tt-student-dashboard-order-polish">
+/* Reorganisasi dashboard siswa: hierarki halaman dan ruang yang seimbang */
+#ttStudentApp>.page.active{display:flex!important;flex-direction:column!important;gap:18px!important;align-items:stretch!important}
+#ttStudentApp>.page{padding:28px clamp(18px,3.2vw,48px) 42px!important}
+#ttStudentApp>.page>.page-title{width:100%;margin:0 0 2px!important}
+#ttStudentApp>.page>.card,#ttStudentApp>.page>.welcome,#ttStudentApp>.page>.garden-card,#ttStudentApp>.page>.stats{width:100%;margin:0!important;min-width:0}
+#ttStudentApp>.header{width:100%!important}
+#ttStudentApp>.header #ttStudentTeacherInfo{max-width:100%;margin-top:18px!important}
+#ttStudentApp .tt-student-side-nav{gap:6px}
+#ttStudentApp .tt-student-side-link{min-height:42px}
+#ttStudentApp .bottom-nav{display:none!important}
+
+/* Dashboard: panel aplikasi dan install dibuat lebar penuh serta seimbang */
+#homePage>.card:has(#pwaStatus){
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);
+ grid-template-rows:auto auto auto;gap:10px 22px;align-items:center;
+ min-height:210px;padding:26px 30px!important;border-radius:20px!important;
+}
+#homePage>.card:has(#pwaStatus)>.card-title,
+#homePage>.card:has(#pwaStatus)>.card-desc{grid-column:1/-1;margin:0!important}
+#homePage #pwaStatus{grid-column:1;grid-row:3;margin:0!important;min-height:52px;display:flex;align-items:center;justify-content:center}
+#homePage #ttSyncStatus{grid-column:2;grid-row:3;margin:0!important}
+#homePage #ttSyncRetryButton{grid-column:2;grid-row:4;justify-self:start}
+#homePage #installButton{grid-column:1;grid-row:4;display:block!important;width:100%;min-height:52px;margin:0!important}
+#homePage>.garden-card{display:none!important}
+#homePage>.card:has(>.quick-grid){display:none!important}
+#homePage>.stats{max-width:100%;margin:0!important}
+
+/* Ruang belajar: materi singkat dan tips berada dalam satu ruang */
+#learnPage>.card{width:100%;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px!important;padding:24px!important}
+#learnPage>.card>.card-title,#learnPage>.card>.card-desc{grid-column:1/-1}
+#learnPage .info-card{height:100%;margin:0!important;padding:17px!important}
+#learnPage .tip-box{grid-column:1/-1;min-height:0}
+#learnPage .tt-tip-actions{grid-column:1/-1;display:flex;justify-content:flex-start}
+#learnPage .tt-tip-reminder{grid-column:1/-1;margin:0!important}
+
+/* Jadwal: kalender, detail jadwal, rencana dan timer memakai ruang yang tersedia */
+#plannerPage .page-title{order:0}
+#plannerPage #ttStudentCalendar{order:1;width:100%;display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(300px,.9fr)!important;gap:18px!important;align-items:stretch}
+#plannerPage .tt-calendar-panel,#plannerPage .tt-calendar-detail{width:100%;min-width:0;min-height:100%;padding:22px!important;border-radius:18px}
+#plannerPage .tt-calendar-grid{min-height:330px;grid-auto-rows:minmax(42px,1fr);gap:7px}
+#plannerPage .tt-calendar-day{min-height:42px}
+#plannerPage>.card{width:100%}
+#plannerPage .focus-card{padding:25px!important}
+#plannerPage .timer-face{font-size:clamp(48px,6vw,68px);padding:22px 0 8px}
+
+/* Ruang tugas: empat kelompok fitur tersusun rapi, tidak saling menumpuk */
+#tasksPage .tt-task-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;width:100%;align-items:stretch}
+#tasksPage .tt-task-feature-grid>.card,
+#tasksPage .tt-task-feature-grid>.garden-card{margin:0!important;width:100%;min-width:0;height:100%;padding:22px!important}
+#tasksPage .tt-task-feature-grid>.garden-card{border-radius:20px}
+#tasksPage .tt-task-feature-grid>.card:first-child{grid-column:1/-1}
+#tasksPage .tt-task-feature-grid .input-group{align-items:stretch}
+#tasksPage .tt-task-feature-grid .input-group input{min-width:0}
+#tasksPage .tt-task-feature-grid #taskList,
+#tasksPage .tt-task-feature-grid #breakdownResult,
+#tasksPage .tt-task-feature-grid #priorityList,
+#tasksPage .tt-task-feature-grid #missionList{min-width:0;overflow-wrap:anywhere}
+
+/* Halaman refleksi, evaluasi, profil: satu lebar konten yang konsisten */
+#reflectPage>.card,#evaluationPage>.card,#profilePage>.card{width:100%;padding:24px!important}
+#profilePage .tt-profile-page-card{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+#profilePage .tt-profile-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+@media(max-width:900px){
+ #homePage>.card:has(#pwaStatus){grid-template-columns:1fr;min-height:0;padding:20px!important}
+ #homePage #pwaStatus,#homePage #ttSyncStatus,#homePage #ttSyncRetryButton,#homePage #installButton{grid-column:1;grid-row:auto}
+ #learnPage>.card{grid-template-columns:1fr!important}
+ #learnPage>.card>.card-title,#learnPage>.card>.card-desc,#learnPage .tip-box,#learnPage .tt-tip-actions,#learnPage .tt-tip-reminder{grid-column:1}
+ #plannerPage #ttStudentCalendar{grid-template-columns:1fr!important}
+ #plannerPage .tt-calendar-grid{min-height:0}
+ #tasksPage .tt-task-feature-grid{grid-template-columns:1fr}
+ #tasksPage .tt-task-feature-grid>.card:first-child{grid-column:auto}
+ #profilePage .tt-profile-meta{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ #ttStudentApp>.page{padding:18px 14px 30px!important}
+ #ttStudentApp>.header{padding:15px 16px 20px!important}
+ #homePage>.stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #homePage>.stats .stat{padding:13px 5px}
+ #homePage>.stats .stat strong{font-size:18px}
+ #plannerPage .tt-calendar-panel,#plannerPage .tt-calendar-detail{padding:16px!important}
+ #plannerPage .tt-calendar-grid{grid-auto-rows:minmax(38px,1fr);gap:4px}
+ #plannerPage .tt-calendar-day{min-height:38px}
+}
+</style>
+<script id="tt-student-dashboard-restructure">
+(function(){
+ function restructure(){
+  const app=document.getElementById('ttStudentApp');
+  if(!app||app.dataset.ttReordered==='yes')return;
+  const home=document.getElementById('homePage'),learn=document.getElementById('learnPage'),
+        planner=document.getElementById('plannerPage'),tasks=document.getElementById('tasksPage'),
+        garden=document.getElementById('gardenPage'),tips=document.getElementById('tipsPage'),
+        reflect=document.getElementById('reflectPage'),evaluation=document.getElementById('evaluationPage'),
+        profile=document.getElementById('profilePage');
+  if(!home||!learn||!planner||!tasks)return;
+
+  /* Satukan Motivation & Tips ke dalam Ruang Belajar tanpa menghilangkan fungsi nextTip(). */
+  if(tips){
+   const tipBox=tips.querySelector('.tip-box');
+   const next=tips.querySelector('button[onclick*="nextTip"]');
+   const reminder=tips.querySelector('.card:last-child');
+   if(tipBox){learn.querySelector('.card')?.appendChild(tipBox);tipBox.classList.add('tt-tip-box');}
+   if(next){const actions=document.createElement('div');actions.className='tt-tip-actions';actions.appendChild(next);learn.querySelector('.card')?.appendChild(actions);}
+   if(reminder){reminder.classList.add('tt-tip-reminder');learn.querySelector('.card')?.appendChild(reminder);}
+   tips.remove();
+  }
+
+  /* Garden tetap tersedia di Ruang Tugas; halaman Progres terpisah dihapus. */
+  if(garden){
+   const featureGrid=document.createElement('div');featureGrid.className='tt-task-feature-grid';
+   const taskCards=Array.from(tasks.querySelectorAll(':scope > .card'));
+   taskCards.forEach(card=>featureGrid.appendChild(card));
+   const gardenCard=garden.querySelector('.garden-card');
+   const dailyCard=garden.querySelector('.card');
+   if(gardenCard)featureGrid.appendChild(gardenCard);
+   if(dailyCard)featureGrid.appendChild(dailyCard);
+   tasks.appendChild(featureGrid);
+   garden.remove();
+  }else{
+   const featureGrid=document.createElement('div');featureGrid.className='tt-task-feature-grid';
+   Array.from(tasks.querySelectorAll(':scope > .card')).forEach(card=>featureGrid.appendChild(card));
+   tasks.appendChild(featureGrid);
+  }
+
+  /* Jadwal dan timer sudah satu halaman; letakkan judul sebelum kalender. */
+  const plannerTitle=planner.querySelector('.page-title');
+  const calendar=planner.querySelector('#ttStudentCalendar');
+  if(plannerTitle&&calendar)planner.insertBefore(plannerTitle,calendar);
+  if(plannerTitle){plannerTitle.querySelector('h2').textContent='🗓️ Jadwal Belajar';plannerTitle.querySelector('p').textContent='Atur jadwal, lihat detail kegiatan, lalu mulai sesi fokus dari satu tempat.';}
+
+  /* Urutan menu dan halaman sesuai alur penggunaan siswa. */
+  const order=[home,learn,planner,tasks,reflect,evaluation,profile].filter(Boolean);
+  const anchor=app.querySelector('.bottom-nav');
+  order.forEach(page=>app.insertBefore(page,anchor||null));
+
+  /* Perbarui nama halaman agar konsisten dengan menu. */
+  const taskTitle=tasks.querySelector('.page-title h2');if(taskTitle)taskTitle.textContent='✓ Ruang Tugas';
+  const taskDesc=tasks.querySelector('.page-title p');if(taskDesc)taskDesc.textContent='Kelola daftar tugas, pecah langkah, tentukan prioritas, dan rawat Garden belajarmu.';
+  app.dataset.ttReordered='yes';
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restructure,{once:true});
+ else restructure();
 })();
 </script>
 </body>
