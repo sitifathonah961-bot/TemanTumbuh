@@ -1,4 +1,4 @@
-const CACHE_NAME = "teman-tumbuh-v45-class-roster";
+const CACHE_NAME = "teman-tumbuh-v46-student-profile-fix";
 const APP_SHELL = [
   "./",
   "./index.html",
