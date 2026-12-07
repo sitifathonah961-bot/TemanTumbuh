@@ -5174,5 +5174,56 @@ body.tt-guru-mode{padding:0!important;background:#f2f5fa!important}
 })();
 </script>
 
+
+<style id="tt-admin-pages-v3">
+#ttAdmin .tt-admin-main>section.tt-admin-page-hidden{display:none!important}
+#ttAdmin .tt-admin-main>section.tt-admin-page-active{display:block!important;animation:ttAdminPageIn .18s ease-out}
+@keyframes ttAdminPageIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+#ttAdmin .tt-admin-main .tt-admin-page-heading{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding-bottom:13px;border-bottom:1px solid #e7edf4}
+#ttAdmin .tt-admin-main .tt-admin-page-heading h2{margin:0!important}
+</style>
+<script id="tt-admin-pages-v3-script">
+(function(){
+ function enableAdminPages(){
+  const root=document.getElementById('ttAdmin');
+  if(!root||root.dataset.ttAdminPages==='v3')return;
+  const nav=root.querySelector('.tt-admin-nav'),main=root.querySelector('.tt-admin-main');
+  if(!nav||!main)return;
+  const sections=Array.from(main.querySelectorAll(':scope > section'));
+  const buttons=Array.from(nav.querySelectorAll('button'));
+  const pages=sections.filter(s=>s.id&&buttons.some(b=>b.dataset.adminTarget===s.id));
+  if(!pages.length)return;
+  function activate(section){
+   sections.forEach(s=>{
+    const active=s===section;
+    s.classList.toggle('tt-admin-page-active',active);
+    s.classList.toggle('tt-admin-page-hidden',!active);
+    s.setAttribute('aria-hidden',active?'false':'true');
+   });
+   buttons.forEach(b=>{
+    const active=b.dataset.adminTarget===section.id;
+    b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false');
+   });
+   root.dataset.adminCurrentPage=section.id;
+   main.scrollTo({top:0,behavior:'smooth'});
+   root.classList.remove('tt-admin-menu-open');
+  }
+  const targetIds=['ttAdminOverview','ttAdminPendingSection','ttAdminActiveSection','ttAdminInactiveSection','ttAdminStudentsSection','ttAdminRosterSection'];
+  buttons.forEach((button,index)=>{button.dataset.adminTarget=targetIds[index]||'';});
+  nav.addEventListener('click',event=>{
+   const button=event.target.closest('button[data-admin-target]');
+   if(!button)return;
+   const section=sections.find(s=>s.id===button.dataset.adminTarget);
+   if(!section)return;
+   event.preventDefault();event.stopImmediatePropagation();activate(section);
+  },true);
+  activate(sections.find(s=>s.id==='ttAdminOverview')||pages[0]);
+  root.dataset.ttAdminPages='v3';
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enableAdminPages,{once:true});
+ else enableAdminPages();
+})();
+</script>
+
 </body>
 </html>
