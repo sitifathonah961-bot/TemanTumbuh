@@ -1,4 +1,4 @@
-const CACHE_NAME = "teman-tumbuh-v42-student-sidebar-calendar-profile";
+const CACHE_NAME = "teman-tumbuh-v43-student-dashboard-reorder";
 const APP_SHELL = [
   "./",
   "./index.html",
