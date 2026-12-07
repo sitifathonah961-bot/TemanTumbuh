@@ -1878,6 +1878,7 @@ body.tt-student-mode{background:#f1f5fa!important;color:var(--tt-ink)!important;
   </div>
 </div>
 
+<div id="ttFirstPasswordModal" class="tt-hidden" style="position:fixed;inset:0;z-index:99999;background:#10243dcc;place-items:center;padding:18px"><form onsubmit="ttStudentChangeFirstPassword(event)" style="background:white;border-radius:18px;padding:24px;width:min(100%,420px)"><h2 style="color:#173b68">Buat password pribadi</h2><p style="color:#60758d;font-size:13px">Ganti password awal yang diberikan Guru BK agar akunmu hanya bisa digunakan olehmu.</p><label>Password baru</label><input id="ttFirstPassword" type="password" minlength="8" required style="width:100%;padding:12px;margin:6px 0 12px"><label>Ulangi password</label><input id="ttFirstPasswordConfirm" type="password" minlength="8" required style="width:100%;padding:12px;margin:6px 0 12px"><p id="ttFirstPasswordError" role="alert" style="color:#a33"></p><button class="tt-action" type="submit">Simpan password baru</button></form></div>
 <div class="app" id="ttStudentApp" style="display:none">
 
 <aside class="tt-student-sidebar" id="ttStudentSidebar">
@@ -3813,9 +3814,23 @@ async function ttAdminDecide(teacherId,decision){
  await ttAdminLoad();
 }
 function ttEscapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function ttStudentChangeFirstPassword(event){
+ event.preventDefault();
+ const password=document.getElementById('ttFirstPassword').value,confirmPassword=document.getElementById('ttFirstPasswordConfirm').value,error=document.getElementById('ttFirstPasswordError');
+ if(password.length<8){error.textContent='Password minimal 8 karakter.';return;}
+ if(password!==confirmPassword){error.textContent='Konfirmasi password belum sama.';return;}
+ const {error:authError}=await ttSupabase.auth.updateUser({password});
+ if(authError){error.textContent='Password belum berhasil diubah: '+ttFriendlyError(authError);return;}
+ const {error:profileError}=await ttSupabase.from('profiles').update({must_change_password:false}).eq('id',ttActiveUser.id);
+ if(profileError){error.textContent='Password sudah berubah, tetapi status penggantian belum tersimpan. Hubungi Admin.';return;}
+ ttCurrentProfile.must_change_password=false;
+ document.getElementById('ttFirstPasswordModal').classList.add('tt-hidden');
+ alert('Password berhasil diperbarui.');
+}
+
 async function ttAfterAuth(user){
   let {data:profile,error}=await ttSupabase.from('profiles')
-    .select('id,full_name,role,approval_status,invite_code,teacher_id,account_status')
+    .select('id,full_name,role,approval_status,invite_code,teacher_id,account_status,username,class_id,must_change_password')
     .eq('id',user.id).single();
   if(error||!profile){ttMessage('ttLoginError','Profil akun belum tersedia. Hubungi pengelola aplikasi.');await ttSupabase.auth.signOut();return;}
   if(profile.role==='guru' && profile.account_status==='inactive'){
@@ -3871,6 +3886,7 @@ async function ttAfterAuth(user){
     updateDate(); displayTasks(); displayBreakdown(); displayPriority(); displayTargets();
     displayReflection(); displayEvaluation(); renderStudyPlans(); renderFocusTimer();
     updateGarden(); updateHomeStats(); initUserName();
+    if(profile.must_change_password){const modal=document.getElementById('ttFirstPasswordModal');if(modal){modal.classList.remove('tt-hidden');modal.style.display='grid';}}
   }else if(profile.role==='guru'){
     document.getElementById('ttAdmin').classList.add('tt-hidden');
     document.getElementById('ttPortal').classList.add('tt-hidden');
