@@ -3832,8 +3832,8 @@ async function ttStudentChangeFirstPassword(event){
  if(password!==confirmPassword){error.textContent='Konfirmasi password belum sama.';return;}
  const {error:authError}=await ttSupabase.auth.updateUser({password});
  if(authError){error.textContent='Password belum berhasil diubah: '+ttFriendlyError(authError);return;}
- const {error:profileError}=await ttSupabase.from('profiles').update({must_change_password:false}).eq('id',ttActiveUser.id);
- if(profileError){error.textContent='Password sudah berubah, tetapi status penggantian belum tersimpan. Hubungi Admin.';return;}
+ const {error:profileError}=await ttSupabase.rpc('tt_student_complete_password_change');
+ if(profileError){error.textContent='Password sudah berubah, tetapi status penggantian belum tersimpan. Silakan keluar lalu masuk kembali; jika masih muncul, hubungi Admin. ('+ttFriendlyError(profileError)+')';return;}
  ttCurrentProfile.must_change_password=false;
  document.getElementById('ttFirstPasswordModal').classList.add('tt-hidden');
  alert('Password berhasil diperbarui.');
