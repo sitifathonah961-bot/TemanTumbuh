@@ -125,9 +125,8 @@ stable
 security definer
 set search_path = public, auth, pg_temp
 as $$
-  select u.email
+  select lower(trim(p.username)) || '@students.temantumbuh.invalid'
   from public.profiles p
-  join auth.users u on u.id = p.id
   where p.role = 'siswa'
     and lower(trim(p.username)) = lower(trim(p_username))
     and coalesce(p.account_status, 'active') = 'active'
