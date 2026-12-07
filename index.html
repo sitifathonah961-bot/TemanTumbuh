@@ -1245,6 +1245,7 @@ input:focus,textarea:focus,select:focus{
 }
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style id="tt-teacher-dashboard-style">
 #ttTeacher{padding:22px 14px 40px;background:linear-gradient(145deg,#f7f2ff,#fff8fb);font-family:Arial,sans-serif;color:#514766;min-height:100vh}.tt-teacher-shell{max-width:900px;margin:auto}.tt-teacher-head,.tt-teacher-content{background:#fff;border:1px solid #eee7f5;border-radius:22px;padding:20px;box-shadow:0 8px 28px rgba(104,82,143,.08)}.tt-teacher-head{text-align:center}.tt-teacher-brand{font-weight:800;color:#927bc4;margin-bottom:12px}.tt-teacher-head h1{margin:0;color:#7864a8;font-size:25px}.tt-teacher-head>p{font-size:13px;color:#81798e}.tt-invite-panel{margin:18px auto 0;max-width:360px;background:#f6f1ff;border:1px dashed #b8a6dc;border-radius:16px;padding:13px;display:grid;gap:5px}.tt-invite-panel span,.tt-invite-panel small{font-size:11px;color:#81798e}.tt-invite-panel strong{font-size:25px;letter-spacing:3px;color:#7864a8}.tt-teacher-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.tt-teacher-tabs button{border:1px solid #eee7f5;background:#fff;border-radius:14px;padding:12px 5px;color:#75688a;font-weight:700;font-size:12px;cursor:pointer}.tt-teacher-tabs button.active{background:#927bc4;color:#fff;border-color:#927bc4}.tt-teacher-content{min-height:230px}.tt-teacher-view h2{font-size:18px;color:#7864a8;margin:2px 0 12px}.tt-teacher-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}.tt-teacher-stat{background:linear-gradient(135deg,#f7f2ff,#fff7fa);border:1px solid #eee7f5;border-radius:16px;padding:15px}.tt-teacher-stat b{display:block;font-size:25px;color:#7864a8}.tt-teacher-stat span{font-size:12px;color:#81798e}.tt-teacher-card{border:1px solid #eee7f5;border-radius:15px;padding:14px;margin:9px 0;background:#fff}.tt-teacher-card button.tt-open-student{width:100%;border:0;background:transparent;text-align:left;padding:0;color:#514766;font:inherit;cursor:pointer}.tt-teacher-card strong{font-size:14px}.tt-teacher-card small{display:block;color:#8a8197;font-size:11px;margin-top:5px}.tt-teacher-card .tt-card-arrow{float:right;color:#927bc4;font-size:18px}.tt-teacher-data{background:#faf8fd;border:1px solid #f0eaf6;border-radius:12px;padding:12px;margin:8px 0}.tt-teacher-data summary{font-size:13px;font-weight:700;color:#6e5a94;cursor:pointer}.tt-teacher-data pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 Arial,sans-serif;color:#655b72;margin:10px 0 0}.tt-empty{padding:22px 12px;text-align:center;border:1px dashed #e5dced;border-radius:14px;color:#8a8197;font-size:13px}.tt-back{border:0;background:#f2eafa;color:#6e5a94;border-radius:10px;padding:9px 12px;margin-bottom:12px;cursor:pointer}@media(max-width:480px){#ttTeacher{padding:12px 10px 28px}.tt-teacher-head,.tt-teacher-content{padding:15px}.tt-teacher-tabs{gap:5px}.tt-teacher-tabs button{font-size:10px;padding:11px 2px}.tt-teacher-grid{gap:7px}.tt-teacher-stat{padding:12px}.tt-teacher-stat b{font-size:22px}}
 </style>
@@ -1814,6 +1815,7 @@ body.tt-student-mode{background:#f1f5fa!important;color:var(--tt-ink)!important;
    <nav class="tt-sidebar-nav" aria-label="Menu Guru BK">
     <button class="tt-side-link active" data-page="ringkasan" onclick="ttTeacherNav('ringkasan',this)"><span class="tt-side-icon">▦</span>Dashboard Guru BK</button>
     <button class="tt-side-link" data-page="siswa" onclick="ttTeacherNav('siswa',this)"><span class="tt-side-icon">♙</span>Data Siswa</button>
+    <button class="tt-side-link" data-page="kelas" onclick="ttTeacherNav('kelas',this)"><span class="tt-side-icon">▦</span>Kelas & Akun Siswa</button>
     <button class="tt-side-link" data-page="laporan" onclick="ttTeacherNav('laporan',this)"><span class="tt-side-icon">▥</span>Laporan</button>
     <button class="tt-side-link" data-page="konsultasi" onclick="ttTeacherNav('konsultasi',this)"><span class="tt-side-icon">▱</span>Konsultasi</button>
     <button class="tt-side-link" data-page="evaluasi" onclick="ttTeacherNav('evaluasi',this)"><span class="tt-side-icon">▤</span>Evaluasi Siswa</button>
@@ -1834,6 +1836,10 @@ body.tt-student-mode{background:#f1f5fa!important;color:var(--tt-ink)!important;
    </section>
    <section class="tt-teacher-view tt-hidden" id="ttTeacherViewSiswa">
     <div id="ttTeacherStudents"></div>
+   </section>
+   <section class="tt-teacher-view tt-hidden" id="ttTeacherViewKelas">
+    <div class="tt-section-heading"><div><h1>Kelas & Akun Siswa</h1><p>Buat kelas, impor daftar siswa dari Excel, dan buat akun secara massal.</p></div></div>
+    <div id="ttTeacherClasses"><div class="tt-empty">Memuat kelas...</div></div>
    </section>
    <section class="tt-teacher-view tt-hidden" id="ttTeacherViewLaporan">
     <div class="tt-section-heading"><div><h1>Laporan Perkembangan</h1><p>Pilih siswa untuk melihat dan mengunduh laporan individual.</p></div></div>
@@ -4141,8 +4147,8 @@ let ttTeacherStudentCache=[];
 let ttTeacherCurrentPage='ringkasan';
 let ttTeacherSelectedReportId='';
 function ttTeacherNav(page,button){
- const titles={ringkasan:'Dashboard Guru BK',siswa:'Data Siswa',laporan:'Laporan',konsultasi:'Konsultasi',evaluasi:'Evaluasi Siswa',pengaturan:'Pengaturan',detail:'Data Siswa'};
- const ids={ringkasan:'ttTeacherViewRingkasan',siswa:'ttTeacherViewSiswa',laporan:'ttTeacherViewLaporan',konsultasi:'ttTeacherViewKonsultasi',evaluasi:'ttTeacherViewEvaluasi',pengaturan:'ttTeacherViewPengaturan',detail:'ttTeacherViewDetail'};
+ const titles={ringkasan:'Dashboard Guru BK',siswa:'Data Siswa',kelas:'Kelas & Akun Siswa',laporan:'Laporan',konsultasi:'Konsultasi',evaluasi:'Evaluasi Siswa',pengaturan:'Pengaturan',detail:'Data Siswa'};
+ const ids={ringkasan:'ttTeacherViewRingkasan',siswa:'ttTeacherViewSiswa',kelas:'ttTeacherViewKelas',laporan:'ttTeacherViewLaporan',konsultasi:'ttTeacherViewKonsultasi',evaluasi:'ttTeacherViewEvaluasi',pengaturan:'ttTeacherViewPengaturan',detail:'ttTeacherViewDetail'};
  ttTeacherCurrentPage=page;
  document.querySelectorAll('#ttTeacher .tt-teacher-view').forEach(v=>v.classList.add('tt-hidden'));
  const target=document.getElementById(ids[page]||ids.ringkasan);if(target)target.classList.remove('tt-hidden');
@@ -4150,6 +4156,7 @@ function ttTeacherNav(page,button){
  const crumb=document.getElementById('ttTeacherBreadcrumb');if(crumb)crumb.textContent=titles[page]||titles.ringkasan;
  const layout=document.getElementById('ttTeacherLayout');if(layout)layout.classList.remove('sidebar-open');
  if(page==='laporan'){ttTeacherFillReportSelect();ttTeacherRenderReport();}
+ if(page==='kelas')ttTeacherLoadClasses();
  window.scrollTo({top:0,behavior:'smooth'});
 }
 function ttTeacherTab(tab,button){
@@ -4365,6 +4372,50 @@ function ttTeacherRenderEvaluations(){
   return '<article class="tt-evaluation-card"><div><strong>'+ttEscape(s.full_name||'Siswa')+'</strong><small>'+ (ev?'Evaluasi: '+ttEscape(ev.savedAt||'Tersimpan'):'Belum ada evaluasi')+' · '+(ref?'Refleksi tersedia':'Belum ada refleksi')+'</small></div><button type="button" onclick="ttTeacherOpenStudent(\''+s.id+'\')">Lihat jawaban</button></article>';
  }).join('')||'<div class="tt-empty">Belum ada evaluasi atau refleksi yang masuk.</div>';
 }
+
+let ttTeacherClassCache=[];
+async function ttTeacherLoadClasses(){
+ const box=document.getElementById('ttTeacherClasses');if(!box||!ttActiveUser)return;
+ box.innerHTML='<div class="tt-empty">Memuat kelas...</div>';
+ const {data,error}=await ttSupabase.from('tt_classes').select('id,class_name,grade_level,is_active').eq('teacher_id',ttActiveUser.id).order('class_name');
+ if(error){box.textContent='Kelas belum dapat dimuat: '+ttFriendlyError(error)+'. Pastikan migrasi kelas sudah dijalankan.';return;}
+ const rows=data||[];
+ for(const item of rows){const {count}=await ttSupabase.from('profiles').select('id',{count:'exact',head:true}).eq('class_id',item.id).eq('role','siswa');item.student_count=count||0;}
+ ttTeacherClassCache=rows;ttTeacherRenderClasses();
+}
+function ttTeacherRenderClasses(){
+ const box=document.getElementById('ttTeacherClasses');if(!box)return;
+ const cards=ttTeacherClassCache.map(item=>'<article class="tt-panel" style="margin:12px 0"><h2>'+ttEscape(item.class_name)+'</h2><p>'+ttEscape(item.grade_level||'')+' · '+Number(item.student_count||0)+' siswa</p><button class="tt-report-button" type="button" onclick="ttTeacherSelectImportClass(\''+item.id+'\')">Impor Excel ke kelas ini</button></article>').join('');
+ box.innerHTML='<div class="tt-panel"><h2>Buat kelas baru</h2><label>Nama kelas<input id="ttNewClassName" maxlength="40" placeholder="Contoh: X1"></label><label>Tingkat (opsional)<input id="ttNewClassGrade" maxlength="30" placeholder="Contoh: Kelas X"></label><button class="tt-report-button" type="button" onclick="ttTeacherCreateClass()">+ Buat kelas</button><p id="ttClassMessage" role="status"></p></div><div class="tt-panel" style="margin-top:14px"><h2>Daftar kelas saya</h2>'+(cards||'<p>Belum ada kelas. Buat kelas terlebih dahulu.</p>')+'</div><div class="tt-panel" id="ttImportPanel" style="margin-top:14px"><h2>Impor siswa dari Excel</h2><p>Kolom wajib: Nama, Kelas, Username, Password Awal. Maksimal 200 siswa per impor.</p><p><a href="./templates/temantumbuh_student_import_template.csv" download>Unduh template Excel/CSV</a></p><label>Kelas tujuan<select id="ttImportClass"><option value="">Pilih kelas</option>'+ttTeacherClassCache.map(item=>'<option value="'+item.id+'">'+ttEscape(item.class_name)+'</option>').join('')+'</select></label><label>File Excel<input id="ttStudentExcel" type="file" accept=".xlsx,.xls,.csv"></label><button class="tt-report-button" type="button" onclick="ttTeacherImportExcel()">Periksa dan impor siswa</button><div id="ttImportResult" role="status" style="margin-top:12px"></div></div>';
+}
+async function ttTeacherCreateClass(){
+ const name=document.getElementById('ttNewClassName')?.value.trim(),grade=document.getElementById('ttNewClassGrade')?.value.trim(),msg=document.getElementById('ttClassMessage');
+ if(!name){if(msg)msg.textContent='Masukkan nama kelas.';return;}
+ const {error}=await ttSupabase.from('tt_classes').insert({teacher_id:ttActiveUser.id,class_name:name,grade_level:grade||null});
+ if(error){if(msg)msg.textContent='Kelas belum tersimpan: '+ttFriendlyError(error);return;}
+ await ttTeacherLoadClasses();
+}
+function ttTeacherSelectImportClass(id){
+ const select=document.getElementById('ttImportClass');if(select)select.value=id;
+ document.getElementById('ttImportPanel')?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function ttTeacherImportExcel(){
+ const file=document.getElementById('ttStudentExcel')?.files?.[0],classId=document.getElementById('ttImportClass')?.value,result=document.getElementById('ttImportResult');
+ if(!file||!classId){result.textContent='Pilih kelas dan file Excel terlebih dahulu.';return;}
+ if(!window.XLSX){result.textContent='Pembaca Excel belum termuat. Muat ulang halaman.';return;}
+ result.textContent='Membaca file...';
+ try{
+  const buffer=await file.arrayBuffer(),workbook=XLSX.read(buffer,{type:'array'}),sheet=workbook.Sheets[workbook.SheetNames[0]],raw=XLSX.utils.sheet_to_json(sheet,{defval:'',raw:false});
+  if(!raw.length)throw new Error('File tidak memiliki baris siswa.');
+  const rows=raw.map(row=>{const mapped={};Object.keys(row).forEach(key=>mapped[String(key).trim().toLowerCase().replace(/[ _-]/g,'')]=row[key]);return {full_name:mapped.nama||mapped.namalengkap||mapped.fullname||'',class_name:mapped.kelas||mapped.class||'',username:mapped.username||mapped.namapengguna||'',password:mapped.passwordawal||mapped.password||''};});
+  const {data,error}=await ttSupabase.functions.invoke('import-students',{body:{class_id:classId,file_name:file.name,rows}});
+  if(error)throw error;
+  const lines=(data.results||[]).map(row=>'Baris '+row.row+' · '+ttEscape(row.username)+' · '+ttEscape(row.status==='created'?'Berhasil':row.message)).join('<br>');
+  result.innerHTML='<strong>Impor selesai: '+Number(data.created||0)+' berhasil, '+Number(data.failed||0)+' gagal.</strong><div style="margin-top:8px;max-height:260px;overflow:auto">'+lines+'</div><p>Bagikan kredensial awal secara pribadi. Password tidak dapat dilihat kembali dari dashboard.</p>';
+  await ttTeacherLoadClasses();await ttLoadTeacherStudents(ttActiveUser.id);
+ }catch(error){result.textContent='Impor gagal: '+ttFriendlyError(error);}
+}
+
 function ttTeacherRenderSettings(){
  const box=document.getElementById('ttTeacherSettings');if(!box)return;
  box.innerHTML='<div class="tt-settings-grid"><section class="tt-panel"><h2>Profil Guru BK</h2><div class="tt-setting-row"><small>Nama</small><strong>'+ttEscape(ttCurrentProfile?.full_name||'Guru BK')+'</strong></div><div class="tt-setting-row"><small>Email akun</small><strong>'+ttEscape(ttActiveUser?.email||'—')+'</strong></div><div class="tt-setting-row"><small>Status akun</small><strong>Aktif dan disetujui</strong></div></section><section class="tt-panel"><h2>Kode Undangan Siswa</h2><p>Bagikan kode ini kepada siswa yang akan Anda dampingi. Siswa memasukkan kode pada saat pendaftaran.</p><div class="tt-settings-code">'+ttEscape(ttCurrentProfile?.invite_code||'Kode belum tersedia')+'</div><button type="button" class="tt-report-button" onclick="ttTeacherCopyInviteCode()">Salin kode undangan</button></section></div>';
@@ -4387,7 +4438,7 @@ async function ttLoadTeacherStudents(teacherId){
    if(dataError)dataIssues.push((student.full_name||'Siswa')+': '+ttFriendlyError(dataError));
    ttTeacherStudentCache.push({...student,rows:dataError?[]:(rows||[]),dataError:dataError?ttFriendlyError(dataError):null});
   }
-  ttTeacherRenderDashboard();ttTeacherRenderStudents();ttTeacherRenderConsultations();ttTeacherRenderEvaluations();ttTeacherRenderSettings();
+  ttTeacherRenderDashboard();ttTeacherRenderStudents();ttTeacherRenderConsultations();ttTeacherRenderEvaluations();ttTeacherRenderSettings();ttTeacherLoadClasses();
   ttTeacherFillReportSelect();if(ttTeacherCurrentPage==='laporan')ttTeacherRenderReport();
   if(dataIssues.length){
    const warning='<div class="tt-data-warning">Sebagian data belum dapat dibaca: '+ttEscape(dataIssues.join(' · '))+'</div>';
