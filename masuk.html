@@ -66,10 +66,10 @@ input:focus,select:focus{border-color:#4b89c0;box-shadow:0 0 0 3px #e3eff9}
    </div>
   </section>
   <section class="card" aria-label="Formulir autentikasi">
-   <div class="card-top"><span class="kicker">AKSES TEMANTUMBUH</span><h2 id="formTitle">Masuk</h2><p id="formSubtitle">Gunakan email dan password akunmu untuk melanjutkan.</p></div>
+   <div class="card-top"><span class="kicker">AKSES TEMANTUMBUH</span><h2 id="formTitle">Masuk</h2><p id="formSubtitle">Guru BK/Admin menggunakan email; siswa menggunakan username dan password.</p></div>
    <div id="loginPanel" class="panel">
     <form id="loginForm" novalidate>
-     <label for="loginEmail">Email</label><input id="loginEmail" type="email" autocomplete="email" placeholder="nama@email.com" required>
+     <label for="loginEmail">Email Guru BK/Admin atau username siswa</label><input id="loginEmail" type="text" autocomplete="username" placeholder="Email atau username siswa" required>
      <label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
      <button class="primary" id="loginButton" type="submit">Masuk ke TemanTumbuh</button>
     </form>
@@ -104,12 +104,12 @@ input:focus,select:focus{border-color:#4b89c0;box-shadow:0 0 0 3px #e3eff9}
      <label for="registerEmail">Email</label><input id="registerEmail" type="email" autocomplete="email" placeholder="nama@email.com" required>
      <label for="registerPassword">Password (minimal 8 karakter)</label><input id="registerPassword" type="password" autocomplete="new-password" placeholder="Buat password" required>
      <label for="registerRole">Daftar sebagai</label>
-     <select id="registerRole"><option value="siswa">Siswa</option><option value="guru">Guru BK</option></select>
+     <select id="registerRole"><option value="guru">Guru BK</option></select>
      <div id="joinCodeWrap"><label for="joinCode">Kode undangan dari Guru BK</label><input id="joinCode" maxlength="12" placeholder="Masukkan kode guru"></div>
      <button class="primary" id="registerButton" type="submit">Buat akun</button>
     </form>
     <div id="registerError" class="error" role="alert" aria-live="polite"></div>
-    <p class="note">Akun Guru BK perlu menunggu persetujuan Admin. Untuk siswa, kode undangan menghubungkan akun dengan Guru BK pendamping.</p>
+    <p class="note">Pendaftaran mandiri tersedia untuk Guru BK dan perlu persetujuan Admin. Akun siswa dibuat oleh Guru BK melalui menu Kelas & Akun Siswa.</p>
     <button class="secondary" type="button" id="showLogin">Sudah punya akun? Masuk</button>
    </div>
    <div class="help"><span>🔒 Data akun disimpan secara online.</span><a href="./panduan.html">Baca panduan penggunaan</a></div>
@@ -143,10 +143,16 @@ function updateRole(){const student=$('registerRole').value==='siswa';$('joinCod
 function setBusy(id,busy,label){const b=$(id);b.disabled=busy;if(busy){b.dataset.original=b.textContent;b.textContent=label;}else{b.textContent=b.dataset.original||b.textContent;}}
 async function submitLogin(event){
  event.preventDefault();showError('loginError','');showNotice('');
- const email=$('loginEmail').value.trim().toLowerCase(),password=$('loginPassword').value;
- if(!email||!password){showError('loginError','Isi email dan password terlebih dahulu.');return;}
+ const identifier=$('loginEmail').value.trim().toLowerCase(),password=$('loginPassword').value;
+ if(!identifier||!password){showError('loginError','Isi email/username dan password terlebih dahulu.');return;}
  setBusy('loginButton',true,'Memeriksa akun…');
  try{
+  let email=identifier;
+  if(!identifier.includes('@')){
+   const {data:lookup,error:lookupError}=await authClient.functions.invoke('student-login-lookup',{body:{username:identifier}});
+   if(lookupError||!lookup?.email)throw new Error('Username atau password salah.');
+   email=lookup.email;
+  }
   const {data,error}=await authClient.auth.signInWithPassword({email,password});
   if(error)throw error;
   if(!data.session)throw new Error('Sesi login belum terbentuk. Silakan coba kembali.');
@@ -186,12 +192,12 @@ async function submitRecovery(event){
 }
 async function submitRegister(event){
  event.preventDefault();showError('registerError','');showNotice('');
- const nama=$('registerName').value.trim(),email=$('registerEmail').value.trim().toLowerCase(),password=$('registerPassword').value,role=$('registerRole').value,code=$('joinCode').value.trim().toUpperCase();
+ const nama=$('registerName').value.trim(),email=$('registerEmail').value.trim().toLowerCase(),password=$('registerPassword').value,role='guru',code='';
  if(nama.length<2){showError('registerError','Nama minimal 2 karakter.');return;}
  if(!email){showError('registerError','Masukkan email yang valid.');return;}
  if(password.length<8){showError('registerError','Password minimal 8 karakter.');return;}
- if(role==='siswa'&&!code){showError('registerError','Masukkan kode undangan dari Guru BK terlebih dahulu.');return;}
- if(role==='siswa')localStorage.setItem('ttPendingTeacherCode',code);else localStorage.removeItem('ttPendingTeacherCode');
+ if(role!=='guru'){showError('registerError','Akun siswa dibuat oleh Guru BK melalui menu Kelas & Akun Siswa.');return;}
+ localStorage.removeItem('ttPendingTeacherCode');
  setBusy('registerButton',true,'Membuat akun…');
  try{
   const {data,error}=await authClient.auth.signUp({email,password,options:{emailRedirectTo:'https://sitifathonah961-bot.github.io/TemanTumbuh/',data:{full_name:nama,role,invite_code:role==='siswa'?code:null}}});
