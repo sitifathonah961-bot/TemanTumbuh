@@ -3808,7 +3808,7 @@ async function ttAdminLoadClassRoster(){
  const classes=data?.classes||[],students=data?.students||[];
  const classRows=classes.map(x=>'<tr><td>'+ttEscapeHtml(x.class_name)+'</td><td>'+ttEscapeHtml(x.teacher_name)+'</td><td>'+Number(x.student_count||0)+'</td></tr>').join('');
  const studentRows=students.map(x=>'<tr><td>'+ttEscapeHtml(x.full_name)+'</td><td>'+ttEscapeHtml(x.username||'—')+'</td><td>'+ttEscapeHtml(x.class_name||'—')+'</td><td>'+ttEscapeHtml(x.teacher_name||'—')+'</td></tr>').join('');
- box.innerHTML='<h3>Daftar kelas</h3><div style="overflow:auto"><table style="width:100%;font-size:13px"><tr><th>Kelas</th><th>Guru BK</th><th>Jumlah siswa</th></tr>'+(classRows||'<tr><td colspan="3">Belum ada kelas.</td></tr>')+'</table></div><h3>Daftar siswa</h3><div style="overflow:auto"><table style="width:100%;font-size:13px"><tr><th>Nama</th><th>Username</th><th>Kelas</th><th>Guru BK</th></tr>'+(studentRows||'<tr><td colspan="4">Belum ada siswa impor.</td></tr>')+'</table></div>';
+ box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>Daftar kelas & siswa</h3><button type="button" class="tt-report-button" onclick="ttAdminLoadClassRoster()">↻ Muat ulang data</button></div><h3>Daftar kelas</h3><div style="overflow:auto"><table style="width:100%;font-size:13px"><tr><th>Kelas</th><th>Guru BK</th><th>Jumlah siswa</th></tr>'+(classRows||'<tr><td colspan="3">Belum ada kelas.</td></tr>')+'</table></div><h3>Daftar siswa</h3><div style="overflow:auto"><table style="width:100%;font-size:13px"><tr><th>Nama</th><th>Username</th><th>Kelas</th><th>Guru BK</th></tr>'+(studentRows||'<tr><td colspan="4">Belum ada siswa impor.</td></tr>')+'</table></div>';
 }
 async function ttAdminSetTeacherActive(id,active){
  const verb=active?'mengaktifkan kembali':'menonaktifkan',msg=active?'Guru akan dapat mengakses kembali siswa yang terhubung.':'Guru tidak dapat mengakses data siswa atau chat. Semua data dan riwayat tetap tersimpan.';
@@ -3884,7 +3884,7 @@ async function ttAfterAuth(user){
     // Selalu ambil ulang profil dari database setelah proses undangan,
     // lalu perbarui profil aktif agar nama guru, chat, dan notifikasi memakai relasi terbaru.
     const refreshed=await ttSupabase.from('profiles')
-      .select('id,full_name,role,approval_status,invite_code,teacher_id,account_status')
+      .select('id,full_name,role,approval_status,invite_code,teacher_id,account_status,username,class_id,must_change_password')
       .eq('id',user.id).single();
     if(!refreshed.error && refreshed.data) profile=refreshed.data;
     ttCurrentProfile=profile;
@@ -3999,9 +3999,8 @@ async function ttLoadStudentData(userId,fullName){
       // Jangan menimpa perubahan lokal versi lama yang belum pernah tercatat status sync-nya.
       if(!dirtyAtLoad.has(row.category)&&!legacyConflict)localStorage.setItem(row.category,JSON.stringify(row.payload));
     });
-    if(!cloudCategories.has('taskGardenUserName')&&!localBefore.taskGardenUserName&&fullName){
-      localStorage.setItem('taskGardenUserName',fullName);
-    }
+    // Nama akun harus mengikuti profil siswa yang sedang login, bukan nama dari sesi siswa sebelumnya pada perangkat yang sama.
+    if(fullName){ localStorage.setItem('taskGardenUserName',fullName); }
     ttSetSyncStatus('Data cloud berhasil diperiksa. Memulihkan data lokal yang belum tersimpan…','pending');
   }catch(error){
     loadError=error;
