@@ -3887,6 +3887,7 @@ async function ttAfterAuth(user){
       .select('id,full_name,role,approval_status,invite_code,teacher_id,account_status,username,class_id,must_change_password')
       .eq('id',user.id).single();
     if(!refreshed.error && refreshed.data) profile=refreshed.data;
+    if(profile.account_status==='inactive'){ttActiveUser=null;await ttSupabase.auth.signOut();ttMessage('ttLoginError','Akun siswa ini sedang dinonaktifkan oleh Guru BK. Hubungi Guru BK atau Admin sekolah jika status ini perlu ditinjau.');return;}
     ttCurrentProfile=profile;
     await ttLoadStudentTeacher(profile);
     const loaded=await ttLoadStudentData(user.id,profile.full_name||'');
@@ -4307,9 +4308,24 @@ function ttTeacherRenderStudents(){
   const plans=ttTeacherPayload(s,'temanTumbuhStudyPlans',[]),planList=Array.isArray(plans)?plans:[];
   const last=(s.rows||[]).map(r=>ttTeacherSafeDate(r.updated_at)).filter(Boolean).sort((a,b)=>b-a)[0];
   const pct=list.length?Math.round(list.filter(t=>t&&t.completed).length/list.length*100):0;
-  return '<article class="tt-student-list-card"><div class="tt-student-list-avatar">'+ttEscape((s.full_name||'S').slice(0,1).toUpperCase())+'</div><div class="tt-student-list-info"><strong>'+ttEscape(s.full_name||'Siswa')+'</strong><small>'+list.filter(t=>t&&t.completed).length+'/'+list.length+' tugas selesai · '+planList.length+' rencana belajar</small><small>Pembaruan: '+ttEscape(ttTeacherRelativeDate(last))+'</small><div class="tt-mini-track"><span style="width:'+pct+'%"></span></div></div><div class="tt-student-list-actions"><button type="button" onclick="ttTeacherOpenStudent(\''+s.id+'\')">Detail</button><button type="button" onclick="ttTeacherSetReport(\''+s.id+'\')">Laporan</button></div></article>';
+  const inactive=s.account_status==='inactive';return '<article class="tt-student-list-card '+(inactive?'tt-student-inactive':'')+'"><div class="tt-student-list-avatar">'+ttEscape((s.full_name||'S').slice(0,1).toUpperCase())+'</div><div class="tt-student-list-info"><strong>'+ttEscape(s.full_name||'Siswa')+' <span class="tt-student-status '+(inactive?'inactive':'active')+'">'+(inactive?'Nonaktif':'Aktif')+'</span></strong><small>'+list.filter(t=>t&&t.completed).length+'/'+list.length+' tugas selesai · '+planList.length+' rencana belajar</small><small>Pembaruan: '+ttEscape(ttTeacherRelativeDate(last))+'</small><div class="tt-mini-track"><span style="width:'+pct+'%"></span></div></div><div class="tt-student-list-actions"><button type="button" onclick="ttTeacherOpenStudent(\''+s.id+'\')">Detail</button><button type="button" onclick="ttTeacherSetReport(\''+s.id+'\')">Laporan</button><button type="button" class="tt-student-status-action '+(inactive?'restore':'deactivate')+'" onclick="ttTeacherSetStudentStatus(\''+s.id+'\',\''+(inactive?'active':'inactive')+'\')">'+(inactive?'Aktifkan kembali':'Nonaktifkan')+'</button></div></article>';
  }).join('');
  box.innerHTML='<div class="tt-section-heading"><div><h1>Data Siswa</h1><p>'+ttTeacherStudentCache.length+' siswa terhubung dengan akun Guru BK Anda.</p></div><button type="button" class="tt-refresh-button no-print" onclick="ttLoadTeacherStudents(ttActiveUser.id)">↻ Perbarui</button></div>'+(cards||'<div class="tt-empty">Belum ada siswa yang terhubung. Bagikan kode undangan dari dashboard.</div>');
+}
+
+async function ttTeacherSetStudentStatus(studentId,nextStatus){
+ const student=ttTeacherStudentCache.find(s=>s.id===studentId);if(!student||!ttActiveUser)return;
+ const disabling=nextStatus==='inactive';
+ const action=disabling?'menonaktifkan':'mengaktifkan kembali';
+ const warning=disabling?'Siswa tidak dapat login selama akun nonaktif. Seluruh riwayat belajar, refleksi, evaluasi, dan chat tetap disimpan.':'Siswa dapat login kembali. Seluruh data lama tetap tersedia.';
+ if(!window.confirm('Yakin '+action+' akun '+(student.full_name||'siswa')+'?\n\n'+warning))return;
+ try{
+  const {error}=await ttSupabase.rpc('tt_teacher_set_student_status',{p_student_id:studentId,p_status:nextStatus});
+  if(error)throw error;
+  student.account_status=nextStatus;
+  ttTeacherRenderStudents();ttTeacherOpenStudent(studentId);
+  alert(disabling?'Akun siswa berhasil dinonaktifkan. Data tetap aman.':'Akun siswa berhasil diaktifkan kembali.');
+ }catch(error){alert('Status akun belum berhasil diubah: '+ttFriendlyError(error));}
 }
 function ttTeacherFillReportSelect(){
  const select=document.getElementById('ttReportStudentSelect');if(!select)return;
@@ -4457,7 +4473,7 @@ async function ttLoadTeacherStudents(teacherId){
  const summary=document.getElementById('ttTeacherSummary'),studentBox=document.getElementById('ttTeacherStudents'),evaluationBox=document.getElementById('ttTeacherEvaluations');
  [summary,studentBox,evaluationBox].filter(Boolean).forEach(x=>x.innerHTML='<div class="tt-empty">Memuat data siswa...</div>');
  try{
-  const {data:students,error}=await ttSupabase.from('profiles').select('id,full_name,created_at').eq('teacher_id',teacherId).eq('role','siswa').order('full_name');
+  const {data:students,error}=await ttSupabase.from('profiles').select('id,full_name,created_at,account_status,class_id,username').eq('teacher_id',teacherId).eq('role','siswa').order('full_name');
   if(error)throw error;
   ttTeacherStudentCache=[];const dataIssues=[];
   for(const student of(students||[])){
@@ -4483,7 +4499,7 @@ function ttTeacherOpenStudent(id){
  const evaluations=rows.filter(r=>['taskGardenEvaluation','taskGardenReflection'].includes(r.category));
  const other=rows.filter(r=>!progress.includes(r)&&!evaluations.includes(r));
  const detail=document.getElementById('ttTeacherStudentDetail');
- detail.innerHTML='<div class="tt-detail-actions no-print"><button type="button" class="tt-report-button" onclick="ttTeacherSetReport(\''+s.id+'\')">▥ Buka laporan</button><button type="button" class="tt-report-button tt-report-secondary" onclick="ttOpenTeacherChat(\''+s.id+'\')">▱ Kirim pesan / masukan</button></div>'+
+ const inactive=s.account_status==='inactive';detail.innerHTML='<div class="tt-detail-actions no-print"><button type="button" class="tt-report-button" onclick="ttTeacherSetReport(\''+s.id+'\')">▥ Buka laporan</button><button type="button" class="tt-report-button tt-report-secondary" onclick="ttOpenTeacherChat(\''+s.id+'\')">▱ Kirim pesan / masukan</button><button type="button" class="tt-report-button '+(inactive?'':'tt-report-secondary')+'" onclick="ttTeacherSetStudentStatus(\''+s.id+'\',\''+(inactive?'active':'inactive')+'\')">'+(inactive?'Aktifkan kembali':'Nonaktifkan akun')+'</button></div>'+(inactive?'<div class="tt-data-warning">Akun siswa ini sedang nonaktif. Riwayat dan data pendampingan tetap tersimpan.</div>':'')+
   '<div class="tt-student-profile"><div class="tt-student-avatar">'+ttEscape((s.full_name||'S').slice(0,1).toUpperCase())+'</div><div><h2>'+ttEscape(s.full_name||'Siswa')+'</h2><p>Detail perkembangan belajar · Terdaftar '+ttTeacherFormatDate(s.created_at)+'</p></div></div>'+
   '<div class="tt-student-overview"><div><strong>'+progress.length+'</strong><span>Bagian progres</span></div><div><strong>'+evaluations.length+'</strong><span>Bagian evaluasi</span></div><div><strong>'+rows.length+'</strong><span>Total data</span></div></div>'+
   '<h3 class="tt-detail-heading">Progres belajar</h3>'+(progress.map(r=>ttTeacherRenderRow(r,s.id)).join('')||'<div class="tt-empty">Belum ada progres belajar.</div>')+
@@ -5251,6 +5267,17 @@ body.tt-guru-mode{padding:0!important;background:#f2f5fa!important}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fixAdminPages,{once:true});else fixAdminPages();
 })();
 </script>
+
+
+<style id="tt-teacher-student-status">
+#ttTeacher .tt-student-status{display:inline-block;vertical-align:middle;margin-left:7px;padding:3px 8px;border-radius:99px;font-size:9px;font-weight:800}
+#ttTeacher .tt-student-status.active{background:#e7f5ed;color:#27805a}
+#ttTeacher .tt-student-status.inactive{background:#fff0e8;color:#a65c35}
+#ttTeacher .tt-student-list-card.tt-student-inactive{background:#f8fafc;opacity:.86}
+#ttTeacher .tt-student-status-action.deactivate{background:#fff5ef;border-color:#f1d7c7;color:#9c5b35}
+#ttTeacher .tt-student-status-action.restore{background:#e9f6ee;border-color:#cde9d8;color:#26734f}
+@media(max-width:620px){#ttTeacher .tt-student-status-action{flex-basis:100%}}
+</style>
 
 </body>
 </html>
