@@ -1,4 +1,4 @@
-const CACHE_NAME = "teman-tumbuh-v44-dashboard-only-header";
+const CACHE_NAME = "teman-tumbuh-v45-class-roster";
 const APP_SHELL = [
   "./",
   "./index.html",
