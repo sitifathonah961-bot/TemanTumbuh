@@ -1800,6 +1800,7 @@ body.tt-student-mode{background:#f1f5fa!important;color:var(--tt-ink)!important;
   <section style="background:white;border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 4px 18px #183a2410"><h2 style="margin:0 0 6px;color:#315c49">✅ Guru BK Aktif</h2><p style="margin:0 0 14px;color:#647568">Guru aktif dapat mengakses siswa yang terhubung.</p><div id="ttAdminApproved"><p>Memuat daftar...</p></div></section>
   <section style="background:white;border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 4px 18px #183a2410"><h2 style="margin:0 0 6px;color:#315c49">⏸️ Guru BK Nonaktif</h2><p style="margin:0 0 14px;color:#647568">Akun nonaktif tidak dapat mengakses data siswa maupun chat. Data tetap tersimpan.</p><div id="ttAdminInactive"><p>Memuat daftar...</p></div></section>
   <section style="background:white;border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 4px 18px #183a2410"><h2 style="margin:0 0 6px;color:#315c49">👥 Seluruh Siswa</h2><p style="margin:0 0 14px;color:#647568">Daftar siswa dan Guru BK yang terhubung beserta kode undangannya.</p><div id="ttAdminStudents"><p>Memuat daftar siswa...</p></div></section>
+  <section style="background:white;border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 4px 18px #183a2410"><h2 style="margin:0 0 6px;color:#315c49">🏫 Kelas dan Username Siswa</h2><div id="ttAdminClassRoster">Memuat data kelas...</div></section>
   <p id="ttAdminError" role="status" style="color:#a33"></p>
   <button class="tt-action tt-secondary" onclick="ttAdminLoad()">↻ Muat ulang</button>
   <button class="tt-action tt-secondary" onclick="ttLogout()">Keluar</button>
@@ -3799,6 +3800,16 @@ async function ttAdminLoad(){
  const pupils=d.students||[];
  students.innerHTML=pupils.length?'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="text-align:left;background:#f1f6f2"><th style="padding:10px">Nama siswa</th><th style="padding:10px">Email</th><th style="padding:10px">Guru BK</th><th style="padding:10px">Kode undangan</th></tr></thead><tbody>'+pupils.map(p=>'<tr style="border-top:1px solid #e5ece6"><td style="padding:10px">'+ttEscapeHtml(p.full_name||'—')+'</td><td style="padding:10px">'+ttEscapeHtml(p.email||'—')+'</td><td style="padding:10px">'+ttEscapeHtml(p.teacher_name||'Belum terhubung')+'</td><td style="padding:10px">'+ttEscapeHtml(p.teacher_invite_code||'—')+'</td></tr>').join('')+'</tbody></table></div>':'<p>Belum ada akun siswa.</p>';
 }
+
+async function ttAdminLoadClassRoster(){
+ const box=document.getElementById('ttAdminClassRoster');if(!box)return;
+ const {data,error}=await ttSupabase.rpc('admin_get_class_roster');
+ if(error){box.textContent='Data kelas belum tersedia. Pastikan migrasi sistem kelas sudah dijalankan.';return;}
+ const classes=data?.classes||[],students=data?.students||[];
+ const classRows=classes.map(x=>'<tr><td>'+ttEscapeHtml(x.class_name)+'</td><td>'+ttEscapeHtml(x.teacher_name)+'</td><td>'+Number(x.student_count||0)+'</td></tr>').join('');
+ const studentRows=students.map(x=>'<tr><td>'+ttEscapeHtml(x.full_name)+'</td><td>'+ttEscapeHtml(x.username||'—')+'</td><td>'+ttEscapeHtml(x.class_name||'—')+'</td><td>'+ttEscapeHtml(x.teacher_name||'—')+'</td></tr>').join('');
+ box.innerHTML='<h3>Daftar kelas</h3><div style="overflow:auto"><table style="width:100%;font-size:13px"><tr><th>Kelas</th><th>Guru BK</th><th>Jumlah siswa</th></tr>'+(classRows||'<tr><td colspan="3">Belum ada kelas.</td></tr>')+'</table></div><h3>Daftar siswa</h3><div style="overflow:auto"><table style="width:100%;font-size:13px"><tr><th>Nama</th><th>Username</th><th>Kelas</th><th>Guru BK</th></tr>'+(studentRows||'<tr><td colspan="4">Belum ada siswa impor.</td></tr>')+'</table></div>';
+}
 async function ttAdminSetTeacherActive(id,active){
  const verb=active?'mengaktifkan kembali':'menonaktifkan',msg=active?'Guru akan dapat mengakses kembali siswa yang terhubung.':'Guru tidak dapat mengakses data siswa atau chat. Semua data dan riwayat tetap tersimpan.';
  if(!confirm('Yakin ingin '+verb+' akun guru ini?\n\n'+msg))return;
@@ -3852,6 +3863,7 @@ async function ttAfterAuth(user){
     document.getElementById('ttAdmin').classList.remove('tt-hidden');
     document.getElementById('ttAdminGreeting').textContent='Selamat datang, '+(profile.full_name||'Admin')+'!';
     await ttAdminLoad();
+    await ttAdminLoadClassRoster();
     return;
   }else if(profile.role==='siswa'){
     document.getElementById('ttAdmin').classList.add('tt-hidden');
