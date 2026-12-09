@@ -60,13 +60,13 @@ alter table public.tt_self_management_feedback enable row level security;
 drop policy if exists "student reads own self contracts" on public.tt_self_contracts;
 create policy "student reads own self contracts"
 on public.tt_self_contracts for select to authenticated
-using (student_id = (select auth.uid()));
+using (public.tt_self_contracts.student_id = (select auth.uid()));
 
 drop policy if exists "linked approved teacher reads self contracts" on public.tt_self_contracts;
 create policy "linked approved teacher reads self contracts"
 on public.tt_self_contracts for select to authenticated
 using (
-  teacher_id = (select auth.uid())
+  public.tt_self_contracts.teacher_id = (select auth.uid())
   and exists (
     select 1 from public.profiles p
     where p.id = (select auth.uid())
@@ -94,14 +94,14 @@ with check (
 drop policy if exists "student updates own draft self contract" on public.tt_self_contracts;
 create policy "student updates own draft self contract"
 on public.tt_self_contracts for update to authenticated
-using (student_id = (select auth.uid()) and status = 'draft')
-with check (student_id = (select auth.uid()) and status = 'draft');
+using (public.tt_self_contracts.student_id = (select auth.uid()) and public.tt_self_contracts.status = 'draft')
+with check (public.tt_self_contracts.student_id = (select auth.uid()) and public.tt_self_contracts.status = 'draft');
 
 drop policy if exists "linked approved teacher updates self contract" on public.tt_self_contracts;
 create policy "linked approved teacher updates self contract"
 on public.tt_self_contracts for update to authenticated
 using (
-  teacher_id = (select auth.uid())
+  public.tt_self_contracts.teacher_id = (select auth.uid())
   and exists (
     select 1 from public.profiles p
     where p.id = (select auth.uid())
@@ -109,18 +109,18 @@ using (
       and p.approval_status = 'approved'
   )
 )
-with check (teacher_id = (select auth.uid()));
+with check (public.tt_self_contracts.teacher_id = (select auth.uid()));
 
 drop policy if exists "student reads own self management feedback" on public.tt_self_management_feedback;
 create policy "student reads own self management feedback"
 on public.tt_self_management_feedback for select to authenticated
-using (student_id = (select auth.uid()));
+using (public.tt_self_contracts.student_id = (select auth.uid()));
 
 drop policy if exists "linked approved teacher reads self management feedback" on public.tt_self_management_feedback;
 create policy "linked approved teacher reads self management feedback"
 on public.tt_self_management_feedback for select to authenticated
 using (
-  teacher_id = (select auth.uid())
+  public.tt_self_contracts.teacher_id = (select auth.uid())
   and exists (
     select 1 from public.profiles p
     where p.id = (select auth.uid())
@@ -133,11 +133,11 @@ drop policy if exists "linked approved teacher sends self management feedback" o
 create policy "linked approved teacher sends self management feedback"
 on public.tt_self_management_feedback for insert to authenticated
 with check (
-  teacher_id = (select auth.uid())
+  public.tt_self_contracts.teacher_id = (select auth.uid())
   and exists (
     select 1 from public.profiles t
     join public.profiles s on s.teacher_id = t.id
-    join public.tt_self_contracts c on c.id = contract_id
+    join public.tt_self_contracts c on c.id = public.tt_self_management_feedback.contract_id
       and c.student_id = s.id and c.teacher_id = t.id
     where t.id = (select auth.uid())
       and t.role = 'guru'
