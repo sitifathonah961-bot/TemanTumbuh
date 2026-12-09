@@ -112,7 +112,30 @@
     if(updateError){msg.textContent='Feedback terkirim, tetapi status tinjauan belum berubah: '+updateError.message;return;}
     await loadTeacherContracts();
   }
-  function boot(){addStyles();addStudentUI();addTeacherUI();}
+  function addTeacherStageProgressUI(){
+    const root=$('ttTeacher'),nav=root?.querySelector('.tt-sidebar-nav'),main=root?.querySelector('.tt-teacher-main');
+    if(!root||!nav||!main||$('ttTeacherStageProgressView'))return;
+    const btn=document.createElement('button');btn.className='tt-side-link';btn.type='button';btn.innerHTML='<span class="tt-side-icon">🌱</span>Progres Self-Management';
+    btn.addEventListener('click',()=>{root.querySelectorAll('.tt-teacher-view').forEach(v=>v.classList.add('tt-hidden'));$('ttTeacherStageProgressView').classList.remove('tt-hidden');nav.querySelectorAll('.tt-side-link').forEach(x=>x.classList.remove('active'));btn.classList.add('active');loadTeacherStageProgress();});
+    nav.appendChild(btn);
+    const view=document.createElement('section');view.className='tt-teacher-view tt-hidden';view.id='ttTeacherStageProgressView';
+    view.innerHTML='<div class="tt-section-heading"><div><h1>Progres Self-Management</h1><p>Pantau lembar kerja dan tahap yang ditandai selesai oleh siswa bimbinganmu.</p></div><button class="tt-contract-secondary" type="button" id="ttTeacherStageRefresh">↻ Muat ulang</button></div><div id="ttTeacherStageProgressList" class="tt-contract-wrap">Memuat progres...</div>';
+    main.appendChild(view);$('ttTeacherStageRefresh').addEventListener('click',loadTeacherStageProgress);
+  }
+  async function loadTeacherStageProgress(){
+    const box=$('ttTeacherStageProgressList'),p=ttCurrentProfile;if(!box||!p?.id||!ttSupabase)return;
+    box.textContent='Memuat progres siswa...';
+    const {data:rows,error}=await ttSupabase.from('tt_self_management_stage_progress').select('student_id,stage_id,note,is_completed,updated_at').eq('teacher_id',p.id).order('updated_at',{ascending:false});
+    if(error){box.textContent='Progres belum dapat dimuat: '+error.message;return;}
+    if(!rows?.length){box.textContent='Belum ada lembar kerja atau progres tahap dari siswa.';return;}
+    const ids=[...new Set(rows.map(r=>r.student_id))];
+    const {data:students}=await ttSupabase.from('profiles').select('id,full_name').in('id',ids);
+    const names=new Map((students||[]).map(s=>[s.id,s.full_name||'Siswa']));
+    const labels={monitoring:'1. Self-monitoring',goal:'2. Goal setting & self-contract',planning:'3. Self-planning',implementation:'4. Self-control / implementation',evaluation:'5. Self-evaluation'};
+    const grouped=new Map();rows.forEach(r=>{if(!grouped.has(r.student_id))grouped.set(r.student_id,[]);grouped.get(r.student_id).push(r)});
+    box.innerHTML=[...grouped.entries()].map(([student,items])=>'<article class="tt-contract-card"><h3>'+esc(names.get(student)||'Siswa')+'</h3>'+items.map(r=>'<div class="tt-contract-feedback"><b>'+esc(labels[r.stage_id]||r.stage_id)+'</b> <span class="tt-contract-status">'+(r.is_completed?'Selesai':'Dalam proses')+'</span><p style="white-space:pre-wrap">'+esc(r.note||'Belum ada catatan.')+'</p><small class="tt-contract-muted">Pembaruan: '+new Date(r.updated_at).toLocaleString('id-ID')+'</small></div>').join('')+'</article>').join('');
+  }
+  function boot(){addStyles();addStudentUI();addTeacherUI();addTeacherStageProgressUI();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
   const observer=new MutationObserver(()=>{if(!$('ttStudentContractPage')||!$('ttTeacherViewContracts'))boot();});
   observer.observe(document.body,{childList:true,subtree:true});
