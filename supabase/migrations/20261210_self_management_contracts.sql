@@ -75,20 +75,36 @@ using (
   )
 );
 
+-- SECURITY DEFINER avoids profiles RLS hiding the linked teacher row
+-- while still validating the student's own approved teacher relationship.
+create or replace function public.tt_can_submit_self_contract(p_teacher_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $
+  select exists (
+    select 1
+    from public.profiles s
+    join public.profiles t on t.id = s.teacher_id
+    where s.id = (select auth.uid())
+      and s.role = 'siswa'
+      and t.id = p_teacher_id
+      and t.role = 'guru'
+      and t.approval_status = 'approved'
+  );
+$;
+
+revoke all on function public.tt_can_submit_self_contract(uuid) from public;
+grant execute on function public.tt_can_submit_self_contract(uuid) to authenticated;
+
 drop policy if exists "student creates own self contract" on public.tt_self_contracts;
 create policy "student creates own self contract"
 on public.tt_self_contracts for insert to authenticated
 with check (
   public.tt_self_contracts.student_id = (select auth.uid())
-  and exists (
-    select 1 from public.profiles s
-    join public.profiles t on t.id = s.teacher_id
-    where s.id = (select auth.uid())
-      and s.role = 'siswa'
-      and t.id = public.tt_self_contracts.teacher_id
-      and t.role = 'guru'
-      and t.approval_status = 'approved'
-  )
+  and public.tt_can_submit_self_contract(public.tt_self_contracts.teacher_id)
 );
 
 drop policy if exists "student updates own draft self contract" on public.tt_self_contracts;
