@@ -22,15 +22,15 @@
  }
  async function syncStageToCloud(stageId,entry){
   const p=(typeof ttCurrentProfile!=='undefined'&&ttCurrentProfile)||null;
-  if(!window.ttSupabase||!p?.id||!p?.teacher_id)return false;
+  const db=(typeof ttSupabase!=='undefined'&&ttSupabase)||null;if(!db||!p?.id||!p?.teacher_id)return false;
   const payload={student_id:p.id,teacher_id:p.teacher_id,stage_id:stageId,note:entry.note||'',is_completed:!!entry.done,updated_at:entry.updated_at||new Date().toISOString()};
-  const {error}=await window.ttSupabase.from('tt_self_management_stage_progress').upsert(payload,{onConflict:'student_id,stage_id'});
+  const {error}=await db.from('tt_self_management_stage_progress').upsert(payload,{onConflict:'student_id,stage_id'});
   return !error;
  }
  async function syncStagesFromCloud(){
   const p=(typeof ttCurrentProfile!=='undefined'&&ttCurrentProfile)||null;
-  if(!window.ttSupabase||!p?.id)return;
-  const {data,error}=await window.ttSupabase.from('tt_self_management_stage_progress').select('stage_id,note,is_completed,updated_at').eq('student_id',p.id);
+  const db=(typeof ttSupabase!=='undefined'&&ttSupabase)||null;if(!db||!p?.id)return;
+  const {data,error}=await db.from('tt_self_management_stage_progress').select('stage_id,note,is_completed,updated_at').eq('student_id',p.id);
   if(error||!data)return;
   const all=read();
   data.forEach(row=>{const local=all[row.stage_id]||{};const cloudTime=Date.parse(row.updated_at||0),localTime=Date.parse(local.updated_at||0);if(!local.updated_at||cloudTime>=localTime)all[row.stage_id]={note:row.note||'',done:!!row.is_completed,updated_at:row.updated_at};});
