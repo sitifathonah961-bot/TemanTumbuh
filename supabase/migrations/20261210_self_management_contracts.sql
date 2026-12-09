@@ -79,7 +79,7 @@ drop policy if exists "student creates own self contract" on public.tt_self_cont
 create policy "student creates own self contract"
 on public.tt_self_contracts for insert to authenticated
 with check (
-  student_id = (select auth.uid())
+  public.tt_self_contracts.student_id = (select auth.uid())
   and exists (
     select 1 from public.profiles s
     join public.profiles t on t.id = s.teacher_id
@@ -114,13 +114,13 @@ with check (public.tt_self_contracts.teacher_id = (select auth.uid()));
 drop policy if exists "student reads own self management feedback" on public.tt_self_management_feedback;
 create policy "student reads own self management feedback"
 on public.tt_self_management_feedback for select to authenticated
-using (public.tt_self_contracts.student_id = (select auth.uid()));
+using (public.tt_self_management_feedback.student_id = (select auth.uid()));
 
 drop policy if exists "linked approved teacher reads self management feedback" on public.tt_self_management_feedback;
 create policy "linked approved teacher reads self management feedback"
 on public.tt_self_management_feedback for select to authenticated
 using (
-  public.tt_self_contracts.teacher_id = (select auth.uid())
+  public.tt_self_management_feedback.teacher_id = (select auth.uid())
   and exists (
     select 1 from public.profiles p
     where p.id = (select auth.uid())
@@ -133,12 +133,15 @@ drop policy if exists "linked approved teacher sends self management feedback" o
 create policy "linked approved teacher sends self management feedback"
 on public.tt_self_management_feedback for insert to authenticated
 with check (
-  public.tt_self_contracts.teacher_id = (select auth.uid())
+  public.tt_self_management_feedback.teacher_id = (select auth.uid())
   and exists (
-    select 1 from public.profiles t
+    select 1
+    from public.profiles t
     join public.profiles s on s.teacher_id = t.id
-    join public.tt_self_contracts c on c.id = public.tt_self_management_feedback.contract_id
-      and c.student_id = s.id and c.teacher_id = t.id
+    join public.tt_self_contracts c
+      on c.id = public.tt_self_management_feedback.contract_id
+     and c.student_id = s.id
+     and c.teacher_id = t.id
     where t.id = (select auth.uid())
       and t.role = 'guru'
       and t.approval_status = 'approved'
