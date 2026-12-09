@@ -52,22 +52,22 @@
   }
   async function submitStudentContract(e){
     e.preventDefault();const msg=$('ttContractFormMessage');msg.textContent='';
-    const p=window.ttCurrentProfile;if(!window.ttSupabase||!p?.id||!p.teacher_id){msg.textContent='Akun siswa belum terhubung dengan Guru BK. Hubungi Guru BK atau coba muat ulang.';return;}
+    const p=ttCurrentProfile;if(!ttSupabase||!p?.id||!p.teacher_id){msg.textContent='Akun siswa belum terhubung dengan Guru BK. Hubungi Guru BK atau coba muat ulang.';return;}
     const steps=$('ttContractSteps').value.split(/\n+/).map(x=>x.trim()).filter(Boolean);
     if(!steps.length){msg.textContent='Tuliskan minimal satu langkah konkret.';return;}
     const payload={student_id:p.id,teacher_id:p.teacher_id,title:'Kontrak Diri Belajar',goal:$('ttContractGoal').value.trim(),reason:$('ttContractReason').value.trim()||null,start_date:$('ttContractStart').value||null,target_date:$('ttContractTarget').value||null,commitment:$('ttContractCommitment').value.trim()||null,action_steps:steps,status:'submitted'};
-    const {error}=await window.ttSupabase.from('tt_self_contracts').insert(payload);
+    const {error}=await ttSupabase.from('tt_self_contracts').insert(payload);
     if(error){msg.textContent='Kontrak belum tersimpan: '+error.message;return;}
     e.target.reset();msg.className='tt-contract-muted';msg.textContent='Kontrak berhasil dikirim kepada Guru BK.';await loadStudentContracts();
   }
   async function loadStudentContracts(){
-    const box=$('ttStudentContractList'),p=window.ttCurrentProfile;if(!box||!p?.id||!window.ttSupabase)return;
+    const box=$('ttStudentContractList'),p=ttCurrentProfile;if(!box||!p?.id||!ttSupabase)return;
     box.textContent='Memuat kontrak...';
-    const {data:contracts,error}=await window.ttSupabase.from('tt_self_contracts').select('*').eq('student_id',p.id).order('created_at',{ascending:false});
+    const {data:contracts,error}=await ttSupabase.from('tt_self_contracts').select('*').eq('student_id',p.id).order('created_at',{ascending:false});
     if(error){box.textContent='Belum dapat memuat kontrak: '+error.message;return;}
     if(!contracts?.length){box.textContent='Belum ada kontrak diri. Isi formulir di atas untuk memulai.';return;}
     const ids=contracts.map(c=>c.id);
-    const {data:feedback,error:feedbackError}=await window.ttSupabase.from('tt_self_management_feedback').select('*').in('contract_id',ids).order('created_at',{ascending:false});
+    const {data:feedback,error:feedbackError}=await ttSupabase.from('tt_self_management_feedback').select('*').in('contract_id',ids).order('created_at',{ascending:false});
     box.innerHTML=contracts.map(c=>{
       const replies=(feedback||[]).filter(f=>f.contract_id===c.id);
       return '<article class="tt-contract-card tt-contract-item"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>'+esc(c.goal)+'</h3><span class="tt-contract-status">'+esc(c.status==='submitted'?'Menunggu masukan':c.status==='reviewed'?'Sudah ditinjau':c.status==='completed'?'Selesai':'Draf')+'</span></div><p class="tt-contract-muted">Periode: '+dateLabel(c.start_date)+' – '+dateLabel(c.target_date)+'</p><p><b>Alasan:</b> '+esc(c.reason||'—')+'</p><p><b>Langkah:</b></p><div class="tt-contract-actions">'+(Array.isArray(c.action_steps)?c.action_steps.map((x,i)=>(i+1)+'. '+esc(x)).join('\n'):'—')+'</div><p><b>Komitmen:</b> '+esc(c.commitment||'—')+'</p>'+(replies.map(f=>'<div class="tt-contract-feedback"><b>Masukan Guru BK</b><p>'+esc(f.feedback)+'</p>'+(Array.isArray(f.recommended_steps)&&f.recommended_steps.length?'<p><b>Saran langkah:</b></p><div class="tt-contract-actions">'+f.recommended_steps.map((x,i)=>(i+1)+'. '+esc(x)).join('\n')+'</div>':'')+'<small class="tt-contract-muted">Dikirim '+new Date(f.created_at).toLocaleString('id-ID')+'</small></div>').join('')||'<p class="tt-contract-muted">Belum ada feedback dari Guru BK.</p>')+'</article>';
@@ -85,15 +85,15 @@
     main.appendChild(view);$('ttTeacherContractRefresh').addEventListener('click',loadTeacherContracts);
   }
   async function loadTeacherContracts(){
-    const box=$('ttTeacherContractList'),p=window.ttCurrentProfile;if(!box||!p?.id||!window.ttSupabase)return;
+    const box=$('ttTeacherContractList'),p=ttCurrentProfile;if(!box||!p?.id||!ttSupabase)return;
     box.textContent='Memuat kontrak siswa...';
-    const {data:contracts,error}=await window.ttSupabase.from('tt_self_contracts').select('*').eq('teacher_id',p.id).order('created_at',{ascending:false});
+    const {data:contracts,error}=await ttSupabase.from('tt_self_contracts').select('*').eq('teacher_id',p.id).order('created_at',{ascending:false});
     if(error){box.textContent='Belum dapat memuat kontrak: '+error.message;return;}
     if(!contracts?.length){box.textContent='Belum ada kontrak diri yang dikirim siswa.';return;}
     const studentIds=[...new Set(contracts.map(c=>c.student_id))];
     const [{data:students},{data:feedback}]=await Promise.all([
-      window.ttSupabase.from('profiles').select('id,full_name').in('id',studentIds),
-      window.ttSupabase.from('tt_self_management_feedback').select('*').in('contract_id',contracts.map(c=>c.id)).order('created_at',{ascending:false})
+      ttSupabase.from('profiles').select('id,full_name').in('id',studentIds),
+      ttSupabase.from('tt_self_management_feedback').select('*').in('contract_id',contracts.map(c=>c.id)).order('created_at',{ascending:false})
     ]);
     const names=new Map((students||[]).map(s=>[s.id,s.full_name]));
     box.innerHTML=contracts.map(c=>{
@@ -103,12 +103,12 @@
     box.querySelectorAll('.tt-contract-feedback-form').forEach(form=>form.addEventListener('submit',submitTeacherFeedback));
   }
   async function submitTeacherFeedback(e){
-    e.preventDefault();const form=e.currentTarget,msg=form.querySelector('[role="status]'),p=window.ttCurrentProfile;
+    e.preventDefault();const form=e.currentTarget,msg=form.querySelector('[role="status]'),p=ttCurrentProfile;
     const feedback=form.elements.feedback.value.trim(),steps=form.elements.steps.value.split(/\n+/).map(x=>x.trim()).filter(Boolean),contractId=form.dataset.contract,studentId=form.dataset.student;
     if(!feedback){msg.textContent='Tuliskan feedback terlebih dahulu.';return;}
-    const {error}=await window.ttSupabase.from('tt_self_management_feedback').insert({contract_id:contractId,student_id:studentId,teacher_id:p.id,feedback,recommended_steps:steps,next_review_date:form.elements.review.value||null});
+    const {error}=await ttSupabase.from('tt_self_management_feedback').insert({contract_id:contractId,student_id:studentId,teacher_id:p.id,feedback,recommended_steps:steps,next_review_date:form.elements.review.value||null});
     if(error){msg.textContent='Feedback belum terkirim: '+error.message;return;}
-    const {error:updateError}=await window.ttSupabase.from('tt_self_contracts').update({status:'reviewed'}).eq('id',contractId).eq('teacher_id',p.id);
+    const {error:updateError}=await ttSupabase.from('tt_self_contracts').update({status:'reviewed'}).eq('id',contractId).eq('teacher_id',p.id);
     if(updateError){msg.textContent='Feedback terkirim, tetapi status tinjauan belum berubah: '+updateError.message;return;}
     await loadTeacherContracts();
   }
