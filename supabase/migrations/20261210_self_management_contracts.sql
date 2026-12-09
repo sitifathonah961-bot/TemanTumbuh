@@ -85,7 +85,7 @@ with check (
     join public.profiles t on t.id = s.teacher_id
     where s.id = (select auth.uid())
       and s.role = 'siswa'
-      and t.id = teacher_id
+      and t.id = public.tt_self_contracts.teacher_id
       and t.role = 'guru'
       and t.approval_status = 'approved'
   )
@@ -142,7 +142,7 @@ with check (
     where t.id = (select auth.uid())
       and t.role = 'guru'
       and t.approval_status = 'approved'
-      and s.id = student_id
+      and s.id = public.tt_self_management_feedback.student_id
       and s.role = 'siswa'
   )
 );
